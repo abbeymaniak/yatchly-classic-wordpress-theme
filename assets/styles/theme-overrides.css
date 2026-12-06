@@ -798,3 +798,76 @@ body.admin-bar .main-header.fixed-header {
 	font-weight: 600;
 }
 
+/* Shared inner-page banner & About page WCAG 2.2 AA contrast polish */
+.page-title {
+	background-color: #00142B;
+	position: relative;
+	overflow: hidden;
+}
+
+.page-title img.yachtly-banner-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 0;
+}
+
+.page-title::before {
+	background-color: rgba(0, 20, 43, 0.72);
+	opacity: 1;
+	z-index: 1;
+}
+
+.page-title .auto-container {
+	position: relative;
+	z-index: 2;
+}
+
+.page-title .title,
+.page-title .page-breadcrumb li,
+.page-title .page-breadcrumb li a {
+	color: #ffffff;
+}
+
+.page-title .page-breadcrumb li a:hover {
+	color: #f4d39c;
+}
+
+.choose-us-section {
+	background-color: #00142B;
+}
+
+.choose-us-section .choose-us-block-one .inner-block .title,
+.choose-us-section .choose-us-block-one .inner-block .text {
+	color: #f8fafc;
+}
+
+.video-banner-section .video-thumb {
+	min-height: 360px;
+	background-color: #00142B;
+}
+
+.video-banner-section .video-thumb .play-now {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	min-width: 72px;
+	min-height: 72px;
+}
+
+/* WCAG 2.2 SC 2.5.8 minimum 24x24px interactive hit targets for slider pagination bullets */
+.service-section .swiper-dot .swiper-pagination-bullet {
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	padding: 7px;
+	background-clip: content-box;
+	border-radius: 999px;
+	margin: 0 2px;
+}
+
+.service-section .swiper-dot .swiper-pagination-bullet.swiper-pagination-bullet-active {
+	width: 44px;
+}
+

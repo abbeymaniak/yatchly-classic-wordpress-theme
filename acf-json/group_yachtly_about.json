@@ -1,0 +1,99 @@
+{
+	"key": "group_yachtly_about",
+	"title": "About Us Page",
+	"fields": [
+		{ "key": "field_about_tab_banner", "label": "Page Banner", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_banner_title", "label": "Banner heading", "name": "about_banner_title", "type": "text", "maxlength": 80, "default_value": "About Us", "instructions": "Main H1 heading displayed in the page title banner. Falls back to the page title if empty." },
+		{ "key": "field_about_banner_image", "label": "Banner background image", "name": "about_banner_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Wide background photo for the top banner (at least 1920 x 500 px)." },
+
+		{ "key": "field_about_tab_intro", "label": "About Intro", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_intro_subtitle", "label": "Section eyebrow", "name": "about_intro_subtitle", "type": "text", "maxlength": 40, "default_value": "About Us", "instructions": "Small label above the About heading." },
+		{ "key": "field_about_intro_title_accent", "label": "Heading accent words", "name": "about_intro_title_accent", "type": "text", "maxlength": 40, "default_value": "About Our", "instructions": "Leading styled words of the About heading." },
+		{ "key": "field_about_intro_title_rest", "label": "Heading remainder", "name": "about_intro_title_rest", "type": "text", "maxlength": 80, "default_value": "Yacht Experience", "instructions": "Remaining text of the About heading." },
+		{ "key": "field_about_intro_text", "label": "Description", "name": "about_intro_text", "type": "textarea", "rows": 4, "new_lines": "", "maxlength": 450, "instructions": "Main introductory paragraph." },
+		{ "key": "field_about_intro_small_image", "label": "Left small photo", "name": "about_intro_small_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Small photo beside the bullet highlights." },
+		{
+			"key": "field_about_intro_highlights",
+			"label": "Bullet Highlights",
+			"name": "about_highlights",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 6,
+			"button_label": "Add highlight",
+			"instructions": "Checklist items beside the small About image.",
+			"sub_fields": [
+				{ "key": "field_about_intro_highlight_text", "label": "Item text", "name": "text", "type": "text", "maxlength": 100, "parent_repeater": "field_about_intro_highlights" }
+			]
+		},
+		{ "key": "field_about_intro_cta", "label": "CTA button", "name": "about_cta", "type": "link", "return_format": "array", "instructions": "Optional button below the highlights list." },
+		{ "key": "field_about_intro_image_1", "label": "Collage photo 1 (tall)", "name": "about_intro_image_1", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Tall left photo in the collage." },
+		{ "key": "field_about_intro_image_2", "label": "Collage photo 2 (top right)", "name": "about_intro_image_2", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Top-right photo in the collage." },
+		{ "key": "field_about_intro_image_3", "label": "Collage photo 3 (bottom right)", "name": "about_intro_image_3", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Bottom-right photo in the collage." },
+		{ "key": "field_about_intro_year_label", "label": "Experience label", "name": "about_intro_year_label", "type": "text", "maxlength": 50, "default_value": "Experience since 1990 Year", "instructions": "Caption above the founding year." },
+		{ "key": "field_about_intro_year_prefix", "label": "Year first digits", "name": "about_intro_year_prefix", "type": "text", "maxlength": 6, "default_value": "19", "instructions": "First digits of the year badge." },
+		{ "key": "field_about_intro_year_suffix", "label": "Year accented digits", "name": "about_intro_year_suffix", "type": "text", "maxlength": 6, "default_value": "90", "instructions": "Accented digits of the year badge." },
+
+		{ "key": "field_about_tab_fleet", "label": "Yacht Fleet", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_fleet_bg_image", "label": "Section background image", "name": "about_fleet_bg_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Background photo for the Yacht Fleet slider section." },
+		{ "key": "field_about_fleet_subtitle", "label": "Section eyebrow", "name": "about_fleet_subtitle", "type": "text", "maxlength": 40, "default_value": "YACHT FLEET", "instructions": "Eyebrow label. Cards pull from the Yachts post type." },
+		{ "key": "field_about_fleet_title_accent", "label": "Heading accent words", "name": "about_fleet_title_accent", "type": "text", "maxlength": 40, "default_value": "Explore Our", "instructions": "Leading accent words of the Fleet heading." },
+		{ "key": "field_about_fleet_title_rest", "label": "Heading remainder", "name": "about_fleet_title_rest", "type": "text", "maxlength": 80, "default_value": "Premium Yacht Fleet", "instructions": "Remaining text of the Fleet heading." },
+		{ "key": "field_about_fleet_info_text", "label": "Bottom callout text", "name": "about_fleet_info_text", "type": "text", "maxlength": 120, "default_value": "Discover The Care You Deserve -", "instructions": "Text before the bottom callout link." },
+		{ "key": "field_about_fleet_info_link", "label": "Bottom callout link", "name": "about_fleet_info_link", "type": "link", "return_format": "array", "instructions": "Bottom CTA link under the Yacht Fleet slider." },
+
+		{ "key": "field_about_tab_packages", "label": "Packages", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_packages_subtitle", "label": "Section eyebrow", "name": "about_packages_subtitle", "type": "text", "maxlength": 40, "default_value": "PACKAGES", "instructions": "Eyebrow label. Rows pull from the Packages post type." },
+		{ "key": "field_about_packages_title_accent", "label": "Heading accent words", "name": "about_packages_title_accent", "type": "text", "maxlength": 40, "default_value": "Choose Your", "instructions": "Leading accent words of the Packages heading." },
+		{ "key": "field_about_packages_title_rest", "label": "Heading remainder", "name": "about_packages_title_rest", "type": "text", "maxlength": 80, "default_value": "Perfect Sea Experience", "instructions": "Remaining text of the Packages heading." },
+		{ "key": "field_about_packages_cta", "label": "Explore All button", "name": "about_packages_cta", "type": "link", "return_format": "array", "instructions": "Button linking to the Packages page." },
+
+		{ "key": "field_about_tab_video", "label": "Video Banner", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_video_image", "label": "Video poster image", "name": "about_video_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Full-width poster photo behind the play button." },
+		{ "key": "field_about_video_url", "label": "Video URL", "name": "about_video_url", "type": "url", "instructions": "YouTube or Vimeo URL opened when visitors click the play button. Leave empty to hide the button." },
+		{ "key": "field_about_video_label", "label": "Play button accessible label", "name": "about_video_label", "type": "text", "maxlength": 80, "default_value": "Watch Yachtly charter film", "instructions": "Screen-reader label describing what the video shows." },
+
+		{ "key": "field_about_tab_why", "label": "Why Choose Us", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_why_subtitle", "label": "Section eyebrow", "name": "about_why_subtitle", "type": "text", "maxlength": 40, "default_value": "Why Choose Us", "instructions": "Eyebrow label above the Why Choose Us heading." },
+		{ "key": "field_about_why_title_prefix", "label": "Heading first line", "name": "about_why_title_prefix", "type": "text", "maxlength": 80, "default_value": "Why Our Yacht Experiences", "instructions": "Leading words of the Why Choose Us heading." },
+		{ "key": "field_about_why_title_accent", "label": "Heading accent line", "name": "about_why_title_accent", "type": "text", "maxlength": 60, "default_value": "Stand Above the Rest", "instructions": "Highlighted words of the Why Choose Us heading." },
+		{
+			"key": "field_about_why_items",
+			"label": "Reasons",
+			"name": "about_why_items",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 4,
+			"button_label": "Add reason",
+			"instructions": "Four reason cards shown in the dark Why Choose Us grid.",
+			"sub_fields": [
+				{ "key": "field_about_why_icon", "label": "Icon image", "name": "icon", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "parent_repeater": "field_about_why_items" },
+				{ "key": "field_about_why_title", "label": "Title", "name": "title", "type": "text", "maxlength": 60, "parent_repeater": "field_about_why_items" },
+				{ "key": "field_about_why_text", "label": "Description", "name": "text", "type": "textarea", "rows": 2, "new_lines": "", "maxlength": 200, "parent_repeater": "field_about_why_items" }
+			]
+		},
+
+		{ "key": "field_about_tab_crew", "label": "Cabin Crew", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_about_crew_watermark", "label": "Decorative background wordmark", "name": "about_crew_watermark", "type": "text", "maxlength": 30, "default_value": "Crew", "instructions": "Large outline watermark above the crew heading (hidden from screen readers)." },
+		{ "key": "field_about_crew_subtitle", "label": "Section eyebrow", "name": "about_crew_subtitle", "type": "text", "maxlength": 40, "default_value": "Cabin Crew", "instructions": "Eyebrow label. Cards pull from the Crew post type." },
+		{ "key": "field_about_crew_title_prefix", "label": "Heading first line", "name": "about_crew_title_prefix", "type": "text", "maxlength": 80, "default_value": "Our Skilled & Friendly", "instructions": "Leading words of the Crew heading." },
+		{ "key": "field_about_crew_title_accent", "label": "Heading accent line", "name": "about_crew_title_accent", "type": "text", "maxlength": 60, "default_value": "Cabin Crew Team", "instructions": "Highlighted words of the Crew heading." },
+		{ "key": "field_about_crew_cta_avatar", "label": "Bottom callout avatar", "name": "about_crew_cta_avatar", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "instructions": "Small circular avatar in the bottom quote bar." },
+		{ "key": "field_about_crew_cta_text", "label": "Bottom callout text", "name": "about_crew_cta_text", "type": "text", "maxlength": 120, "default_value": "Let's make something great work together", "instructions": "Text before the bottom CTA link." },
+		{ "key": "field_about_crew_cta_link", "label": "Bottom callout link", "name": "about_crew_cta_link", "type": "link", "return_format": "array", "instructions": "CTA link below the Crew cards." }
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-about.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796581000
+}

@@ -13,6 +13,7 @@ final class Init {
 	 */
 	private const CLASSES = array(
 		Homepage::class,
+		About::class,
 	);
 
 	/**
