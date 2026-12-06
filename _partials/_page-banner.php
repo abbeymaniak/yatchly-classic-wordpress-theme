@@ -22,14 +22,26 @@ if ( '' === (string) $yachtly_args['title'] ) {
 
 $yachtly_banner_title = (string) $yachtly_args['title'];
 $yachtly_crumb_label  = '' !== (string) $yachtly_args['breadcrumb_label'] ? (string) $yachtly_args['breadcrumb_label'] : $yachtly_banner_title;
-$yachtly_bg_url       = $yachtly_args['image_id'] ? wp_get_attachment_image_url( (int) $yachtly_args['image_id'], 'yachtly-hero' ) : '';
+$yachtly_image_id     = absint( $yachtly_args['image_id'] );
 ?>
-<section
-	class="page-title"
-	<?php if ( $yachtly_bg_url ) : ?>
-		style="background-image: url('<?php echo esc_url( $yachtly_bg_url ); ?>');"
-	<?php endif; ?>
->
+<section class="page-title">
+	<?php
+	if ( $yachtly_image_id ) {
+		echo wp_get_attachment_image(
+			$yachtly_image_id,
+			'yachtly-hero',
+			false,
+			array(
+				'class'         => 'yachtly-cover-img yachtly-banner-bg',
+				'alt'           => '',
+				'aria-hidden'   => 'true',
+				'loading'       => 'eager',
+				'decoding'      => 'async',
+				'fetchpriority' => 'high',
+			)
+		);
+	}
+	?>
 	<div class="auto-container">
 		<div class="title-outer text-center">
 			<h1 class="title"><?php echo esc_html( $yachtly_banner_title ); ?></h1>

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T19:00:04+00:00\n"
+"POT-Creation-Date: 2026-12-06T19:18:57+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -250,6 +250,11 @@ msgid "Toggle %s submenu"
 msgstr ""
 
 #: app/Helpers/helpers.php:103
+#: template-parts/content-about.php:93
+#: template-parts/content-about.php:276
+#: template-parts/content-about.php:317
+#: template-parts/content-about.php:357
+#: template-parts/content-about.php:405
 #: template-parts/content-home.php:43
 #: template-parts/content-home.php:96
 #: template-parts/content-home.php:251
@@ -474,10 +479,72 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
+#. Template Name of the theme
+#: template-about.php:3
+msgid "About Page"
+msgstr ""
+
+#: template-parts/content-about.php:230
+#: template-parts/content-home.php:390
+msgid "Learn More"
+msgstr ""
+
+#. translators: %s: yacht title.
+#: template-parts/content-about.php:235
+#: template-parts/content-home.php:395
+#, php-format
+msgctxt "yacht link suffix"
+msgid "about %s"
+msgstr ""
+
+#. translators: %s: package title.
+#: template-parts/content-about.php:352
+#: template-parts/content-home.php:508
+#, php-format
+msgid "Explore %s"
+msgstr ""
+
+#: template-parts/content-about.php:384
+msgid "Featured Film"
+msgstr ""
+
+#: template-parts/content-about.php:404
+msgid "Watch featured video"
+msgstr ""
+
+#: template-parts/content-about.php:447
+msgid "Why Choose Us"
+msgstr ""
+
+#: template-parts/content-about.php:536
 #: template-parts/content-home.php:18
 #: template-parts/content-home.php:921
 #: _partials/_social-links.php:20
 msgid "Facebook"
+msgstr ""
+
+#: template-parts/content-about.php:540
+#: template-parts/content-home.php:925
+#: _partials/_social-links.php:24
+msgid "X (Twitter)"
+msgstr ""
+
+#: template-parts/content-about.php:544
+#: template-parts/content-home.php:929
+msgid "YouTube"
+msgstr ""
+
+#: template-parts/content-about.php:548
+#: template-parts/content-home.php:933
+#: _partials/_social-links.php:32
+msgid "Pinterest"
+msgstr ""
+
+#. translators: 1: crew member name, 2: social network name.
+#: template-parts/content-about.php:574
+#: template-parts/content-home.php:961
+#, php-format
+msgid "%1$s on %2$s (opens in a new tab)"
 msgstr ""
 
 #: template-parts/content-home.php:19
@@ -498,49 +565,12 @@ msgstr ""
 msgid "Key Services"
 msgstr ""
 
-#: template-parts/content-home.php:390
-msgid "Learn More"
-msgstr ""
-
-#. translators: %s: yacht title.
-#: template-parts/content-home.php:395
-#, php-format
-msgctxt "yacht link suffix"
-msgid "about %s"
-msgstr ""
-
-#. translators: %s: package title.
-#: template-parts/content-home.php:508
-#, php-format
-msgid "Explore %s"
-msgstr ""
-
 #: template-parts/content-home.php:564
 msgid "Coastal destinations"
 msgstr ""
 
 #: template-parts/content-home.php:878
 msgid "Explore amenity"
-msgstr ""
-
-#: template-parts/content-home.php:925
-#: _partials/_social-links.php:24
-msgid "X (Twitter)"
-msgstr ""
-
-#: template-parts/content-home.php:929
-msgid "YouTube"
-msgstr ""
-
-#: template-parts/content-home.php:933
-#: _partials/_social-links.php:32
-msgid "Pinterest"
-msgstr ""
-
-#. translators: 1: crew member name, 2: social network name.
-#: template-parts/content-home.php:961
-#, php-format
-msgid "%1$s on %2$s (opens in a new tab)"
 msgstr ""
 
 #: template-parts/content-home.php:1022
@@ -604,11 +634,11 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: _partials/_page-banner.php:36
+#: _partials/_page-banner.php:48
 msgid "Breadcrumb"
 msgstr ""
 
-#: _partials/_page-banner.php:39
+#: _partials/_page-banner.php:51
 msgid "Home"
 msgstr ""
 
