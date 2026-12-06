@@ -1,0 +1,60 @@
+# Dependencies: installed on deploy
+/node_modules/
+/vendor/
+
+# Design source and planning: kept out of the repository (tests/ is tracked for GitHub Actions CI)
+/frontend/
+/docs/
+
+# Secrets and local configuration
+wp-config.php
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+.htpasswd
+# Local overrides of the shared .dist files
+phpcs.xml
+.phpcs.xml
+phpunit.xml
+.wp-env.override.json
+
+# AI agents and MCP: local settings, installed skills, and configs that can hold tokens
+.claude/
+.agents/
+.gemini/
+.cursor/
+.windsurf/
+.codex/
+.mcp.json
+mcp.json
+mcp_config.json
+skills-lock.json
+CLAUDE.local.md
+
+# Editors
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*~
+
+# Database dumps and archives dropped into the theme by mistake
+*.sql
+*.sql.gz
+*.zip
+
+# Logs, caches, test output and OS files
+*.log
+.DS_Store
+Thumbs.db
+.phpunit.result.cache
+.phpunit.cache/
+.phpcs-cache
+.eslintcache
+.stylelintcache
+/coverage/
+/test-results/
+/playwright-report/

@@ -1,0 +1,403 @@
+# Copyright (C) 2026 Yachtly
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-06T17:49:45+00:00\n"
+"Project-Id-Version: Yachtly 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
+"X-Domain: yachtly\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#. Author of the theme
+#: style.css:2
+#: style.css:3
+msgid "Yachtly"
+msgstr ""
+
+#. Description of the theme
+#: style.css:4
+msgid "Luxury yacht charter and brokerage classic WordPress theme built on a namespaced OOP architecture."
+msgstr ""
+
+#: 404.php:16
+msgid "Page not found!"
+msgstr ""
+
+#: 404.php:19
+msgid "Sorry we could not find that page. It may have been moved or removed."
+msgstr ""
+
+#: 404.php:22
+msgid "Back to Home"
+msgstr ""
+
+#: 404.php:57
+msgid "Search this site"
+msgstr ""
+
+#: 404.php:64
+msgid "Search here"
+msgstr ""
+
+#: 404.php:66
+#: header.php:241
+msgid "Submit search"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:91
+msgid "Header"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:96
+msgid "CTA button label"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:101
+msgid "CTA button URL"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:106
+msgid "Contact Information"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:111
+msgid "Footer contact heading"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:116
+msgid "Phone label (mobile menu)"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:120
+msgid "Phone number"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:124
+msgid "Email label (mobile menu)"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:128
+msgid "Email address"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:132
+msgid "Opening hours label (mobile menu)"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:136
+msgid "Opening hours"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:140
+msgid "Address"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:145
+msgid "Social Links"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:150
+msgid "Facebook URL"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:154
+msgid "X / Twitter URL"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:158
+msgid "LinkedIn URL"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:162
+msgid "Pinterest URL"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:166
+msgid "Instagram URL"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:171
+msgid "Footer"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:176
+msgid "Footer logo"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:180
+msgid "Footer background image"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:184
+msgid "Newsletter heading"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:189
+msgid "Newsletter form shortcode (Contact Form 7)"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:193
+msgid "Newsletter caption"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:198
+msgid "Column 1 menu heading"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:203
+msgid "Column 2 menu heading"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:208
+msgid "Copyright text"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:213
+msgid "Footer large wordmark"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:219
+msgid "404 Page"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:224
+msgid "404 illustration image"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:228
+msgid "404 heading"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:232
+msgid "404 description"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:236
+msgid "404 home button label"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:282
+msgid "Mobile Drawer Logo (Light)"
+msgstr ""
+
+#: app/Core/AdminCustomizer.php:290
+msgid "Theme Settings"
+msgstr ""
+
+#: app/Core/Assets.php:108
+#: header.php:96
+msgid "Open navigation menu"
+msgstr ""
+
+#: app/Core/Assets.php:109
+#: header.php:140
+msgid "Close navigation menu"
+msgstr ""
+
+#: app/Core/Assets.php:110
+#: header.php:83
+msgid "Open search"
+msgstr ""
+
+#: app/Core/Assets.php:111
+#: header.php:222
+msgid "Close search"
+msgstr ""
+
+#: app/Core/Assets.php:112
+msgid "Expand submenu"
+msgstr ""
+
+#: app/Core/Assets.php:113
+msgid "Collapse submenu"
+msgstr ""
+
+#: app/Core/Core.php:94
+msgid "Blog Sidebar"
+msgstr ""
+
+#: app/Core/Core.php:96
+msgid "Widgets displayed on single posts and blog archives."
+msgstr ""
+
+#: app/Core/Menus.php:37
+msgid "Primary Navigation"
+msgstr ""
+
+#: app/Core/Menus.php:38
+msgid "Footer Company"
+msgstr ""
+
+#: app/Core/Menus.php:39
+msgid "Footer Yacht Types"
+msgstr ""
+
+#: app/Core/Menus.php:40
+msgid "Footer Legal"
+msgstr ""
+
+#. translators: %s: parent menu item title.
+#: app/Core/MenuWalker.php:68
+#, php-format
+msgid "Toggle %s submenu"
+msgstr ""
+
+#: app/Helpers/helpers.php:103
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: archive.php:40
+#: index.php:45
+#: search.php:45
+msgid "Previous"
+msgstr ""
+
+#: archive.php:41
+#: index.php:46
+#: search.php:46
+msgid "Next"
+msgstr ""
+
+#. translators: 1: number of comments, 2: post title.
+#: comments.php:21
+#, php-format
+msgid "%1$s comment on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s comments on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:42
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:142
+msgid "Company links"
+msgstr ""
+
+#: footer.php:168
+msgid "Yacht types"
+msgstr ""
+
+#: footer.php:233
+msgid "Legal links"
+msgstr ""
+
+#: footer.php:260
+msgid "Back to top"
+msgstr ""
+
+#: header.php:34
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:64
+#: _partials/_language-switcher.php:17
+msgid "Language switcher"
+msgstr ""
+
+#: header.php:112
+msgid "Mobile navigation"
+msgstr ""
+
+#: header.php:116
+msgid "Mobile menu"
+msgstr ""
+
+#: header.php:151
+msgid "Mobile language switcher"
+msgstr ""
+
+#: header.php:214
+msgid "Site search"
+msgstr ""
+
+#: header.php:231
+msgid "Search for:"
+msgstr ""
+
+#: header.php:238
+msgid "Search…"
+msgstr ""
+
+#. translators: %s: post author name.
+#: inc/template-tags.php:55
+#, php-format
+msgid "By %s"
+msgstr ""
+
+#: index.php:21
+msgid "Latest News"
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:20
+#, php-format
+msgid "Search results for: %s"
+msgstr ""
+
+#: sidebar.php:14
+msgid "Sidebar"
+msgstr ""
+
+#: template-parts/content-none.php:12
+msgid "Nothing Found"
+msgstr ""
+
+#: template-parts/content-none.php:17
+msgid "Sorry, nothing matched your search terms. Please try again with different keywords."
+msgstr ""
+
+#: template-parts/content-none.php:19
+msgid "It seems we cannot find what you are looking for. Perhaps searching can help."
+msgstr ""
+
+#: template-parts/content-page.php:26
+#: template-parts/single/content.php:35
+msgid "Pages:"
+msgstr ""
+
+#: _partials/_page-banner.php:36
+msgid "Breadcrumb"
+msgstr ""
+
+#: _partials/_page-banner.php:39
+msgid "Home"
+msgstr ""
+
+#: _partials/_site-nav.php:18
+msgid "Primary"
+msgstr ""
+
+#: _partials/_social-links.php:20
+msgid "Facebook"
+msgstr ""
+
+#: _partials/_social-links.php:24
+msgid "X (Twitter)"
+msgstr ""
+
+#: _partials/_social-links.php:28
+msgid "LinkedIn"
+msgstr ""
+
+#: _partials/_social-links.php:32
+msgid "Pinterest"
+msgstr ""
+
+#: _partials/_social-links.php:36
+msgid "Instagram"
+msgstr ""
+
+#. translators: %s: social network name.
+#: _partials/_social-links.php:69
+#: _partials/_social-links.php:87
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr ""

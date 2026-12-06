@@ -1,0 +1,165 @@
+name: Yachtly Theme CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PHP Lint & WPCS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: PHP syntax lint
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './frontend/*' -not -path './docs/*' -exec php -l {} +
+
+      - name: Run WPCS
+        run: composer lint:wpcs
+
+  integration:
+    name: WordPress PHPUnit Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: yachtly_wp_tests
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mysqli
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Install WordPress core and test suite
+        run: |
+          mkdir -p /tmp/wordpress /tmp/wordpress-tests-lib
+          curl -sSL https://wordpress.org/latest.tar.gz | tar -xz --strip-components=1 -C /tmp/wordpress
+          curl -sSL https://codeload.github.com/WordPress/wordpress-develop/tar.gz/refs/heads/trunk | tar -xz --strip-components=3 -C /tmp/wordpress-tests-lib wordpress-develop-trunk/tests/phpunit/includes wordpress-develop-trunk/tests/phpunit/data
+          cat <<'PHP' > /tmp/wordpress-tests-lib/wp-tests-config.php
+          <?php
+          define( 'ABSPATH', '/tmp/wordpress/' );
+          define( 'WP_DEFAULT_THEME', 'yachtly' );
+          define( 'WP_DEBUG', true );
+          define( 'DB_NAME', 'yachtly_wp_tests' );
+          define( 'DB_USER', 'root' );
+          define( 'DB_PASSWORD', 'root' );
+          define( 'DB_HOST', '127.0.0.1' );
+          define( 'DB_CHARSET', 'utf8mb4' );
+          define( 'DB_COLLATE', '' );
+          $table_prefix = 'wptests_';
+          define( 'WP_TESTS_DOMAIN', 'example.org' );
+          define( 'WP_TESTS_EMAIL', 'admin@example.org' );
+          define( 'WP_TESTS_TITLE', 'Test Site' );
+          define( 'WP_PHP_BINARY', 'php' );
+          PHP
+
+      - name: Run integration tests
+        env:
+          WP_TESTS_DIR: /tmp/wordpress-tests-lib
+        run: composer test:integration
+
+  e2e:
+    name: Playwright E2E & WCAG 2.2 AA
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: yachtly_e2e
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mysqli
+          coverage: none
+
+      - name: Install Playwright
+        run: |
+          npm ci || npm install
+          npx playwright install --with-deps chromium
+
+      - name: Boot temporary WordPress server
+        run: |
+          curl -sSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x /usr/local/bin/wp
+          mkdir -p /tmp/wp-e2e
+          wp core download --path=/tmp/wp-e2e
+          wp config create --path=/tmp/wp-e2e --dbname=yachtly_e2e --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php="define( 'WP_ENVIRONMENT_TYPE', 'local' );"
+          wp core install --path=/tmp/wp-e2e --url=http://127.0.0.1:8899 --title="Yachtly" --admin_user=admin --admin_password=password --admin_email=admin@example.org --skip-email
+          ln -s "$PWD" /tmp/wp-e2e/wp-content/themes/yachtly
+          wp theme activate yachtly --path=/tmp/wp-e2e
+          wp plugin install secure-custom-fields polylang contact-form-7 --activate --path=/tmp/wp-e2e
+          wp rewrite structure '/%postname%/' --hard --path=/tmp/wp-e2e
+          wp eval --path=/tmp/wp-e2e '
+            $model = new PLL_Admin_Model( PLL()->options );
+            $model->add_language( array( "name" => "English", "slug" => "en", "locale" => "en_US", "rtl" => 0, "flag" => "us", "term_group" => 1 ) );
+            $model->add_language( array( "name" => "Français", "slug" => "fr", "locale" => "fr_FR", "rtl" => 0, "flag" => "fr", "term_group" => 2 ) );
+            $opts = get_option( "polylang" );
+            $opts["default_lang"] = "en";
+            $opts["hide_default"] = 1;
+            update_option( "polylang", $opts );
+            pll_set_post_language( 1, "en" );
+            $fr_id = wp_insert_post( array( "post_title" => "Bienvenue", "post_content" => "Contenu test.", "post_status" => "publish", "post_type" => "post", "post_author" => 1 ) );
+            pll_set_post_language( $fr_id, "fr" );
+            pll_save_post_translations( array( "en" => 1, "fr" => $fr_id ) );
+            $en_menu = wp_create_nav_menu( "Primary EN" );
+            $parent_id = wp_update_nav_menu_item( $en_menu, 0, array( "menu-item-title" => "Pages", "menu-item-url" => home_url( "/" ), "menu-item-status" => "publish", "menu-item-type" => "custom" ) );
+            wp_update_nav_menu_item( $en_menu, 0, array( "menu-item-title" => "About", "menu-item-url" => home_url( "/about/" ), "menu-item-parent-id" => $parent_id, "menu-item-status" => "publish", "menu-item-type" => "custom" ) );
+            $fr_menu = wp_create_nav_menu( "Principal FR" );
+            wp_update_nav_menu_item( $fr_menu, 0, array( "menu-item-title" => "Accueil", "menu-item-url" => home_url( "/fr/" ), "menu-item-status" => "publish", "menu-item-type" => "custom" ) );
+            set_theme_mod( "nav_menu_locations", array( "primary" => $en_menu ) );
+            $opts = get_option( "polylang" );
+            $opts["nav_menus"]["yachtly"]["primary"] = array( "en" => $en_menu, "fr" => $fr_menu );
+            update_option( "polylang", $opts );
+            $cf7 = WPCF7_ContactForm::get_template();
+            $cf7->set_title( "Footer Newsletter" );
+            $props = $cf7->get_properties();
+            $props["form"] = "<label for=\"yachtly-footer-email\" class=\"screen-reader-text\">Email address</label>[email* your-email id:yachtly-footer-email autocomplete:email placeholder \"Enter email\"]<button class=\"email-btn\" type=\"submit\" aria-label=\"Subscribe\"><i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></button>";
+            $cf7->set_properties( $props );
+            $cf7_id = $cf7->save();
+            set_theme_mod( "yachtly_footer_newsletter_shortcode", sprintf( "[contact-form-7 id=\"%d\" title=\"Footer Newsletter\"]", $cf7_id ) );
+          '
+          wp rewrite flush --hard --path=/tmp/wp-e2e
+          php -S 127.0.0.1:8899 -t /tmp/wp-e2e >/tmp/wp-server.log 2>&1 &
+          sleep 2
+
+      - name: Run Playwright accessibility and E2E tests
+        env:
+          WP_BASE_URL: http://127.0.0.1:8899
+        run: npx playwright test --grep-invert "visual regression"

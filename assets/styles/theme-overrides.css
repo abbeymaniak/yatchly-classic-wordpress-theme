@@ -1,0 +1,531 @@
+/*
+ * Yachtly theme overrides: accessibility (WCAG 2.2 AA), WordPress integration,
+ * Polylang language switcher, keyboard navigation, and default template styling.
+ */
+
+html {
+	scroll-padding-top: 110px;
+}
+
+/* WordPress & WCAG 2.2 AA screen-reader-text + skip link */
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+	background-color: #ffffff;
+	border: 2px solid var(--theme-color2, #00142B);
+	border-radius: 4px;
+	clip-path: none;
+	color: var(--theme-color2, #00142B);
+	display: block;
+	font-size: 0.95rem;
+	font-weight: 600;
+	height: auto;
+	left: 12px;
+	line-height: 1.4;
+	padding: 12px 20px;
+	text-decoration: none;
+	top: 12px;
+	width: auto;
+	z-index: 100000;
+}
+
+/* High-contrast focus ring (WCAG 2.2 1.4.11 & 2.4.11) */
+:focus-visible {
+	outline: 3px solid var(--theme-color1, #C8964B);
+	outline-offset: 2px;
+}
+
+/* WordPress admin bar offset (overlay and sticky headers only, not relative flow) */
+body.admin-bar .main-header.header-style-one:not(.header-solid),
+body.admin-bar .main-header.fixed-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .main-header.header-style-one:not(.header-solid),
+	body.admin-bar .main-header.fixed-header {
+		top: 46px;
+	}
+}
+
+/* Sticky header on scroll */
+.main-header.fixed-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	background-color: #ffffff;
+	box-shadow: 0 6px 24px rgba(0, 20, 43, 0.1);
+	z-index: 9999;
+}
+
+.main-header.fixed-header .main-menu .navigation > li > a,
+.main-header.fixed-header .main-menu .navigation > li > .dropdown-btn,
+.main-header.fixed-header .ui-btn-outer .search-btn,
+.main-header.fixed-header .mobile-nav-toggler,
+.main-header.fixed-header .logo .site-title-link {
+	color: var(--headings-color, #00142B);
+}
+
+/* Header logo image sizing */
+.main-header .logo .custom-logo-link,
+.main-header .logo .site-title-link {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+}
+
+.main-header .logo img,
+.mobile-menu .nav-logo img {
+	max-height: 52px;
+	width: auto;
+	height: auto;
+}
+
+.footer-section-2 .footer-logo img {
+	max-height: 60px;
+	width: auto;
+	height: auto;
+}
+
+/* Accessible native button styling for header controls */
+.main-header .mobile-nav-toggler,
+.mobile-menu .close-btn {
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	min-width: 44px;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+
+.main-header .ui-btn-search .search-btn {
+	min-width: 44px;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Accessible submenu toggle buttons & WCAG 2.5.8 target sizes inside navigation */
+.main-menu .navigation > li > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+	padding-top: 6px;
+	padding-bottom: 6px;
+}
+
+.main-menu .navigation > li.dropdown {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.main-menu .navigation li.dropdown > .dropdown-btn {
+	position: static;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	min-height: 28px;
+	padding: 0 4px;
+	line-height: 1;
+}
+
+.main-menu .navigation > li > ul > li.dropdown > a::after {
+	content: none;
+}
+
+.main-menu .navigation li.dropdown.is-open > .sub-menu,
+.main-menu .navigation li.dropdown:focus-within > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: scaleY(1);
+	pointer-events: auto;
+}
+
+/* Mobile menu accessible drawer */
+.mobile-menu[hidden] {
+	display: none !important;
+}
+
+.mobile-menu {
+	z-index: 999998;
+}
+
+.mobile-menu-visible .mobile-menu .menu-box {
+	visibility: visible;
+	opacity: 1;
+	transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.mobile-menu .navigation li.dropdown {
+	display: block;
+}
+
+.mobile-menu .navigation li.dropdown > .dropdown-btn {
+	position: absolute;
+	right: 0;
+	top: 4px;
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.08);
+	border: 0;
+	cursor: pointer;
+}
+
+.mobile-menu .navigation li.dropdown > .sub-menu {
+	display: none;
+}
+
+.mobile-menu .navigation li.dropdown.is-open > .sub-menu {
+	display: block;
+}
+
+.mobile-menu .navigation li.dropdown > .dropdown-btn[aria-expanded="true"] i {
+	transform: rotate(180deg);
+}
+
+/* Search popup accessible dialog state */
+.search-popup {
+	z-index: 999999;
+}
+
+.search-popup[hidden] {
+	display: none !important;
+}
+
+.search-popup.is-open {
+	visibility: visible;
+	opacity: 1;
+	transform: translateY(0%);
+	margin-top: 0;
+}
+
+.search-popup.is-open .search-inner {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* 404 search icon contrast on #f5f5f5 input background (WCAG 1.4.11) */
+.error-page__inner .error-page__form button[type="submit"] {
+	color: var(--headings-color, #00142B);
+}
+
+/* Accessible brand-gold button contrast (brand navy #00142B on brand gold #C8964B = 7.0:1 WCAG AAA) */
+.main-header .contact-btn,
+.btn-style-two,
+.btn-style-two .btn-title {
+	color: var(--theme-color2, #00142B);
+	font-weight: 600;
+}
+
+.main-header .contact-btn:hover,
+.btn-style-two:hover,
+.btn-style-two:hover .btn-title {
+	color: #ffffff;
+}
+
+/* Polylang language switcher in header & mobile drawer */
+.yachtly-lang-switcher {
+	display: inline-flex;
+	align-items: center;
+}
+
+.yachtly-lang-switcher__list {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.yachtly-lang-switcher__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	min-height: 34px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(0, 20, 43, 0.35);
+	color: var(--headings-color, #00142B);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.yachtly-lang-switcher__link:hover,
+.yachtly-lang-switcher__link:focus-visible {
+	background-color: var(--theme-color1, #C8964B);
+	border-color: var(--theme-color1, #C8964B);
+	color: #00142B;
+}
+
+.yachtly-lang-switcher__link[aria-current="true"] {
+	background-color: #00142B;
+	border-color: #00142B;
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.main-header.fixed-header .yachtly-lang-switcher__link {
+	border-color: rgba(0, 20, 43, 0.35);
+	color: #00142B;
+}
+
+.main-header.fixed-header .yachtly-lang-switcher__link[aria-current="true"] {
+	background-color: #00142B;
+	border-color: #00142B;
+	color: #ffffff;
+}
+
+.mobile-menu .yachtly-lang-switcher {
+	padding: 16px 25px 8px;
+}
+
+.mobile-menu .yachtly-lang-switcher__link {
+	border-color: rgba(255, 255, 255, 0.45);
+	color: #ffffff;
+}
+
+.mobile-menu .yachtly-lang-switcher__link[aria-current="true"] {
+	background-color: var(--theme-color1, #C8964B);
+	border-color: var(--theme-color1, #C8964B);
+	color: #00142B;
+}
+
+/* Header background for non-hero standard pages (default templates) */
+.main-header.header-solid:not(.fixed-header) {
+	position: relative;
+	background-color: #00142B;
+}
+
+.main-header.header-solid:not(.fixed-header) .main-menu .navigation > li > a,
+.main-header.header-solid:not(.fixed-header) .main-menu .navigation > li > .dropdown-btn,
+.main-header.header-solid:not(.fixed-header) .ui-btn-outer .search-btn,
+.main-header.header-solid:not(.fixed-header) .mobile-nav-toggler,
+.main-header.header-solid:not(.fixed-header) .logo .site-title-link,
+.main-header.header-solid:not(.fixed-header) .yachtly-lang-switcher__link {
+	color: #ffffff;
+}
+
+.main-header.header-solid:not(.fixed-header) .yachtly-lang-switcher__link {
+	border-color: rgba(255, 255, 255, 0.45);
+}
+
+.main-header.header-solid:not(.fixed-header) .yachtly-lang-switcher__link[aria-current="true"] {
+	background-color: #ffffff;
+	border-color: #ffffff;
+	color: #00142B;
+}
+
+/* Footer background image & Contact Form 7 newsletter styling */
+.footer-section-2 .footer-bg-media {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.footer-section-2 .footer-form-content .wpcf7 form {
+	position: relative;
+}
+
+.footer-section-2 .footer-form-content .wpcf7 p {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	position: relative;
+}
+
+.footer-section-2 .footer-form-content .wpcf7 .wpcf7-form-control-wrap {
+	flex: 1 1 auto;
+	display: block;
+}
+
+.footer-section-2 .footer-form-content .wpcf7 input[type="email"] {
+	width: 100%;
+	padding-right: 60px;
+}
+
+.footer-section-2 .footer-form-content .wpcf7-response-output {
+	color: #ffffff;
+	border-color: var(--theme-color1, #C8964B);
+	margin: 12px 0 0;
+	padding: 8px 12px;
+	font-size: 14px;
+}
+
+/* Footer text contrast guarantee */
+.footer-section-2 .footer-bottom-wrapper p,
+.footer-section-2 .footer-list li a,
+.footer-section-2 .list-area li a,
+.footer-section-2 .user-links li,
+.footer-section-2 .user-links li a,
+.footer-section-2 .footer-form-content .lebel-text {
+	color: #e2e8f0;
+}
+
+.footer-section-2 .footer-list li a:hover,
+.footer-section-2 .list-area li a:hover,
+.footer-section-2 .user-links li a:hover {
+	color: var(--theme-color1, #C8964B);
+}
+
+/* Default WordPress page / archive / search / single layout */
+.yachtly-main-content {
+	min-height: 55vh;
+}
+
+.yachtly-default-section {
+	padding: 80px 0;
+}
+
+.yachtly-entry-card {
+	background: #ffffff;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 8px 28px rgba(0, 20, 43, 0.06);
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.yachtly-entry-card__body {
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	flex: 1 1 auto;
+}
+
+.yachtly-entry-card__meta {
+	font-size: 14px;
+	color: #4a5568;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.yachtly-entry-card__meta a {
+	color: #334155;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.yachtly-entry-card__title {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.3;
+}
+
+.yachtly-entry-card__title a {
+	color: #00142B;
+	text-decoration: none;
+}
+
+.yachtly-entry-card__title a:hover {
+	color: #8f6321;
+	text-decoration: underline;
+}
+
+.yachtly-prose a {
+	color: #00142B;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.yachtly-pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 40px;
+}
+
+.yachtly-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	color: #00142B;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.yachtly-pagination .page-numbers.current,
+.yachtly-pagination .page-numbers:hover {
+	background-color: #00142B;
+	border-color: #00142B;
+	color: #ffffff;
+}
+
+/* Back-to-top button visibility */
+.back-to-top {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	min-width: 44px;
+	min-height: 44px;
+	transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.back-to-top.show {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+/* Ensure text containers never clip when translated into longer languages (FR/DE) */
+.main-header .contact-btn,
+.btn-style-two,
+.yachtly-lang-switcher__link {
+	white-space: normal;
+	height: auto;
+	min-height: 44px;
+}
+
+/* Respect prefers-reduced-motion (WCAG 2.2 §13.7) */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
