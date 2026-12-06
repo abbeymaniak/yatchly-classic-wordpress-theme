@@ -1,0 +1,57 @@
+{
+	"key": "group_yachtly_cpt_crew",
+	"title": "Crew Member Details",
+	"fields": [
+		{
+			"key": "field_crew_role",
+			"label": "Role / Title",
+			"name": "crew_role",
+			"type": "text",
+			"required": 1,
+			"maxlength": 80,
+			"default_value": "Lead Yacht Captain",
+			"instructions": "Shown below the crew member name on cards and profile pages."
+		},
+		{
+			"key": "field_crew_facebook",
+			"label": "Facebook URL",
+			"name": "crew_facebook",
+			"type": "url",
+			"instructions": "Optional Facebook profile URL."
+		},
+		{
+			"key": "field_crew_twitter",
+			"label": "X / Twitter URL",
+			"name": "crew_twitter",
+			"type": "url",
+			"instructions": "Optional X / Twitter profile URL."
+		},
+		{
+			"key": "field_crew_youtube",
+			"label": "YouTube URL",
+			"name": "crew_youtube",
+			"type": "url",
+			"instructions": "Optional YouTube profile URL."
+		},
+		{
+			"key": "field_crew_pinterest",
+			"label": "Pinterest URL",
+			"name": "crew_pinterest",
+			"type": "url",
+			"instructions": "Optional Pinterest profile URL."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "crew"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796579200
+}

@@ -1,0 +1,54 @@
+{
+	"key": "group_yachtly_cpt_yacht",
+	"title": "Yacht Details",
+	"fields": [
+		{
+			"key": "field_yacht_beds",
+			"label": "Beds",
+			"name": "yacht_beds",
+			"type": "text",
+			"maxlength": 30,
+			"default_value": "4 Beds",
+			"instructions": "Displayed on yacht cards and details (e.g. 4 Beds)."
+		},
+		{
+			"key": "field_yacht_guests",
+			"label": "Guests",
+			"name": "yacht_guests",
+			"type": "text",
+			"maxlength": 30,
+			"default_value": "5 Guests",
+			"instructions": "Maximum guest capacity label (e.g. 5 Guests)."
+		},
+		{
+			"key": "field_yacht_length",
+			"label": "Length",
+			"name": "yacht_length",
+			"type": "text",
+			"maxlength": 30,
+			"default_value": "357 m",
+			"instructions": "Yacht length label (e.g. 357 m)."
+		},
+		{
+			"key": "field_yacht_price",
+			"label": "Price",
+			"name": "yacht_price",
+			"type": "text",
+			"maxlength": 40,
+			"instructions": "Optional charter or sale price displayed on listing and detail pages."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "yacht"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796579200
+}
