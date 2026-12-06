@@ -1,0 +1,264 @@
+{
+	"key": "group_yachtly_home",
+	"title": "Homepage",
+	"fields": [
+		{ "key": "field_home_tab_hero", "label": "Hero", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_hero_image", "label": "Hero background image", "name": "hero_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Full-bleed hero background image (at least 1920 x 1080 px)." },
+		{ "key": "field_home_hero_title_accent", "label": "Hero title accent line", "name": "hero_title_accent", "type": "text", "required": 1, "maxlength": 60, "default_value": "Experience Luxury", "instructions": "Highlighted first part of the main H1 heading." },
+		{ "key": "field_home_hero_title_rest", "label": "Hero title second line", "name": "hero_title_rest", "type": "text", "maxlength": 80, "default_value": "On the open sea", "instructions": "Second line of the main H1 heading." },
+		{ "key": "field_home_hero_cta", "label": "Hero CTA button", "name": "hero_cta", "type": "link", "return_format": "array", "instructions": "Primary button below the hero heading. Leave empty to hide." },
+		{ "key": "field_home_hero_card_image", "label": "Hero side card image", "name": "hero_card_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Thumbnail shown inside the right-hand hero highlight card." },
+		{ "key": "field_home_hero_card_badge", "label": "Hero side card label", "name": "hero_card_badge", "type": "text", "maxlength": 30, "default_value": "yachtly", "instructions": "Short brand label inside the hero highlight card." },
+		{ "key": "field_home_hero_card_title", "label": "Hero side card headline", "name": "hero_card_title", "type": "textarea", "rows": 2, "new_lines": "", "maxlength": 100, "default_value": "Premium • Private\n• Personalized", "instructions": "Short tagline inside the hero highlight card." },
+		{ "key": "field_home_hero_card_link", "label": "Hero side card link", "name": "hero_card_link", "type": "link", "return_format": "array", "instructions": "Link for the arrow button on the hero highlight card." },
+
+		{ "key": "field_home_tab_services", "label": "Services Strip", "name": "", "type": "tab", "placement": "top" },
+		{
+			"key": "field_home_services_items",
+			"label": "Service Highlights",
+			"name": "services_items",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 4,
+			"button_label": "Add service highlight",
+			"instructions": "Four highlight cards shown directly beneath the hero.",
+			"sub_fields": [
+				{ "key": "field_home_services_icon", "label": "Icon image", "name": "icon", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "parent_repeater": "field_home_services_items" },
+				{ "key": "field_home_services_title", "label": "Title", "name": "title", "type": "text", "maxlength": 60, "parent_repeater": "field_home_services_items" },
+				{ "key": "field_home_services_text", "label": "Description", "name": "text", "type": "textarea", "rows": 2, "new_lines": "", "maxlength": 180, "parent_repeater": "field_home_services_items" }
+			]
+		},
+
+		{ "key": "field_home_tab_about", "label": "About", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_about_subtitle", "label": "Section eyebrow", "name": "about_subtitle", "type": "text", "maxlength": 40, "default_value": "About Us", "instructions": "Small label above the About heading." },
+		{ "key": "field_home_about_title_accent", "label": "Heading accent words", "name": "about_title_accent", "type": "text", "maxlength": 40, "default_value": "About Our", "instructions": "Styled leading words of the About H2." },
+		{ "key": "field_home_about_title_rest", "label": "Heading remainder", "name": "about_title_rest", "type": "text", "maxlength": 80, "default_value": "Yacht Experience", "instructions": "Remaining text of the About H2." },
+		{ "key": "field_home_about_text", "label": "Description", "name": "about_text", "type": "textarea", "rows": 4, "new_lines": "", "maxlength": 450, "instructions": "Main introductory paragraph." },
+		{ "key": "field_home_about_small_image", "label": "Left small photo", "name": "about_small_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Small photo beside the bullet highlights." },
+		{
+			"key": "field_home_about_highlights",
+			"label": "Bullet Highlights",
+			"name": "about_highlights",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 6,
+			"button_label": "Add highlight",
+			"instructions": "Checklist items beside the small About image.",
+			"sub_fields": [
+				{ "key": "field_home_about_highlight_text", "label": "Item text", "name": "text", "type": "text", "maxlength": 100, "parent_repeater": "field_home_about_highlights" }
+			]
+		},
+		{ "key": "field_home_about_cta", "label": "About CTA button", "name": "about_cta", "type": "link", "return_format": "array", "instructions": "Button linking to the About page." },
+		{ "key": "field_home_about_image_1", "label": "Collage photo 1 (tall)", "name": "about_image_1", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Tall left photo in the right-hand collage." },
+		{ "key": "field_home_about_image_2", "label": "Collage photo 2 (top right)", "name": "about_image_2", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Top-right photo in the collage." },
+		{ "key": "field_home_about_image_3", "label": "Collage photo 3 (bottom right)", "name": "about_image_3", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Bottom-right photo in the collage." },
+		{ "key": "field_home_about_year_label", "label": "Experience label", "name": "about_year_label", "type": "text", "maxlength": 50, "default_value": "Experience since 1990 Year", "instructions": "Small caption above the founding year." },
+		{ "key": "field_home_about_year_prefix", "label": "Year first digits", "name": "about_year_prefix", "type": "text", "maxlength": 6, "default_value": "19", "instructions": "First half of the large year badge (e.g. 19)." },
+		{ "key": "field_home_about_year_suffix", "label": "Year accented digits", "name": "about_year_suffix", "type": "text", "maxlength": 6, "default_value": "90", "instructions": "Accented second half of the large year badge (e.g. 90)." },
+
+		{ "key": "field_home_tab_fleet", "label": "Yacht Fleet", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_fleet_bg_image", "label": "Section background image", "name": "fleet_bg_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Background image for the Yacht Fleet carousel section." },
+		{ "key": "field_home_fleet_subtitle", "label": "Section eyebrow", "name": "fleet_subtitle", "type": "text", "maxlength": 40, "default_value": "YACHT FLEET", "instructions": "Eyebrow label above the Fleet heading. Yacht cards come from the Yachts post type." },
+		{ "key": "field_home_fleet_title_accent", "label": "Heading accent words", "name": "fleet_title_accent", "type": "text", "maxlength": 40, "default_value": "Explore Our", "instructions": "Leading accent words of the Fleet heading." },
+		{ "key": "field_home_fleet_title_rest", "label": "Heading remainder", "name": "fleet_title_rest", "type": "text", "maxlength": 80, "default_value": "Premium Yacht Fleet", "instructions": "Remaining text of the Fleet heading." },
+		{ "key": "field_home_fleet_info_text", "label": "Bottom callout prefix text", "name": "fleet_info_text", "type": "text", "maxlength": 120, "default_value": "Discover The Care You Deserve -", "instructions": "Short text before the bottom CTA link." },
+		{ "key": "field_home_fleet_info_link", "label": "Bottom callout link", "name": "fleet_info_link", "type": "link", "return_format": "array", "instructions": "Bottom CTA link under the Yacht Fleet slider." },
+
+		{ "key": "field_home_tab_packages", "label": "Packages", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_packages_subtitle", "label": "Section eyebrow", "name": "packages_subtitle", "type": "text", "maxlength": 40, "default_value": "PACKAGES", "instructions": "Eyebrow above Packages heading. Rows come from the Packages post type." },
+		{ "key": "field_home_packages_title_accent", "label": "Heading accent words", "name": "packages_title_accent", "type": "text", "maxlength": 40, "default_value": "Choose Your", "instructions": "Leading accent words of the Packages heading." },
+		{ "key": "field_home_packages_title_rest", "label": "Heading remainder", "name": "packages_title_rest", "type": "text", "maxlength": 80, "default_value": "Perfect Sea Experience", "instructions": "Remaining text of the Packages heading." },
+		{ "key": "field_home_packages_cta", "label": "Explore All button", "name": "packages_cta", "type": "link", "return_format": "array", "instructions": "Button linking to the full Packages page." },
+
+		{ "key": "field_home_tab_destinations", "label": "Destinations", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_destinations_subtitle", "label": "Section eyebrow", "name": "destinations_subtitle", "type": "text", "maxlength": 40, "default_value": "popular destination", "instructions": "Eyebrow above Destinations heading. Tabs come from the Destinations post type." },
+		{ "key": "field_home_destinations_title_accent", "label": "Heading accent words", "name": "destinations_title_accent", "type": "text", "maxlength": 40, "default_value": "Explore The", "instructions": "Leading accent words of the Destinations heading." },
+		{ "key": "field_home_destinations_title_rest", "label": "Heading remainder", "name": "destinations_title_rest", "type": "text", "maxlength": 100, "default_value": "World’s Finest Coastal Destinations", "instructions": "Remaining text of the Destinations heading." },
+
+		{ "key": "field_home_tab_why", "label": "Why Choose Us", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_why_bg_image", "label": "Section background image", "name": "why_bg_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Background photo for the Why Choose Us section." },
+		{ "key": "field_home_why_subtitle", "label": "Section eyebrow", "name": "why_subtitle", "type": "text", "maxlength": 40, "default_value": "Why Choose Us", "instructions": "Eyebrow label." },
+		{ "key": "field_home_why_title_accent", "label": "Heading accent words", "name": "why_title_accent", "type": "text", "maxlength": 40, "default_value": "Why Our", "instructions": "Leading accent words of the Why Choose Us heading." },
+		{ "key": "field_home_why_title_rest", "label": "Heading remainder", "name": "why_title_rest", "type": "text", "maxlength": 100, "default_value": "Yacht Experiences Stand Above the Rest", "instructions": "Remaining text of the heading." },
+		{
+			"key": "field_home_why_items",
+			"label": "Reasons",
+			"name": "why_items",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 4,
+			"button_label": "Add reason",
+			"instructions": "Four reason cards shown in the Why Choose Us grid.",
+			"sub_fields": [
+				{ "key": "field_home_why_icon", "label": "Icon image", "name": "icon", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "parent_repeater": "field_home_why_items" },
+				{ "key": "field_home_why_title", "label": "Title", "name": "title", "type": "text", "maxlength": 60, "parent_repeater": "field_home_why_items" },
+				{ "key": "field_home_why_text", "label": "Description", "name": "text", "type": "textarea", "rows": 2, "new_lines": "", "maxlength": 200, "parent_repeater": "field_home_why_items" }
+			]
+		},
+
+		{ "key": "field_home_tab_marquee", "label": "Marquee Banner", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_marquee_bg_image", "label": "Banner background image", "name": "marquee_bg_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Wide scenic yacht image behind the marquee band." },
+		{
+			"key": "field_home_marquee_items",
+			"label": "Marquee words",
+			"name": "marquee_items",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 10,
+			"button_label": "Add word",
+			"instructions": "Short words repeated across the decorative marquee strip.",
+			"sub_fields": [
+				{ "key": "field_home_marquee_word", "label": "Word", "name": "word", "type": "text", "maxlength": 30, "parent_repeater": "field_home_marquee_items" }
+			]
+		},
+
+		{ "key": "field_home_tab_pricing", "label": "Pricing", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_pricing_subtitle", "label": "Section eyebrow", "name": "pricing_subtitle", "type": "text", "maxlength": 40, "default_value": "Pricing Table", "instructions": "Eyebrow above Pricing heading." },
+		{ "key": "field_home_pricing_title_accent", "label": "Heading accent words", "name": "pricing_title_accent", "type": "text", "maxlength": 40, "default_value": "Choose Your", "instructions": "Leading accent words of the Pricing heading." },
+		{ "key": "field_home_pricing_title_rest", "label": "Heading remainder", "name": "pricing_title_rest", "type": "text", "maxlength": 90, "default_value": "Plan According To Your Need", "instructions": "Remaining text of the Pricing heading." },
+		{
+			"key": "field_home_pricing_plans",
+			"label": "Pricing Plans",
+			"name": "pricing_plans",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 3,
+			"button_label": "Add pricing plan",
+			"instructions": "Up to three pricing plan cards.",
+			"sub_fields": [
+				{ "key": "field_home_plan_category", "label": "Category label", "name": "category", "type": "text", "maxlength": 40, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_badge", "label": "Plan badge", "name": "badge", "type": "text", "maxlength": 50, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_price", "label": "Price", "name": "price", "type": "text", "maxlength": 20, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_caption", "label": "Billing note", "name": "caption", "type": "text", "maxlength": 80, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_savings", "label": "Savings tag", "name": "savings", "type": "text", "maxlength": 30, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_featured", "label": "Highlight this plan", "name": "featured", "type": "true_false", "ui": 1, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_features", "label": "Features (one per line)", "name": "features", "type": "textarea", "rows": 6, "new_lines": "", "maxlength": 600, "parent_repeater": "field_home_pricing_plans" },
+				{ "key": "field_home_plan_button", "label": "Plan CTA button", "name": "button", "type": "link", "return_format": "array", "parent_repeater": "field_home_pricing_plans" }
+			]
+		},
+		{
+			"key": "field_home_pricing_guarantees",
+			"label": "Bottom Guarantees",
+			"name": "pricing_guarantees",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 4,
+			"button_label": "Add guarantee",
+			"instructions": "Trust items displayed below the pricing cards.",
+			"sub_fields": [
+				{ "key": "field_home_pricing_guarantee_text", "label": "Text", "name": "text", "type": "text", "maxlength": 60, "parent_repeater": "field_home_pricing_guarantees" }
+			]
+		},
+
+		{ "key": "field_home_tab_amenities", "label": "Amenities", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_amenities_image", "label": "Left feature image", "name": "amenities_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Large left-side yacht interior photo." },
+		{ "key": "field_home_amenities_subtitle", "label": "Section eyebrow", "name": "amenities_subtitle", "type": "text", "maxlength": 50, "default_value": "features and amenities", "instructions": "Eyebrow label." },
+		{ "key": "field_home_amenities_title_accent", "label": "Heading accent words", "name": "amenities_title_accent", "type": "text", "maxlength": 50, "default_value": "Unmatched Comfort", "instructions": "Leading accent words of the Amenities heading." },
+		{ "key": "field_home_amenities_title_rest", "label": "Heading remainder", "name": "amenities_title_rest", "type": "text", "maxlength": 80, "default_value": "and Elegance Afloat", "instructions": "Remaining text of the heading." },
+		{
+			"key": "field_home_amenities_items",
+			"label": "Amenities List",
+			"name": "amenities_items",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 6,
+			"button_label": "Add amenity",
+			"instructions": "Rows displayed in the Amenities section.",
+			"sub_fields": [
+				{ "key": "field_home_amenity_icon", "label": "Icon image", "name": "icon", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "parent_repeater": "field_home_amenities_items" },
+				{ "key": "field_home_amenity_title", "label": "Title", "name": "title", "type": "text", "maxlength": 60, "parent_repeater": "field_home_amenities_items" },
+				{ "key": "field_home_amenity_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "parent_repeater": "field_home_amenities_items" }
+			]
+		},
+
+		{ "key": "field_home_tab_crew", "label": "Cabin Crew", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_crew_subtitle", "label": "Section eyebrow", "name": "crew_subtitle", "type": "text", "maxlength": 40, "default_value": "Cabin Crew", "instructions": "Eyebrow above Cabin Crew heading. Crew cards come from the Crew post type." },
+		{ "key": "field_home_crew_title_accent", "label": "Heading accent words", "name": "crew_title_accent", "type": "text", "maxlength": 40, "default_value": "Our Skilled", "instructions": "Leading accent words of the Crew heading." },
+		{ "key": "field_home_crew_title_rest", "label": "Heading remainder", "name": "crew_title_rest", "type": "text", "maxlength": 80, "default_value": "& Friendly Cabin Crew Team", "instructions": "Remaining text of the Crew heading." },
+		{ "key": "field_home_crew_cta_avatar", "label": "Bottom callout avatar", "name": "crew_cta_avatar", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "instructions": "Small circular avatar in the bottom quote bar." },
+		{ "key": "field_home_crew_cta_text", "label": "Bottom callout text", "name": "crew_cta_text", "type": "text", "maxlength": 120, "default_value": "Let's make something great work together", "instructions": "Short text before the bottom CTA link." },
+		{ "key": "field_home_crew_cta_link", "label": "Bottom callout link", "name": "crew_cta_link", "type": "link", "return_format": "array", "instructions": "CTA link below the Crew cards." },
+
+		{ "key": "field_home_tab_gallery", "label": "Gallery", "name": "", "type": "tab", "placement": "top" },
+		{
+			"key": "field_home_gallery_items",
+			"label": "Gallery Mosaic (6 images)",
+			"name": "gallery_items",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 6,
+			"button_label": "Add gallery photo",
+			"instructions": "Up to 6 photos arranged in the two-column mosaic.",
+			"sub_fields": [
+				{ "key": "field_home_gallery_image", "label": "Photo", "name": "image", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "parent_repeater": "field_home_gallery_items" },
+				{ "key": "field_home_gallery_link", "label": "Optional Instagram URL", "name": "link", "type": "link", "return_format": "array", "parent_repeater": "field_home_gallery_items" }
+			]
+		},
+
+		{ "key": "field_home_tab_brands", "label": "Partner Brands", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_brands_title", "label": "Section caption", "name": "brands_title", "type": "text", "maxlength": 80, "default_value": "Trusted By Leading Brands", "instructions": "Centered label above the partner logos slider." },
+		{
+			"key": "field_home_brands_items",
+			"label": "Partner Logos",
+			"name": "brands_items",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 12,
+			"button_label": "Add brand logo",
+			"instructions": "Partner logos shown in the horizontal strip.",
+			"sub_fields": [
+				{ "key": "field_home_brand_logo", "label": "Logo image", "name": "logo", "type": "image", "return_format": "id", "preview_size": "thumbnail", "mime_types": "jpg, jpeg, png, webp", "parent_repeater": "field_home_brands_items" }
+			]
+		},
+
+		{ "key": "field_home_tab_testimonials", "label": "Testimonials", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_testimonials_rating", "label": "Rating score", "name": "testimonials_rating", "type": "text", "maxlength": 10, "default_value": "4.8", "instructions": "Aggregate rating shown on the left card (e.g. 4.8)." },
+		{ "key": "field_home_testimonials_rating_note", "label": "Rating note", "name": "testimonials_rating_note", "type": "textarea", "rows": 2, "new_lines": "", "maxlength": 100, "default_value": "From 3k Members,\nReviewed by Google", "instructions": "Caption next to the rating score." },
+		{ "key": "field_home_testimonials_image", "label": "Left photo", "name": "testimonials_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Portrait image beneath the rating badge." },
+		{ "key": "field_home_testimonials_subtitle", "label": "Section eyebrow", "name": "testimonials_subtitle", "type": "text", "maxlength": 40, "default_value": "Testimonial", "instructions": "Eyebrow above Testimonials heading. Reviews come from the Testimonials post type." },
+		{ "key": "field_home_testimonials_title_accent", "label": "Heading accent words", "name": "testimonials_title_accent", "type": "text", "maxlength": 40, "default_value": "The Best", "instructions": "Leading accent words of the Testimonials heading." },
+		{ "key": "field_home_testimonials_title_rest", "label": "Heading remainder", "name": "testimonials_title_rest", "type": "text", "maxlength": 90, "default_value": "Customers Says About Our Action", "instructions": "Remaining text of the heading." },
+
+		{ "key": "field_home_tab_booking", "label": "Booking", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_booking_image", "label": "Background photo", "name": "booking_image", "type": "image", "return_format": "id", "preview_size": "medium", "mime_types": "jpg, jpeg, png, webp", "instructions": "Large yacht image behind the reservation section." },
+		{ "key": "field_home_booking_watermark", "label": "Decorative background wordmark", "name": "booking_watermark", "type": "text", "maxlength": 40, "default_value": "Book Your Yacht", "instructions": "Decorative large background text (hidden from screen readers)." },
+		{ "key": "field_home_booking_subtitle", "label": "Section eyebrow", "name": "booking_subtitle", "type": "text", "maxlength": 40, "default_value": "Booking Yacht", "instructions": "Eyebrow label above the Booking heading." },
+		{ "key": "field_home_booking_title_accent", "label": "Heading accent words", "name": "booking_title_accent", "type": "text", "maxlength": 40, "default_value": "Explore the", "instructions": "Leading accent words of the Booking heading." },
+		{ "key": "field_home_booking_title_rest", "label": "Heading remainder", "name": "booking_title_rest", "type": "text", "maxlength": 80, "default_value": "Ocean in Pure Comfort", "instructions": "Remaining text of the heading." },
+		{ "key": "field_home_booking_office_label", "label": "Office label", "name": "booking_office_label", "type": "text", "maxlength": 50, "default_value": "Central Office:", "instructions": "Heading for the address block." },
+		{ "key": "field_home_booking_office_address", "label": "Office address", "name": "booking_office_address", "type": "textarea", "rows": 2, "new_lines": "", "maxlength": 160, "default_value": "16958 CA-58, Mojave, CA 93501\nUnited States", "instructions": "Office address shown beside the form." },
+		{ "key": "field_home_booking_contact_label", "label": "Contact label", "name": "booking_contact_label", "type": "text", "maxlength": 50, "default_value": "Contact Us", "instructions": "Heading for the phone and email block." },
+		{ "key": "field_home_booking_phone", "label": "Phone number", "name": "booking_phone", "type": "text", "maxlength": 40, "default_value": "+629 555-0129", "instructions": "Booking phone number." },
+		{ "key": "field_home_booking_email", "label": "Email address", "name": "booking_email", "type": "email", "default_value": "demo@example.com", "instructions": "Booking email address." },
+		{ "key": "field_home_booking_form_title", "label": "Form heading", "name": "booking_form_title", "type": "text", "maxlength": 60, "default_value": "Yacht Reservation", "instructions": "Heading inside the reservation card." },
+		{ "key": "field_home_booking_form_shortcode", "label": "Reservation form shortcode (Contact Form 7)", "name": "booking_form_shortcode", "type": "text", "maxlength": 200, "instructions": "Paste a Contact Form 7 shortcode, e.g. [contact-form-7 id=\"...\" title=\"Yacht Reservation\"]. Only Contact Form 7 shortcodes are accepted." },
+
+		{ "key": "field_home_tab_news", "label": "Latest News", "name": "", "type": "tab", "placement": "top" },
+		{ "key": "field_home_news_subtitle", "label": "Section eyebrow", "name": "news_subtitle", "type": "text", "maxlength": 40, "default_value": "News & Articles", "instructions": "Eyebrow above News heading. Cards pull the 3 latest published blog posts." },
+		{ "key": "field_home_news_title_accent", "label": "Heading accent words", "name": "news_title_accent", "type": "text", "maxlength": 40, "default_value": "Stay Informed", "instructions": "Leading accent words of the News heading." },
+		{ "key": "field_home_news_title_rest", "label": "Heading remainder", "name": "news_title_rest", "type": "text", "maxlength": 80, "default_value": "With Our Latest Blog Posts", "instructions": "Remaining text of the News heading." },
+		{ "key": "field_home_news_cta", "label": "See all articles button", "name": "news_cta", "type": "link", "return_format": "array", "instructions": "Button linking to the News archive page." }
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796579200
+}

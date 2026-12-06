@@ -11,7 +11,9 @@ final class Init {
 	/**
 	 * Page classes to boot, one per line.
 	 */
-	private const CLASSES = array();
+	private const CLASSES = array(
+		Homepage::class,
+	);
 
 	/**
 	 * Instantiate each registered page class.

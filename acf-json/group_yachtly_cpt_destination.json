@@ -1,0 +1,48 @@
+{
+	"key": "group_yachtly_cpt_destination",
+	"title": "Destination Details",
+	"fields": [
+		{
+			"key": "field_destination_region",
+			"label": "Secondary Location / Sea Label",
+			"name": "destination_region",
+			"type": "text",
+			"maxlength": 60,
+			"default_value": "Atlantic",
+			"instructions": "Shown under the right-hand destination image (e.g. Atlantic)."
+		},
+		{
+			"key": "field_destination_secondary_image",
+			"label": "Secondary Image",
+			"name": "destination_secondary_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Right-hand destination thumbnail image. Use the Featured Image for the left-hand photo."
+		},
+		{
+			"key": "field_destination_map_bg",
+			"label": "Map Background Image",
+			"name": "destination_map_bg",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Background coastal map image for the destination tab panel."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "destination"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796579200
+}

@@ -1,0 +1,39 @@
+{
+	"key": "group_yachtly_cpt_testimonial",
+	"title": "Testimonial Details",
+	"fields": [
+		{
+			"key": "field_testimonial_quote",
+			"label": "Quote",
+			"name": "testimonial_quote",
+			"type": "textarea",
+			"required": 1,
+			"rows": 4,
+			"new_lines": "",
+			"maxlength": 500,
+			"instructions": "Client review text shown inside the testimonial card."
+		},
+		{
+			"key": "field_testimonial_author_role",
+			"label": "Author Role / Title",
+			"name": "testimonial_author_role",
+			"type": "text",
+			"maxlength": 80,
+			"default_value": "Senior Project Manager",
+			"instructions": "Shown below the reviewer name. Use the Featured Image for the reviewer avatar."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "testimonial"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796579200
+}

@@ -11,7 +11,13 @@ final class Init {
 	/**
 	 * Post type classes to boot, one per line.
 	 */
-	private const CLASSES = array();
+	private const CLASSES = array(
+		Yacht::class,
+		Crew::class,
+		Destination::class,
+		Package::class,
+		Testimonial::class,
+	);
 
 	/**
 	 * Instantiate each registered post type class.

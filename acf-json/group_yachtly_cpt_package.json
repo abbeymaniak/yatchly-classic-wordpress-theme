@@ -1,0 +1,46 @@
+{
+	"key": "group_yachtly_cpt_package",
+	"title": "Package Details",
+	"fields": [
+		{
+			"key": "field_package_price",
+			"label": "Price",
+			"name": "package_price",
+			"type": "text",
+			"required": 1,
+			"maxlength": 20,
+			"default_value": "$70",
+			"instructions": "Main package price (e.g. $70)."
+		},
+		{
+			"key": "field_package_period",
+			"label": "Billing Period",
+			"name": "package_period",
+			"type": "text",
+			"maxlength": 30,
+			"default_value": "/Per hour",
+			"instructions": "Unit shown next to price (e.g. /Per hour)."
+		},
+		{
+			"key": "field_package_link",
+			"label": "Link",
+			"name": "package_link",
+			"type": "link",
+			"return_format": "array",
+			"instructions": "Destination URL and accessible label for the package arrow button."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "package"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796579200
+}

@@ -510,12 +510,77 @@ body.admin-bar .main-header.fixed-header {
 }
 
 /* Ensure text containers never clip when translated into longer languages (FR/DE) */
-.main-header .contact-btn,
 .btn-style-two,
 .yachtly-lang-switcher__link {
 	white-space: normal;
 	height: auto;
 	min-height: 44px;
+}
+
+/* Keep desktop header navigation and CTA button on one crisp horizontal row */
+.main-header .header-lower .nav-outer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.main-header .header-lower .header-left {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.main-header .main-menu .navigation {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 20px;
+}
+
+.main-header .main-menu .navigation > li {
+	margin-right: 0 !important;
+	flex-shrink: 0;
+}
+
+.main-header .outer-box {
+	flex-shrink: 0;
+}
+
+.main-header .ui-btn-outer {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: nowrap;
+}
+
+.main-header .contact-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 22px;
+	min-height: 44px;
+	height: auto;
+	border-radius: 999px;
+	line-height: 1.2;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+@media (max-width: 1360px) {
+	.main-header .header-lower .header-left {
+		gap: 16px;
+	}
+
+	.main-header .main-menu .navigation {
+		gap: 14px;
+	}
+
+	.main-header .contact-btn {
+		padding: 10px 18px;
+	}
 }
 
 /* Respect prefers-reduced-motion (WCAG 2.2 §13.7) */
@@ -529,3 +594,207 @@ body.admin-bar .main-header.fixed-header {
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Homepage layout, accessible tabs, and WCAG 2.2 AA contrast polish */
+.yachtly-cover-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.hero-section-2 .hero-2::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(0, 20, 43, 0.35) 0%, rgba(0, 20, 43, 0.65) 100%);
+	z-index: 0;
+	pointer-events: none;
+}
+
+.hero-section-2 .hero-2 .hero-box-items {
+	position: relative;
+	z-index: 2;
+}
+
+.hero-section-2 .social-text a {
+	color: var(--headings-color, #00142B);
+	font-weight: 500;
+}
+
+.destination-section .default-tabs .tab-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.destination-section .default-tabs .tab-buttons .tab-btn {
+	cursor: pointer;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #f3f6fd;
+	border: 1px solid rgba(0, 20, 43, 0.16);
+	color: var(--headings-color, #00142B);
+}
+
+.destination-section .default-tabs .tab-buttons .tab-btn:hover,
+.destination-section .default-tabs .tab-buttons .tab-btn:hover .title,
+.destination-section .default-tabs .tab-buttons .tab-btn.active-btn,
+.destination-section .default-tabs .tab-buttons .tab-btn.active-btn .title {
+	background-color: var(--theme-color1, #C8964B);
+	border-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	font-weight: 600;
+}
+
+.package-section .package-block-one .inner-box.active .pricing-box .price sub {
+	color: #f8fafc;
+}
+
+/* Keep focusable social and gallery icon links keyboard-reachable (WCAG 2.1.1) */
+.team-block-one .inner-block .image-box .social-icon {
+	visibility: visible;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.team-block-one .inner-block:hover .image-box .social-icon,
+.team-block-one .inner-block:focus-within .image-box .social-icon {
+	opacity: 1;
+}
+
+.gallery-block-two .inner-block .image-block .icon {
+	visibility: visible;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.gallery-block-two .inner-block:hover .image-block .icon,
+.gallery-block-two .inner-block:focus-within .image-block .icon,
+.gallery-block-two .inner-block .image-block .icon:focus-visible {
+	opacity: 1;
+}
+
+.destination-section .tabs-content .tab[hidden] {
+	display: none !important;
+}
+
+.service-section .service-block-one .link-btns,
+.news-section .news-block-one .read-more-btn,
+.news-section .news-block-one .news-tag li,
+.news-section .news-block-one .news-tag li a,
+.pricing-section .pricing-block-one .price-header .text,
+.pricing-section .pricing-block-one .price-header .text-2,
+.pricing-section .pricing-block-one .price-header .save-text,
+.service-section-2 .service-block-two .text,
+.about-section-2 .about-content-box-two .text,
+.package-section .package-block-one .text,
+.testimonial-section .testimonial-block-one .name-info span {
+	color: #334155;
+}
+
+.choose-us-section-2 .sec-title .sub-title,
+.feature-amenities-2 .sec-title .sub-title,
+.contact-section-new .sec-title .sub-title {
+	color: #f4d39c;
+}
+
+.sec-title .sub-title {
+	color: #7c5216;
+}
+
+.service-section .info-box p,
+.service-section .info-box p a {
+	color: var(--headings-color, #00142B);
+}
+
+.service-section .info-box p a {
+	text-decoration: underline;
+	font-weight: 600;
+}
+
+.choose-us-section-2 .choose-us-block-two .text,
+.choose-us-section-2 .choose-us-block-two .title,
+.choose-us-section-2 .sec-title .title,
+.contact-section-new .contact-info-1 .contact-list li,
+.contact-section-new .contact-info-1 .contact-list li a,
+.contact-section-new .contact-info-1 .contact-list li .text {
+	color: #f8fafc;
+}
+
+.pricing-section .pricing-block-one:not(.active) .pricing-list li {
+	color: #334155;
+}
+
+.pricing-section .pricing-block-one:not(.active) .pricing-list li i {
+	color: #7c5216;
+}
+
+.pricing-section .pricing-block-one .btn-style-one,
+.contact-section-new .contact-box-1 .btn-style-one {
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.pricing-section .pricing-block-one.active .price-header .text,
+.pricing-section .pricing-block-one.active .price-header .text-2,
+.pricing-section .pricing-block-one.active .price-header .save-text,
+.pricing-section .pricing-block-one.active .pricing-list li {
+	color: #f8fafc;
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one,
+.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one:hover {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	font-weight: 600;
+}
+
+.pricing-section .pricing-check-list li i {
+	color: #7c5216;
+	margin-inline-end: 8px;
+}
+
+.testimonial-section .testimonial-area-one .array-button button {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+.testimonial-section .testi-ratting .star i {
+	color: #7c5216;
+}
+
+.contact-section-new .contact-box-1 .wpcf7 p {
+	margin: 0;
+}
+
+.contact-section-new .contact-box-1 .wpcf7 label {
+	display: block;
+	font-size: 14px;
+	font-weight: 500;
+	color: #00142B;
+	margin-bottom: 6px;
+}
+
+.contact-section-new .contact-box-1 .wpcf7 .form-control {
+	width: 100%;
+	min-height: 48px;
+	color: #00142B;
+}
+
+.contact-section-new .contact-box-1 .wpcf7 textarea.form-control {
+	min-height: 110px;
+}
+
+.team-section .bottom-text p,
+.team-section .bottom-text p a {
+	color: var(--headings-color, #00142B);
+}
+
+.team-section .bottom-text p a {
+	text-decoration: underline;
+	font-weight: 600;
+}
+

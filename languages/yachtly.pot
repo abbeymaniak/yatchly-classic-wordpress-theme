@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T17:49:45+00:00\n"
+"POT-Creation-Date: 2026-12-06T19:00:04+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -250,7 +250,135 @@ msgid "Toggle %s submenu"
 msgstr ""
 
 #: app/Helpers/helpers.php:103
+#: template-parts/content-home.php:43
+#: template-parts/content-home.php:96
+#: template-parts/content-home.php:251
+#: template-parts/content-home.php:433
+#: template-parts/content-home.php:473
+#: template-parts/content-home.php:513
+#: template-parts/content-home.php:881
+#: template-parts/content-home.php:1359
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: app/PostTypes/Crew.php:35
+msgid "Crew"
+msgstr ""
+
+#: app/PostTypes/Crew.php:36
+msgid "Crew Member"
+msgstr ""
+
+#: app/PostTypes/Crew.php:37
+msgid "Add New Crew Member"
+msgstr ""
+
+#: app/PostTypes/Crew.php:38
+msgid "Edit Crew Member"
+msgstr ""
+
+#: app/PostTypes/Crew.php:39
+msgid "All Crew"
+msgstr ""
+
+#: app/PostTypes/Crew.php:62
+msgid "Crew member full name"
+msgstr ""
+
+#: app/PostTypes/Destination.php:35
+msgid "Destinations"
+msgstr ""
+
+#: app/PostTypes/Destination.php:36
+msgid "Destination"
+msgstr ""
+
+#: app/PostTypes/Destination.php:37
+msgid "Add New Destination"
+msgstr ""
+
+#: app/PostTypes/Destination.php:38
+msgid "Edit Destination"
+msgstr ""
+
+#: app/PostTypes/Destination.php:39
+msgid "All Destinations"
+msgstr ""
+
+#: app/PostTypes/Destination.php:60
+msgid "Destination name"
+msgstr ""
+
+#: app/PostTypes/Package.php:35
+msgid "Packages"
+msgstr ""
+
+#: app/PostTypes/Package.php:36
+msgid "Package"
+msgstr ""
+
+#: app/PostTypes/Package.php:37
+msgid "Add New Package"
+msgstr ""
+
+#: app/PostTypes/Package.php:38
+msgid "Edit Package"
+msgstr ""
+
+#: app/PostTypes/Package.php:39
+msgid "All Packages"
+msgstr ""
+
+#: app/PostTypes/Package.php:60
+msgid "Package title"
+msgstr ""
+
+#: app/PostTypes/Testimonial.php:35
+msgid "Testimonials"
+msgstr ""
+
+#: app/PostTypes/Testimonial.php:36
+msgid "Testimonial"
+msgstr ""
+
+#: app/PostTypes/Testimonial.php:37
+msgid "Add New Testimonial"
+msgstr ""
+
+#: app/PostTypes/Testimonial.php:38
+msgid "Edit Testimonial"
+msgstr ""
+
+#: app/PostTypes/Testimonial.php:39
+msgid "All Testimonials"
+msgstr ""
+
+#: app/PostTypes/Testimonial.php:60
+msgid "Reviewer full name"
+msgstr ""
+
+#: app/PostTypes/Yacht.php:35
+msgid "Yachts"
+msgstr ""
+
+#: app/PostTypes/Yacht.php:36
+msgid "Yacht"
+msgstr ""
+
+#: app/PostTypes/Yacht.php:37
+msgid "Add New Yacht"
+msgstr ""
+
+#: app/PostTypes/Yacht.php:38
+msgid "Edit Yacht"
+msgstr ""
+
+#: app/PostTypes/Yacht.php:39
+msgid "All Yachts"
+msgstr ""
+
+#: app/PostTypes/Yacht.php:62
+msgid "Yacht name"
 msgstr ""
 
 #: archive.php:40
@@ -346,6 +474,119 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
+#: template-parts/content-home.php:18
+#: template-parts/content-home.php:921
+#: _partials/_social-links.php:20
+msgid "Facebook"
+msgstr ""
+
+#: template-parts/content-home.php:19
+#: _partials/_social-links.php:28
+msgid "LinkedIn"
+msgstr ""
+
+#: template-parts/content-home.php:20
+#: _partials/_social-links.php:36
+msgid "Instagram"
+msgstr ""
+
+#: template-parts/content-home.php:138
+msgid "Contact us"
+msgstr ""
+
+#: template-parts/content-home.php:159
+msgid "Key Services"
+msgstr ""
+
+#: template-parts/content-home.php:390
+msgid "Learn More"
+msgstr ""
+
+#. translators: %s: yacht title.
+#: template-parts/content-home.php:395
+#, php-format
+msgctxt "yacht link suffix"
+msgid "about %s"
+msgstr ""
+
+#. translators: %s: package title.
+#: template-parts/content-home.php:508
+#, php-format
+msgid "Explore %s"
+msgstr ""
+
+#: template-parts/content-home.php:564
+msgid "Coastal destinations"
+msgstr ""
+
+#: template-parts/content-home.php:878
+msgid "Explore amenity"
+msgstr ""
+
+#: template-parts/content-home.php:925
+#: _partials/_social-links.php:24
+msgid "X (Twitter)"
+msgstr ""
+
+#: template-parts/content-home.php:929
+msgid "YouTube"
+msgstr ""
+
+#: template-parts/content-home.php:933
+#: _partials/_social-links.php:32
+msgid "Pinterest"
+msgstr ""
+
+#. translators: 1: crew member name, 2: social network name.
+#: template-parts/content-home.php:961
+#, php-format
+msgid "%1$s on %2$s (opens in a new tab)"
+msgstr ""
+
+#: template-parts/content-home.php:1022
+msgid "Yacht Gallery"
+msgstr ""
+
+#: template-parts/content-home.php:1043
+#: template-parts/content-home.php:1072
+msgid "View gallery photo on Instagram (opens in a new tab)"
+msgstr ""
+
+#: template-parts/content-home.php:1092
+msgid "Partner Brands"
+msgstr ""
+
+#: template-parts/content-home.php:1205
+msgid "Previous testimonial"
+msgstr ""
+
+#: template-parts/content-home.php:1208
+msgid "Next testimonial"
+msgstr ""
+
+#. translators: %s: phone number.
+#: template-parts/content-home.php:1287
+#, php-format
+msgid "Phone: %s"
+msgstr ""
+
+#. translators: %s: email address.
+#: template-parts/content-home.php:1299
+#, php-format
+msgid "Email: %s"
+msgstr ""
+
+#: template-parts/content-home.php:1407
+msgid "Read More"
+msgstr ""
+
+#. translators: %s: blog post title.
+#: template-parts/content-home.php:1412
+#, php-format
+msgctxt "article link suffix"
+msgid "about %s"
+msgstr ""
+
 #: template-parts/content-none.php:12
 msgid "Nothing Found"
 msgstr ""
@@ -373,26 +614,6 @@ msgstr ""
 
 #: _partials/_site-nav.php:18
 msgid "Primary"
-msgstr ""
-
-#: _partials/_social-links.php:20
-msgid "Facebook"
-msgstr ""
-
-#: _partials/_social-links.php:24
-msgid "X (Twitter)"
-msgstr ""
-
-#: _partials/_social-links.php:28
-msgid "LinkedIn"
-msgstr ""
-
-#: _partials/_social-links.php:32
-msgid "Pinterest"
-msgstr ""
-
-#: _partials/_social-links.php:36
-msgid "Instagram"
 msgstr ""
 
 #. translators: %s: social network name.
