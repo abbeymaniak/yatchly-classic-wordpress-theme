@@ -1710,6 +1710,247 @@ body.admin-bar .main-header.fixed-header {
 	}
 }
 
+/* Testimonials page native scroll-snap carousel & WCAG 2.2 AA contrast polish */
+.yachtly-testimonials-page .testimonial-content-two .testi-ratting {
+	flex-wrap: wrap;
+	row-gap: 12px;
+}
+
+.yachtly-testimonials-page .testimonial-content-two .testi-ratting .rattings .ratting-count {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-testimonials-page .testimonial-content-two .testi-ratting .rattings .star,
+.yachtly-testimonials-page .testimonial-block-two .inner-box .star {
+	color: #7c5216;
+}
+
+.yachtly-testimonials-page .testimonial-content-two .testi-ratting p,
+.yachtly-testimonials-page .testimonial-block-two .inner-box .text,
+.yachtly-testimonials-page .testimonial-block-two .inner-box .name-info span {
+	color: #334155;
+}
+
+.yachtly-testimonials-page .testimonial-block-two .inner-box .name-info {
+	min-width: 0;
+}
+
+.yachtly-testimonials-page .testimonial-block-two .inner-box .name-info .name {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-testimonials-page .testimonial-image-one img {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+	display: block;
+}
+
+.yachtly-testimonials-page .yachtly-carousel-track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	touch-action: manipulation;
+	border-radius: 16px;
+}
+
+.yachtly-testimonials-page .yachtly-carousel-track::-webkit-scrollbar {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.yachtly-testimonials-page .yachtly-carousel-track {
+		scroll-behavior: smooth;
+	}
+}
+
+.yachtly-testimonials-page .yachtly-carousel-track:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
+}
+
+.yachtly-testimonials-page .yachtly-carousel-slide {
+	flex: 0 0 100%;
+	min-width: 100%;
+	scroll-snap-align: center;
+}
+
+.yachtly-testimonials-page .testimonial-block-two .inner-box {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background-color: #ffffff;
+	padding: 36px;
+	border-radius: 16px;
+	border: 1px solid rgba(0, 20, 43, 0.1);
+	overflow-wrap: break-word;
+}
+
+.yachtly-testimonials-page .testimonial-block-two .inner-box.yachtly-no-meta {
+	padding-bottom: 92px;
+}
+
+.yachtly-testimonials-page .testimonial-block-two .inner-box .text {
+	margin-bottom: 35px;
+}
+
+.yachtly-testimonials-page .testimonial-block-two .inner-box .infu {
+	margin-top: auto;
+	padding-inline-end: 112px;
+}
+
+.yachtly-testimonials-page .testimonial-area-two .array-button {
+	bottom: 76px;
+	right: 36px;
+	z-index: 5;
+}
+
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev,
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-next {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	line-height: 1;
+	border-radius: 50%;
+	border: 1px solid #64748b;
+	background-color: #ffffff !important;
+	color: var(--headings-color, #00142B);
+	touch-action: manipulation;
+	cursor: pointer;
+}
+
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev:hover:not(:disabled),
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-next:hover:not(:disabled) {
+	background-color: var(--theme-color2, #00142B) !important;
+	border-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev:focus-visible,
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-next:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+}
+
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev:disabled,
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-next:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev:disabled:hover,
+.yachtly-testimonials-page .testimonial-area-two .array-button .array-next:disabled:hover {
+	background-color: #ffffff !important;
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-testimonials-page .yachtly-carousel-markers {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	column-gap: 4px;
+	row-gap: 6px;
+	margin-top: 20px;
+}
+
+.yachtly-testimonials-page .yachtly-carousel-marker {
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	padding: 9px;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background-color: #64748b;
+	background-clip: content-box;
+	cursor: pointer;
+	touch-action: manipulation;
+	transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.yachtly-testimonials-page .yachtly-carousel-marker[aria-current="true"] {
+	width: 44px;
+	background-color: var(--theme-color2, #00142B);
+}
+
+.yachtly-testimonials-page .yachtly-carousel-marker:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev,
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-next {
+		border: 2px solid ButtonText;
+		background-color: ButtonFace !important;
+		color: ButtonText;
+	}
+
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev:hover:not(:disabled),
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-next:hover:not(:disabled) {
+		background-color: Highlight !important;
+		border-color: Highlight;
+		color: HighlightText;
+	}
+
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev:disabled,
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-next:disabled {
+		opacity: 1;
+		border-color: GrayText;
+		color: GrayText;
+	}
+
+	.yachtly-testimonials-page .yachtly-carousel-marker {
+		padding: 0;
+		width: 24px;
+		height: 24px;
+		border: 2px solid ButtonText;
+		background-color: ButtonFace;
+		background-clip: border-box;
+	}
+
+	.yachtly-testimonials-page .yachtly-carousel-marker[aria-current="true"] {
+		width: 40px;
+		border-color: Highlight;
+		background-color: Highlight;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.yachtly-testimonials-page .testimonial-block-two .inner-box {
+		padding: 24px 20px;
+	}
+
+	.yachtly-testimonials-page .testimonial-block-two .inner-box.yachtly-no-meta {
+		padding-bottom: 24px;
+	}
+
+	.yachtly-testimonials-page .testimonial-block-two .inner-box .infu {
+		padding-inline-end: 0;
+	}
+
+	.yachtly-testimonials-page .testimonial-area-two .array-button {
+		position: static;
+		margin-top: 0;
+		margin-bottom: 16px;
+		justify-content: flex-end;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.yachtly-testimonials-page .yachtly-carousel-marker,
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-prev,
+	.yachtly-testimonials-page .testimonial-area-two .array-button .array-next {
+		transition: none;
+	}
+}
+
+
 
 
 

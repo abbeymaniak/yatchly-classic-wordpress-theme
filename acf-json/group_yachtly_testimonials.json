@@ -1,0 +1,137 @@
+{
+	"key": "group_yachtly_testimonials",
+	"title": "Testimonials Page",
+	"fields": [
+		{
+			"key": "field_testimonials_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_testimonials_page_banner_title",
+			"label": "Banner Title",
+			"name": "testimonials_page_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"default_value": "Testimonial",
+			"instructions": "Optional heading override shown inside the page banner. Defaults to the page title."
+		},
+		{
+			"key": "field_testimonials_page_banner_breadcrumb",
+			"label": "Breadcrumb Label",
+			"name": "testimonials_page_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"default_value": "Testimonial",
+			"instructions": "Optional current-page label in the breadcrumb trail."
+		},
+		{
+			"key": "field_testimonials_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "testimonials_page_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Recommended: 1920x500px landscape photograph."
+		},
+		{
+			"key": "field_testimonials_page_tab_content",
+			"label": "Showcase & Rating",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_testimonials_page_subtitle",
+			"label": "Section Subtitle",
+			"name": "testimonials_page_subtitle",
+			"type": "text",
+			"maxlength": 80,
+			"default_value": "Testimonial"
+		},
+		{
+			"key": "field_testimonials_page_title_accent",
+			"label": "Heading Accent",
+			"name": "testimonials_page_title_accent",
+			"type": "text",
+			"maxlength": 80,
+			"default_value": "Experiences"
+		},
+		{
+			"key": "field_testimonials_page_title_rest",
+			"label": "Heading Remainder",
+			"name": "testimonials_page_title_rest",
+			"type": "text",
+			"maxlength": 120,
+			"default_value": "That Define Excellence"
+		},
+		{
+			"key": "field_testimonials_page_rating_score",
+			"label": "Aggregate Rating Score",
+			"name": "testimonials_page_rating_score",
+			"type": "text",
+			"maxlength": 10,
+			"default_value": "4.8"
+		},
+		{
+			"key": "field_testimonials_page_rating_stars",
+			"label": "Aggregate Rating Stars (1–5)",
+			"name": "testimonials_page_rating_stars",
+			"type": "number",
+			"min": 1,
+			"max": 5,
+			"default_value": 5
+		},
+		{
+			"key": "field_testimonials_page_rating_note",
+			"label": "Rating Caption",
+			"name": "testimonials_page_rating_note",
+			"type": "textarea",
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": 160,
+			"default_value": "From 3k Members,\nReviewed by Google"
+		},
+		{
+			"key": "field_testimonials_page_feature_image",
+			"label": "Showcase Portrait Image",
+			"name": "testimonials_page_feature_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Recommended: portrait yacht photograph shown between the rating summary and reviews carousel."
+		},
+		{
+			"key": "field_testimonials_page_max_items",
+			"label": "Maximum Testimonials",
+			"name": "testimonials_page_max_items",
+			"type": "number",
+			"min": 1,
+			"max": 24,
+			"default_value": 6
+		},
+		{
+			"key": "field_testimonials_page_empty_text",
+			"label": "Empty State Message",
+			"name": "testimonials_page_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Optional fallback text shown when no published testimonials exist."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-testimonials.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796631200
+}

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T07:52:10+00:00\n"
+"POT-Creation-Date: 2026-12-07T08:22:22+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -271,7 +271,7 @@ msgstr ""
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: app/Pages/Crew.php:144
+#: app/Pages/Crew.php:149
 #: template-parts/content-about.php:536
 #: template-parts/content-home.php:18
 #: template-parts/content-home.php:921
@@ -279,27 +279,27 @@ msgstr ""
 msgid "Facebook"
 msgstr ""
 
-#: app/Pages/Crew.php:148
+#: app/Pages/Crew.php:153
 #: template-parts/content-about.php:540
 #: template-parts/content-home.php:925
 #: _partials/_social-links.php:24
 msgid "X (Twitter)"
 msgstr ""
 
-#: app/Pages/Crew.php:152
+#: app/Pages/Crew.php:157
 #: template-parts/content-about.php:544
 #: template-parts/content-home.php:929
 msgid "YouTube"
 msgstr ""
 
-#: app/Pages/Crew.php:156
+#: app/Pages/Crew.php:161
 #: template-parts/content-about.php:548
 #: template-parts/content-home.php:933
 #: _partials/_social-links.php:32
 msgid "Pinterest"
 msgstr ""
 
-#: app/Pages/Crew.php:160
+#: app/Pages/Crew.php:165
 #: template-parts/content-home.php:20
 #: _partials/_social-links.php:36
 msgid "Instagram"
@@ -676,10 +676,12 @@ msgid "Partner Brands"
 msgstr ""
 
 #: template-parts/content-home.php:1205
+#: template-parts/content-testimonials.php:167
 msgid "Previous testimonial"
 msgstr ""
 
 #: template-parts/content-home.php:1208
+#: template-parts/content-testimonials.php:175
 msgid "Next testimonial"
 msgstr ""
 
@@ -733,6 +735,47 @@ msgstr ""
 
 #: template-parts/content-pricing.php:62
 msgid "Pricing plans"
+msgstr ""
+
+#: template-parts/content-testimonials.php:80
+msgid "Client testimonials"
+msgstr ""
+
+#. translators: %d: star rating out of 5.
+#: template-parts/content-testimonials.php:117
+#: template-parts/content-testimonials.php:226
+#, php-format
+msgid "Rated %d out of 5 stars"
+msgstr ""
+
+#: template-parts/content-testimonials.php:157
+msgid "Client reviews"
+msgstr ""
+
+#. translators: 1: current slide number, 2: total slides.
+#: template-parts/content-testimonials.php:159
+#, php-format
+msgid "Showing testimonial %1$d of %2$d"
+msgstr ""
+
+#: template-parts/content-testimonials.php:186
+msgid "Testimonials list"
+msgstr ""
+
+#. translators: 1: slide number, 2: total number of slides.
+#: template-parts/content-testimonials.php:193
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: template-parts/content-testimonials.php:274
+msgid "Choose a testimonial"
+msgstr ""
+
+#. translators: 1: slide number, 2: reviewer name.
+#: template-parts/content-testimonials.php:281
+#, php-format
+msgid "Go to testimonial %1$d: %2$s"
 msgstr ""
 
 #: template-parts/content-yachts.php:60
@@ -822,6 +865,11 @@ msgstr ""
 #. Template Name of the theme
 #: template-pricing.php:3
 msgid "Pricing Page"
+msgstr ""
+
+#. Template Name of the theme
+#: template-testimonials.php:3
+msgid "Testimonials Page"
 msgstr ""
 
 #. Template Name of the theme
