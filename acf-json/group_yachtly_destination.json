@@ -1,0 +1,96 @@
+{
+	"key": "group_yachtly_destination",
+	"title": "Destinations Page",
+	"fields": [
+		{
+			"key": "field_dest_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_dest_page_banner_title",
+			"label": "Banner Title",
+			"name": "destination_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Leave blank to use the page title."
+		},
+		{
+			"key": "field_dest_page_banner_breadcrumb",
+			"label": "Banner Breadcrumb Label",
+			"name": "destination_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional shorter breadcrumb label. Defaults to the banner title."
+		},
+		{
+			"key": "field_dest_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "destination_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp"
+		},
+		{
+			"key": "field_dest_page_tab_section",
+			"label": "Destinations Showcase",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_dest_page_subtitle",
+			"label": "Section Subtitle",
+			"name": "destination_subtitle",
+			"type": "text",
+			"maxlength": 80
+		},
+		{
+			"key": "field_dest_page_title_accent",
+			"label": "Section Title (Accent)",
+			"name": "destination_title_accent",
+			"type": "text",
+			"maxlength": 80
+		},
+		{
+			"key": "field_dest_page_title_rest",
+			"label": "Section Title (Main)",
+			"name": "destination_title_rest",
+			"type": "text",
+			"maxlength": 140
+		},
+		{
+			"key": "field_dest_page_max_items",
+			"label": "Maximum Destinations",
+			"name": "destination_max_items",
+			"type": "number",
+			"default_value": 6,
+			"min": 1,
+			"max": 24,
+			"step": 1,
+			"instructions": "Maximum number of published destinations to display (1–24)."
+		},
+		{
+			"key": "field_dest_page_empty_text",
+			"label": "Empty State Message",
+			"name": "destination_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Optional message shown if no destinations are published yet."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-destination.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796666000
+}

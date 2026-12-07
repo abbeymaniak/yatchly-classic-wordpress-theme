@@ -1,0 +1,821 @@
+<?php
+/**
+ * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
+ * Seeds T1–T5 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * attachments without depending on gitignored /frontend/ or /docs/ directories.
+ *
+ * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
+ *
+ * @package Yachtly
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+if ( ! in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) {
+	return;
+}
+
+wp_set_current_user( 1 );
+
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+
+/**
+ * Generate a synthetic PNG file and sideload it into the Media Library.
+ *
+ * @param string $filename Filename ending in .png.
+ * @param int    $width    Image width in pixels.
+ * @param int    $height   Image height in pixels.
+ * @param int[]  $rgb      RGB color triplet.
+ * @param string $alt_text Attachment alt text.
+ * @return int Attachment ID.
+ */
+function yachtly_ci_create_png_attachment( $filename, $width, $height, array $rgb, $alt_text = '' ) {
+	$temp_file = wp_tempnam( $filename );
+	if ( function_exists( 'imagecreatetruecolor' ) ) {
+		$canvas = imagecreatetruecolor( $width, $height );
+		$color  = imagecolorallocate( $canvas, $rgb[0], $rgb[1], $rgb[2] );
+		imagefilledrectangle( $canvas, 0, 0, $width, $height, $color );
+		imagepng( $canvas, $temp_file );
+	} elseif ( is_readable( YACHTLY_DIR . '/screenshot.png' ) ) {
+		copy( YACHTLY_DIR . '/screenshot.png', $temp_file );
+	} else {
+		wp_delete_file( $temp_file );
+		return 0;
+	}
+
+	$attachment_id = media_handle_sideload(
+		array(
+			'name'     => $filename,
+			'tmp_name' => $temp_file,
+		),
+		0,
+		pathinfo( $filename, PATHINFO_FILENAME )
+	);
+
+	if ( is_wp_error( $attachment_id ) ) {
+		wp_delete_file( $temp_file );
+		return 0;
+	}
+
+	update_post_meta( $attachment_id, '_wp_attachment_image_alt', $alt_text );
+	return (int) $attachment_id;
+}
+
+/**
+ * Create a Contact Form 7 form and return its shortcode string.
+ *
+ * @param string $title       Form title.
+ * @param string $form_markup CF7 form template markup.
+ * @return string
+ */
+function yachtly_ci_create_cf7( $title, $form_markup ) {
+	if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return '';
+	}
+	$cf7_form = WPCF7_ContactForm::get_template();
+	$cf7_form->set_title( $title );
+	$props         = $cf7_form->get_properties();
+	$props['form'] = $form_markup;
+	$cf7_form->set_properties( $props );
+	$form_id = (int) $cf7_form->save();
+
+	return $form_id ? sprintf( '[contact-form-7 id="%d" title="%s"]', $form_id, $title ) : '';
+}
+
+/**
+ * Assign Polylang language to a post if Polylang is active.
+ *
+ * @param int    $post_id Post ID.
+ * @param string $lang    Language code (en or fr).
+ */
+function yachtly_ci_set_lang( $post_id, $lang ) {
+	if ( $post_id && function_exists( 'pll_set_post_language' ) ) {
+		pll_set_post_language( $post_id, $lang );
+	}
+}
+
+/**
+ * Link EN and FR post translations in Polylang.
+ *
+ * @param int $en_id English post ID.
+ * @param int $fr_id French post ID.
+ */
+function yachtly_ci_link_translations( $en_id, $fr_id ) {
+	if ( $en_id && $fr_id && function_exists( 'pll_save_post_translations' ) ) {
+		pll_save_post_translations(
+			array(
+				'en' => $en_id,
+				'fr' => $fr_id,
+			)
+		);
+	}
+}
+
+/**
+ * Write an SCF/ACF field by field key when update_field() is available.
+ *
+ * @param string $field_key Field key.
+ * @param mixed  $value     Value to store.
+ * @param int    $post_id   Post ID.
+ */
+function yachtly_ci_set_field( $field_key, $value, $post_id ) {
+	if ( $post_id && function_exists( 'update_field' ) ) {
+		update_field( $field_key, $value, $post_id );
+	}
+}
+
+// 1. Ensure Polylang CPTs and default options are present (languages registered in prior CI step).
+$yachtly_ci_pll_opts = get_option( 'polylang', array() );
+if ( is_array( $yachtly_ci_pll_opts ) ) {
+	$yachtly_ci_pll_opts['default_lang'] = 'en';
+	$yachtly_ci_pll_opts['hide_default'] = 1;
+	$yachtly_ci_pll_opts['post_types']   = array( 'yacht', 'crew', 'destination', 'package', 'testimonial' );
+	update_option( 'polylang', $yachtly_ci_pll_opts );
+}
+
+// 2. Generate synthetic Media Library PNG attachments.
+$yachtly_ci_img_hero   = yachtly_ci_create_png_attachment( 'ci-hero.png', 1200, 700, array( 0, 20, 43 ), '' );
+$yachtly_ci_img_banner = yachtly_ci_create_png_attachment( 'ci-banner.png', 1200, 480, array( 10, 35, 65 ), '' );
+$yachtly_ci_img_card   = yachtly_ci_create_png_attachment( 'ci-card.png', 600, 420, array( 25, 55, 85 ), 'Luxury yacht card' );
+$yachtly_ci_img_gal_1  = yachtly_ci_create_png_attachment( 'ci-yacht-1.png', 800, 500, array( 12, 42, 72 ), 'Yacht exterior deck' );
+$yachtly_ci_img_gal_2  = yachtly_ci_create_png_attachment( 'ci-yacht-2.png', 800, 500, array( 22, 62, 92 ), 'Yacht interior salon' );
+$yachtly_ci_img_gal_3  = yachtly_ci_create_png_attachment( 'ci-yacht-3.png', 800, 500, array( 32, 72, 102 ), 'Yacht aft terrace' );
+$yachtly_ci_img_gal_4  = yachtly_ci_create_png_attachment( 'ci-yacht-4.png', 800, 500, array( 42, 82, 112 ), 'Yacht master stateroom' );
+$yachtly_ci_gallery    = array( $yachtly_ci_img_gal_1, $yachtly_ci_img_gal_2, $yachtly_ci_img_gal_3, $yachtly_ci_img_gal_4 );
+
+// 3. Create Contact Form 7 forms (Footer Newsletter, Yacht Reservation, Yacht Question EN/FR, Yacht Booking EN/FR).
+$yachtly_ci_cf7_footer = yachtly_ci_create_cf7(
+	'Footer Newsletter',
+	'<label for="yachtly-footer-email" class="screen-reader-text">Email address</label>[email* your-email id:yachtly-footer-email autocomplete:email placeholder "Enter email"]<button class="email-btn" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>'
+);
+set_theme_mod( 'yachtly_footer_newsletter_shortcode', $yachtly_ci_cf7_footer );
+
+$yachtly_ci_cf7_reservation = yachtly_ci_create_cf7(
+	'Yacht Reservation',
+	'<div class="row g-4">'
+	. '<div class="col-md-6"><div class="form-clt"><label for="yachtly-res-name">Full Name *</label>[text* your-name id:yachtly-res-name class:form-control autocomplete:name placeholder "Full Name*"]</div></div>'
+	. '<div class="col-md-6"><div class="form-clt"><label for="yachtly-res-email">Email Address *</label>[email* your-email id:yachtly-res-email class:form-control autocomplete:email placeholder "Email Address*"]</div></div>'
+	. '<div class="col-md-12"><div class="form-clt"><label for="yachtly-res-message">Message *</label>[textarea* your-message id:yachtly-res-message class:form-control placeholder "Message"]</div></div>'
+	. '<div class="col-md-12"><button type="submit" class="btn-style-one w-100"><span>Submit Now</span></button></div>'
+	. '</div>'
+);
+
+$yachtly_ci_cf7_question_en = yachtly_ci_create_cf7(
+	'Yacht Question',
+	'<div class="row">'
+	. '<div class="col-sm-6 col-xl-4"><div class="mb-3"><label for="yachtly-q-name">Your Name *</label>[text* your-name id:yachtly-q-name class:form-control class:bg-white autocomplete:name]</div></div>'
+	. '<div class="col-sm-6 col-xl-4"><div class="mb-3"><label for="yachtly-q-email">Email Address *</label>[email* your-email id:yachtly-q-email class:form-control class:bg-white autocomplete:email]</div></div>'
+	. '<div class="col-xl-4"><div class="mb-3"><label for="yachtly-q-phone">Phone Number</label>[tel your-phone id:yachtly-q-phone class:form-control class:bg-white autocomplete:tel]</div></div>'
+	. '</div>'
+	. '<div class="mb-3"><label for="yachtly-q-msg">Message *</label>[textarea* your-message id:yachtly-q-msg class:form-control class:bg-white rows:5]</div>'
+	. '<div class="mb-0"><button type="submit" class="theme-btn btn-style-one"><span class="btn-title">Submit Inquiry</span></button></div>'
+);
+
+$yachtly_ci_cf7_question_fr = yachtly_ci_create_cf7(
+	'Question Yacht',
+	'<div class="row">'
+	. '<div class="col-sm-6 col-xl-4"><div class="mb-3"><label for="yachtly-q-name-fr">Votre nom *</label>[text* your-name id:yachtly-q-name-fr class:form-control class:bg-white autocomplete:name]</div></div>'
+	. '<div class="col-sm-6 col-xl-4"><div class="mb-3"><label for="yachtly-q-email-fr">Adresse e-mail *</label>[email* your-email id:yachtly-q-email-fr class:form-control class:bg-white autocomplete:email]</div></div>'
+	. '<div class="col-xl-4"><div class="mb-3"><label for="yachtly-q-phone-fr">Téléphone</label>[tel your-phone id:yachtly-q-phone-fr class:form-control class:bg-white autocomplete:tel]</div></div>'
+	. '</div>'
+	. '<div class="mb-3"><label for="yachtly-q-msg-fr">Message *</label>[textarea* your-message id:yachtly-q-msg-fr class:form-control class:bg-white rows:5]</div>'
+	. '<div class="mb-0"><button type="submit" class="theme-btn btn-style-one"><span class="btn-title">Envoyer la demande</span></button></div>'
+);
+
+$yachtly_ci_cf7_booking_en = yachtly_ci_create_cf7(
+	'Yacht Booking Inquiry',
+	'<div class="mb-3"><label class="form-label" for="yachtly-sb-checkin">Booking Date *</label>[date* booking-date id:yachtly-sb-checkin class:form-control class:bg-white]</div>'
+	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-checkout">Departure Date *</label>[date* departure-date id:yachtly-sb-checkout class:form-control class:bg-white]</div>'
+	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-guests">Guests *</label>[select* guests id:yachtly-sb-guests class:form-select class:form-control class:bg-white first_as_label "Select guests" "2" "4" "6" "8"]</div>'
+	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-email">Email Address *</label>[email* your-email id:yachtly-sb-email class:form-control class:bg-white autocomplete:email]</div>'
+	. '<div class="mb-0"><button type="submit" class="theme-btn btn-style-one w-100"><span class="btn-title">Book Now</span></button></div>'
+);
+
+$yachtly_ci_cf7_booking_fr = yachtly_ci_create_cf7(
+	'Réservation Yacht',
+	'<div class="mb-3"><label class="form-label" for="yachtly-sb-checkin-fr">Date d’embarquement *</label>[date* booking-date id:yachtly-sb-checkin-fr class:form-control class:bg-white]</div>'
+	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-checkout-fr">Date de retour *</label>[date* departure-date id:yachtly-sb-checkout-fr class:form-control class:bg-white]</div>'
+	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-guests-fr">Invités *</label>[select* guests id:yachtly-sb-guests-fr class:form-select class:form-control class:bg-white first_as_label "Choisir" "2" "4" "6" "8"]</div>'
+	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-email-fr">Adresse e-mail *</label>[email* your-email id:yachtly-sb-email-fr class:form-control class:bg-white autocomplete:email]</div>'
+	. '<div class="mb-0"><button type="submit" class="theme-btn btn-style-one w-100"><span class="btn-title">Réserver maintenant</span></button></div>'
+);
+
+// 4. Create EN & FR Primary menus.
+$yachtly_ci_en_menu   = (int) wp_create_nav_menu( 'Primary EN' );
+$yachtly_ci_pages_nav = wp_update_nav_menu_item(
+	$yachtly_ci_en_menu,
+	0,
+	array(
+		'menu-item-title'  => 'Pages',
+		'menu-item-url'    => home_url( '/about/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+wp_update_nav_menu_item(
+	$yachtly_ci_en_menu,
+	0,
+	array(
+		'menu-item-title'     => 'About',
+		'menu-item-url'       => home_url( '/about/' ),
+		'menu-item-parent-id' => $yachtly_ci_pages_nav,
+		'menu-item-status'    => 'publish',
+		'menu-item-type'      => 'custom',
+	)
+);
+wp_update_nav_menu_item(
+	$yachtly_ci_en_menu,
+	0,
+	array(
+		'menu-item-title'  => 'Yachts',
+		'menu-item-url'    => home_url( '/yachts/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+wp_update_nav_menu_item(
+	$yachtly_ci_en_menu,
+	0,
+	array(
+		'menu-item-title'  => 'Destinations',
+		'menu-item-url'    => home_url( '/destinations/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+
+$yachtly_ci_fr_menu = (int) wp_create_nav_menu( 'Principal FR' );
+wp_update_nav_menu_item(
+	$yachtly_ci_fr_menu,
+	0,
+	array(
+		'menu-item-title'  => 'Accueil',
+		'menu-item-url'    => home_url( '/fr/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+wp_update_nav_menu_item(
+	$yachtly_ci_fr_menu,
+	0,
+	array(
+		'menu-item-title'  => 'À propos',
+		'menu-item-url'    => home_url( '/fr/a-propos/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+wp_update_nav_menu_item(
+	$yachtly_ci_fr_menu,
+	0,
+	array(
+		'menu-item-title'  => 'Yachts',
+		'menu-item-url'    => home_url( '/fr/nos-yachts/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+wp_update_nav_menu_item(
+	$yachtly_ci_fr_menu,
+	0,
+	array(
+		'menu-item-title'  => 'Destinations',
+		'menu-item-url'    => home_url( '/fr/nos-destinations/' ),
+		'menu-item-status' => 'publish',
+		'menu-item-type'   => 'custom',
+	)
+);
+
+set_theme_mod( 'nav_menu_locations', array( 'primary' => $yachtly_ci_en_menu ) );
+$yachtly_ci_pll_opts                                    = get_option( 'polylang', array() );
+$yachtly_ci_pll_opts['nav_menus']['yachtly']['primary'] = array(
+	'en' => $yachtly_ci_en_menu,
+	'fr' => $yachtly_ci_fr_menu,
+);
+update_option( 'polylang', $yachtly_ci_pll_opts );
+
+// 5. Seed CPTs: Yachts (4 EN + 4 FR), Packages (4 EN + 4 FR), Destinations (4 EN + 4 FR), Crew (4 EN + 4 FR), Testimonials (2 EN + 2 FR), News posts (3 EN + 3 FR).
+$yachtly_ci_yachts = array(
+	array( 'Ocean Star 42', 'ocean-star-42', 'ocean-star-42-2', '$250/Day', '250 $/Jour' ),
+	array( 'Sunseeker 134', 'sunseeker-134', 'sunseeker-134-2', '$420/Day', '420 $/Jour' ),
+	array( 'Golden Wave 55', 'golden-wave-55', 'golden-wave-55-2', '$320/Day', '320 $/Jour' ),
+	array( 'Elite Mariner 90', 'elite-mariner-90', 'elite-mariner-90-2', '$540/Day', '540 $/Jour' ),
+);
+
+$yachtly_ci_specs_en = array();
+$yachtly_ci_specs_fr = array();
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 12; $yachtly_ci_i++ ) {
+	$yachtly_ci_specs_en[] = array(
+		'label' => 'Spec ' . $yachtly_ci_i . ':',
+		'value' => 'Value ' . $yachtly_ci_i,
+	);
+	$yachtly_ci_specs_fr[] = array(
+		'label' => 'Caractéristique ' . $yachtly_ci_i . ' :',
+		'value' => 'Valeur ' . $yachtly_ci_i,
+	);
+}
+
+$yachtly_ci_reqs_en = array();
+$yachtly_ci_reqs_fr = array();
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 5; $yachtly_ci_i++ ) {
+	$yachtly_ci_reqs_en[] = array( 'text' => 'Charter booking requirement ' . $yachtly_ci_i );
+	$yachtly_ci_reqs_fr[] = array( 'text' => 'Condition de réservation ' . $yachtly_ci_i );
+}
+
+foreach ( $yachtly_ci_yachts as $yachtly_ci_idx => $yachtly_ci_row ) {
+	$yachtly_ci_en_y = (int) wp_insert_post(
+		array(
+			'post_type'    => 'yacht',
+			'post_status'  => 'publish',
+			'post_title'   => $yachtly_ci_row[0],
+			'post_name'    => $yachtly_ci_row[1],
+			'post_excerpt' => 'Luxury vessel prepared for private coastal charters.',
+			'post_content' => 'Luxury vessel prepared for private coastal charters and unforgettable voyages.',
+			'menu_order'   => $yachtly_ci_idx + 1,
+		)
+	);
+	$yachtly_ci_fr_y = (int) wp_insert_post(
+		array(
+			'post_type'    => 'yacht',
+			'post_status'  => 'publish',
+			'post_title'   => $yachtly_ci_row[0],
+			'post_name'    => $yachtly_ci_row[2],
+			'post_excerpt' => 'Yacht de luxe prêt pour des croisières côtières privées.',
+			'post_content' => 'Yacht de luxe prêt pour des croisières côtières privées et sur mesure.',
+			'menu_order'   => $yachtly_ci_idx + 1,
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_y, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_y, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_y, $yachtly_ci_fr_y );
+
+	set_post_thumbnail( $yachtly_ci_en_y, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_y, $yachtly_ci_img_card );
+
+	yachtly_ci_set_field( 'field_yacht_beds', '4 Beds', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_guests', '5 Guests', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_length', '97 ft', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_price', $yachtly_ci_row[3], $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_banner_image', $yachtly_ci_img_banner, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_gallery', $yachtly_ci_gallery, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_overview_heading', 'Description of ' . $yachtly_ci_row[0], $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_specs', $yachtly_ci_specs_en, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_additional_description', 'Enjoy spacious decks and curated five-star service.', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_requirements_heading', 'Requirements for this Booking', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_requirements', $yachtly_ci_reqs_en, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_show_share', 1, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_question_heading', 'Send Us Your Question', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_question_form_shortcode', $yachtly_ci_cf7_question_en, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_booking_heading', 'Book This Yacht', $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_booking_form_shortcode', $yachtly_ci_cf7_booking_en, $yachtly_ci_en_y );
+	yachtly_ci_set_field( 'field_yacht_compare_heading', 'Compare Yachts', $yachtly_ci_en_y );
+
+	yachtly_ci_set_field( 'field_yacht_beds', '4 Cabines', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_guests', '5 Invités', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_length', '97 pi', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_price', $yachtly_ci_row[4], $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_banner_image', $yachtly_ci_img_banner, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_gallery', $yachtly_ci_gallery, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_overview_heading', 'Présentation de ' . $yachtly_ci_row[0], $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_specs', $yachtly_ci_specs_fr, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_additional_description', 'Profitez de vastes ponts en teck et d’un équipage dédié.', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_requirements_heading', 'Conditions de réservation', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_requirements', $yachtly_ci_reqs_fr, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_show_share', 1, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_question_heading', 'Posez-nous votre question', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_question_form_shortcode', $yachtly_ci_cf7_question_fr, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_booking_heading', 'Réserver ce yacht', $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_booking_form_shortcode', $yachtly_ci_cf7_booking_fr, $yachtly_ci_fr_y );
+	yachtly_ci_set_field( 'field_yacht_compare_heading', 'Comparer nos yachts', $yachtly_ci_fr_y );
+}
+
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 4; $yachtly_ci_i++ ) {
+	$yachtly_ci_en_p = (int) wp_insert_post(
+		array(
+			'post_type'    => 'package',
+			'post_status'  => 'publish',
+			'post_title'   => 'Charter Package ' . $yachtly_ci_i,
+			'post_excerpt' => 'Private luxury cruise package.',
+			'menu_order'   => $yachtly_ci_i,
+		)
+	);
+	$yachtly_ci_fr_p = (int) wp_insert_post(
+		array(
+			'post_type'    => 'package',
+			'post_status'  => 'publish',
+			'post_title'   => 'Forfait Croisière ' . $yachtly_ci_i,
+			'post_excerpt' => 'Forfait de croisière privée.',
+			'menu_order'   => $yachtly_ci_i,
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_p, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_p, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_p, $yachtly_ci_fr_p );
+	set_post_thumbnail( $yachtly_ci_en_p, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_p, $yachtly_ci_img_card );
+	yachtly_ci_set_field( 'field_package_price', '$90', $yachtly_ci_en_p );
+	yachtly_ci_set_field( 'field_package_period', '/Per hour', $yachtly_ci_en_p );
+	yachtly_ci_set_field(
+		'field_package_link',
+		array(
+			'url'    => home_url( '/yachts/' ),
+			'title'  => 'Explore',
+			'target' => '',
+		),
+		$yachtly_ci_en_p
+	);
+	yachtly_ci_set_field( 'field_package_price', '90 $', $yachtly_ci_fr_p );
+	yachtly_ci_set_field( 'field_package_period', '/Par heure', $yachtly_ci_fr_p );
+	yachtly_ci_set_field(
+		'field_package_link',
+		array(
+			'url'    => home_url( '/fr/nos-yachts/' ),
+			'title'  => 'Découvrir',
+			'target' => '',
+		),
+		$yachtly_ci_fr_p
+	);
+}
+
+$yachtly_ci_destinations = array(
+	array( 'Jamaica', 'Jamaïque', 'Atlantic', 'Atlantique' ),
+	array( 'Dominic', 'Dominique', 'Caribbean', 'Caraïbes' ),
+	array( 'Haiti', 'Haïti', 'Caribbean', 'Caraïbes' ),
+	array( 'Mexico', 'Mexique', 'Pacific', 'Pacifique' ),
+);
+foreach ( $yachtly_ci_destinations as $yachtly_ci_idx => $yachtly_ci_dest ) {
+	$yachtly_ci_en_d = (int) wp_insert_post(
+		array(
+			'post_type'   => 'destination',
+			'post_status' => 'publish',
+			'post_title'  => $yachtly_ci_dest[0],
+			'menu_order'  => $yachtly_ci_idx + 1,
+		)
+	);
+	$yachtly_ci_fr_d = (int) wp_insert_post(
+		array(
+			'post_type'   => 'destination',
+			'post_status' => 'publish',
+			'post_title'  => $yachtly_ci_dest[1],
+			'menu_order'  => $yachtly_ci_idx + 1,
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_d, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_d, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_d, $yachtly_ci_fr_d );
+	set_post_thumbnail( $yachtly_ci_en_d, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_d, $yachtly_ci_img_card );
+	yachtly_ci_set_field( 'field_destination_region', $yachtly_ci_dest[2], $yachtly_ci_en_d );
+	yachtly_ci_set_field( 'field_destination_secondary_image', $yachtly_ci_img_card, $yachtly_ci_en_d );
+	yachtly_ci_set_field( 'field_destination_map_bg', $yachtly_ci_img_banner, $yachtly_ci_en_d );
+	yachtly_ci_set_field( 'field_destination_region', $yachtly_ci_dest[3], $yachtly_ci_fr_d );
+	yachtly_ci_set_field( 'field_destination_secondary_image', $yachtly_ci_img_card, $yachtly_ci_fr_d );
+	yachtly_ci_set_field( 'field_destination_map_bg', $yachtly_ci_img_banner, $yachtly_ci_fr_d );
+}
+
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 4; $yachtly_ci_i++ ) {
+	$yachtly_ci_en_c = (int) wp_insert_post(
+		array(
+			'post_type'   => 'crew',
+			'post_status' => 'publish',
+			'post_title'  => 'Captain Crew ' . $yachtly_ci_i,
+			'menu_order'  => $yachtly_ci_i,
+		)
+	);
+	$yachtly_ci_fr_c = (int) wp_insert_post(
+		array(
+			'post_type'   => 'crew',
+			'post_status' => 'publish',
+			'post_title'  => 'Capitaine Équipage ' . $yachtly_ci_i,
+			'menu_order'  => $yachtly_ci_i,
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_c, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_c, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_c, $yachtly_ci_fr_c );
+	set_post_thumbnail( $yachtly_ci_en_c, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_c, $yachtly_ci_img_card );
+	yachtly_ci_set_field( 'field_crew_role', 'Senior Captain', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_role', 'Capitaine Principal', $yachtly_ci_fr_c );
+}
+
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 2; $yachtly_ci_i++ ) {
+	$yachtly_ci_en_t = (int) wp_insert_post(
+		array(
+			'post_type'   => 'testimonial',
+			'post_status' => 'publish',
+			'post_title'  => 'Guest ' . $yachtly_ci_i,
+			'menu_order'  => $yachtly_ci_i,
+		)
+	);
+	$yachtly_ci_fr_t = (int) wp_insert_post(
+		array(
+			'post_type'   => 'testimonial',
+			'post_status' => 'publish',
+			'post_title'  => 'Client ' . $yachtly_ci_i,
+			'menu_order'  => $yachtly_ci_i,
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_t, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_t, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_t, $yachtly_ci_fr_t );
+	set_post_thumbnail( $yachtly_ci_en_t, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_t, $yachtly_ci_img_card );
+	yachtly_ci_set_field( 'field_testimonial_quote', 'An unforgettable yacht charter experience from start to finish.', $yachtly_ci_en_t );
+	yachtly_ci_set_field( 'field_testimonial_author_role', 'Private Guest', $yachtly_ci_en_t );
+	yachtly_ci_set_field( 'field_testimonial_quote', 'Une expérience de croisière privée inoubliable du début à la fin.', $yachtly_ci_fr_t );
+	yachtly_ci_set_field( 'field_testimonial_author_role', 'Client Privé', $yachtly_ci_fr_t );
+}
+
+// Seed 3 EN & 3 FR blog posts (including default post ID 1 if present).
+yachtly_ci_set_lang( 1, 'en' );
+set_post_thumbnail( 1, $yachtly_ci_img_card );
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 3; $yachtly_ci_i++ ) {
+	$yachtly_ci_en_post = ( 1 === $yachtly_ci_i ) ? 1 : (int) wp_insert_post(
+		array(
+			'post_type'    => 'post',
+			'post_status'  => 'publish',
+			'post_title'   => 'Yachting Journal Entry ' . $yachtly_ci_i,
+			'post_content' => 'Insights on luxury charter voyages and coastal itineraries.',
+		)
+	);
+	$yachtly_ci_fr_post = (int) wp_insert_post(
+		array(
+			'post_type'    => 'post',
+			'post_status'  => 'publish',
+			'post_title'   => 'Article Yachting ' . $yachtly_ci_i,
+			'post_content' => 'Conseils pour réussir votre croisière côtière en yacht.',
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_post, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_post, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_post, $yachtly_ci_fr_post );
+	set_post_thumbnail( $yachtly_ci_en_post, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_post, $yachtly_ci_img_card );
+}
+
+// 6. Seed T2 Homepage (EN / and FR /fr/).
+$yachtly_ci_home_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Home',
+		'post_name'   => 'home',
+	)
+);
+$yachtly_ci_home_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Accueil',
+		'post_name'   => 'accueil',
+	)
+);
+yachtly_ci_set_lang( $yachtly_ci_home_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_home_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_home_en, $yachtly_ci_home_fr );
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $yachtly_ci_home_en );
+
+$yachtly_ci_pricing_plans = array(
+	array(
+		'category' => 'Day Charter',
+		'badge'    => 'Standard',
+		'price'    => '$490',
+		'caption'  => 'Per half day',
+		'savings'  => 'Best value',
+		'featured' => 0,
+		'features' => "Licensed captain\nFuel included",
+		'button'   => array(
+			'url'    => home_url( '/yachts/' ),
+			'title'  => 'Book Now',
+			'target' => '',
+		),
+	),
+	array(
+		'category' => 'Sunset Luxury',
+		'badge'    => 'Popular',
+		'price'    => '$890',
+		'caption'  => 'Per full day',
+		'savings'  => 'Save 15%',
+		'featured' => 1,
+		'features' => "Full crew\nGourmet catering",
+		'button'   => array(
+			'url'    => home_url( '/yachts/' ),
+			'title'  => 'Book Now',
+			'target' => '',
+		),
+	),
+	array(
+		'category' => 'VIP Superyacht',
+		'badge'    => 'Exclusive',
+		'price'    => '$1,650',
+		'caption'  => 'Per weekend',
+		'savings'  => 'All inclusive',
+		'featured' => 0,
+		'features' => "Dedicated concierge\nWater toys",
+		'button'   => array(
+			'url'    => home_url( '/yachts/' ),
+			'title'  => 'Book Now',
+			'target' => '',
+		),
+	),
+);
+
+yachtly_ci_set_field( 'field_home_hero_image', $yachtly_ci_img_hero, $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_hero_title_accent', 'Experience Luxury', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_hero_title_rest', 'On The Open Sea', $yachtly_ci_home_en );
+yachtly_ci_set_field(
+	'field_home_hero_cta',
+	array(
+		'url'    => home_url( '/yachts/' ),
+		'title'  => 'Explore Yachts',
+		'target' => '',
+	),
+	$yachtly_ci_home_en
+);
+yachtly_ci_set_field( 'field_home_fleet_subtitle', 'Our Fleet', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_fleet_title_accent', 'Luxury', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_fleet_title_rest', 'Yachts', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_packages_subtitle', 'Packages', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_packages_title_accent', 'Tailored', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_packages_title_rest', 'Packages', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_destinations_subtitle', 'Popular Destinations', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_destinations_title_accent', 'Explore The', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_destinations_title_rest', 'Finest Coasts', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_pricing_subtitle', 'Pricing', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_pricing_title_accent', 'Flexible', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_pricing_title_rest', 'Plans', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_pricing_plans', $yachtly_ci_pricing_plans, $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_crew_subtitle', 'Our Crew', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_crew_title_accent', 'Meet Our', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_crew_title_rest', 'Cabin Crew', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_testimonials_subtitle', 'Testimonials', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_testimonials_title_accent', 'Guest', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_testimonials_title_rest', 'Reviews', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_booking_subtitle', 'Book Now', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_booking_title_accent', 'Reserve', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_booking_title_rest', 'Your Yacht', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_booking_form_title', 'Yacht Reservation', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_booking_form_shortcode', $yachtly_ci_cf7_reservation, $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_news_subtitle', 'Latest News', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_news_title_accent', 'Sailing', $yachtly_ci_home_en );
+yachtly_ci_set_field( 'field_home_news_title_rest', 'Journal', $yachtly_ci_home_en );
+
+yachtly_ci_set_field( 'field_home_hero_image', $yachtly_ci_img_hero, $yachtly_ci_home_fr );
+yachtly_ci_set_field( 'field_home_hero_title_accent', 'Vivez le luxe', $yachtly_ci_home_fr );
+yachtly_ci_set_field( 'field_home_hero_title_rest', 'en pleine mer', $yachtly_ci_home_fr );
+yachtly_ci_set_field(
+	'field_home_hero_cta',
+	array(
+		'url'    => home_url( '/fr/nos-yachts/' ),
+		'title'  => 'Voir nos yachts',
+		'target' => '',
+	),
+	$yachtly_ci_home_fr
+);
+
+// 7. Seed T3 About Us (EN /about/ and FR /fr/a-propos/).
+$yachtly_ci_about_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'About Us',
+		'post_name'   => 'about',
+	)
+);
+$yachtly_ci_about_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'À propos',
+		'post_name'   => 'a-propos',
+	)
+);
+update_post_meta( $yachtly_ci_about_en, '_wp_page_template', 'template-about.php' );
+update_post_meta( $yachtly_ci_about_fr, '_wp_page_template', 'template-about.php' );
+yachtly_ci_set_lang( $yachtly_ci_about_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_about_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_about_en, $yachtly_ci_about_fr );
+
+$yachtly_ci_why_items = array(
+	array(
+		'icon'  => $yachtly_ci_img_card,
+		'title' => 'Professional Crew',
+		'text'  => 'Experienced captains and staff.',
+	),
+	array(
+		'icon'  => $yachtly_ci_img_card,
+		'title' => 'Luxury Comfort',
+		'text'  => 'Modern suites and deck lounges.',
+	),
+	array(
+		'icon'  => $yachtly_ci_img_card,
+		'title' => 'Safe Fleet',
+		'text'  => 'Maintained to strict standards.',
+	),
+	array(
+		'icon'  => $yachtly_ci_img_card,
+		'title' => 'Clear Pricing',
+		'text'  => 'Transparent charter rates.',
+	),
+);
+
+foreach ( array( array( $yachtly_ci_about_en, 'About Us', 'Luxury Yachting Experience', 'Our Fleet', 'Packages', 'Why Choose Us', 'Cabin Crew' ), array( $yachtly_ci_about_fr, 'À propos', 'Expérience Yachting de Luxe', 'Notre Flotte', 'Forfaits', 'Pourquoi Nous', 'Notre Équipage' ) ) as $yachtly_ci_ab ) {
+	yachtly_ci_set_field( 'field_about_banner_title', $yachtly_ci_ab[1], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_banner_image', $yachtly_ci_img_banner, $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_intro_subtitle', $yachtly_ci_ab[1], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_intro_title_accent', $yachtly_ci_ab[2], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_intro_text', 'Private charters built around your itinerary.', $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_intro_highlights', array( array( 'text' => 'Certified captains' ), array( 'text' => 'Custom itineraries' ), array( 'text' => 'Five-star hospitality' ) ), $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_fleet_subtitle', $yachtly_ci_ab[3], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_fleet_title_accent', $yachtly_ci_ab[3], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_packages_subtitle', $yachtly_ci_ab[4], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_packages_title_accent', $yachtly_ci_ab[4], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_video_image', $yachtly_ci_img_banner, $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_video_url', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_video_label', 'Watch yacht tour video', $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_why_subtitle', $yachtly_ci_ab[5], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_why_title_accent', $yachtly_ci_ab[5], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_why_items', $yachtly_ci_why_items, $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_crew_subtitle', $yachtly_ci_ab[6], $yachtly_ci_ab[0] );
+	yachtly_ci_set_field( 'field_about_crew_title_accent', $yachtly_ci_ab[6], $yachtly_ci_ab[0] );
+}
+
+// 8. Seed T4 Yachts Listing (EN /yachts/ and FR /fr/nos-yachts/).
+$yachtly_ci_yachts_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Yachts',
+		'post_name'   => 'yachts',
+	)
+);
+$yachtly_ci_yachts_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Yachts',
+		'post_name'   => 'nos-yachts',
+	)
+);
+update_post_meta( $yachtly_ci_yachts_en, '_wp_page_template', 'template-yachts.php' );
+update_post_meta( $yachtly_ci_yachts_fr, '_wp_page_template', 'template-yachts.php' );
+yachtly_ci_set_lang( $yachtly_ci_yachts_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_yachts_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_yachts_en, $yachtly_ci_yachts_fr );
+
+yachtly_ci_set_field( 'field_yachts_banner_title', 'Yacht Sell', $yachtly_ci_yachts_en );
+yachtly_ci_set_field( 'field_yachts_banner_breadcrumb', 'Yacht', $yachtly_ci_yachts_en );
+yachtly_ci_set_field( 'field_yachts_banner_image', $yachtly_ci_img_banner, $yachtly_ci_yachts_en );
+yachtly_ci_set_field( 'field_yachts_per_page', 9, $yachtly_ci_yachts_en );
+yachtly_ci_set_field( 'field_yachts_empty_text', 'No yachts are currently available.', $yachtly_ci_yachts_en );
+
+yachtly_ci_set_field( 'field_yachts_banner_title', 'Nos Yachts', $yachtly_ci_yachts_fr );
+yachtly_ci_set_field( 'field_yachts_banner_breadcrumb', 'Yachts', $yachtly_ci_yachts_fr );
+yachtly_ci_set_field( 'field_yachts_banner_image', $yachtly_ci_img_banner, $yachtly_ci_yachts_fr );
+yachtly_ci_set_field( 'field_yachts_per_page', 9, $yachtly_ci_yachts_fr );
+yachtly_ci_set_field( 'field_yachts_empty_text', 'Aucun yacht n’est disponible.', $yachtly_ci_yachts_fr );
+
+// 9. Seed T5 Destinations (EN /destinations/ and FR /fr/nos-destinations/).
+$yachtly_ci_dest_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Destinations',
+		'post_name'   => 'destinations',
+	)
+);
+$yachtly_ci_dest_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Destinations',
+		'post_name'   => 'nos-destinations',
+	)
+);
+update_post_meta( $yachtly_ci_dest_en, '_wp_page_template', 'template-destination.php' );
+update_post_meta( $yachtly_ci_dest_fr, '_wp_page_template', 'template-destination.php' );
+yachtly_ci_set_lang( $yachtly_ci_dest_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_dest_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_dest_en, $yachtly_ci_dest_fr );
+
+yachtly_ci_set_field( 'field_dest_page_banner_title', 'Destination', $yachtly_ci_dest_en );
+yachtly_ci_set_field( 'field_dest_page_banner_breadcrumb', 'Destination', $yachtly_ci_dest_en );
+yachtly_ci_set_field( 'field_dest_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_dest_en );
+yachtly_ci_set_field( 'field_dest_page_subtitle', 'popular destination', $yachtly_ci_dest_en );
+yachtly_ci_set_field( 'field_dest_page_title_accent', 'Explore The', $yachtly_ci_dest_en );
+yachtly_ci_set_field( 'field_dest_page_title_rest', 'World’s Finest Coastal Destinations', $yachtly_ci_dest_en );
+yachtly_ci_set_field( 'field_dest_page_max_items', 6, $yachtly_ci_dest_en );
+
+yachtly_ci_set_field( 'field_dest_page_banner_title', 'Destinations', $yachtly_ci_dest_fr );
+yachtly_ci_set_field( 'field_dest_page_banner_breadcrumb', 'Destinations', $yachtly_ci_dest_fr );
+yachtly_ci_set_field( 'field_dest_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_dest_fr );
+yachtly_ci_set_field( 'field_dest_page_subtitle', 'destinations populaires', $yachtly_ci_dest_fr );
+yachtly_ci_set_field( 'field_dest_page_title_accent', 'Explorez les', $yachtly_ci_dest_fr );
+yachtly_ci_set_field( 'field_dest_page_title_rest', 'plus belles côtes du monde', $yachtly_ci_dest_fr );
+yachtly_ci_set_field( 'field_dest_page_max_items', 6, $yachtly_ci_dest_fr );
+
+flush_rewrite_rules();

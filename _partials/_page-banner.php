@@ -27,6 +27,7 @@ $yachtly_crumb_label  = '' !== (string) $yachtly_args['breadcrumb_label'] ? (str
 $yachtly_parent_label = (string) $yachtly_args['parent_label'];
 $yachtly_parent_url   = (string) $yachtly_args['parent_url'];
 $yachtly_image_id     = absint( $yachtly_args['image_id'] );
+$yachtly_home_url     = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
 ?>
 <section class="page-title">
 	<?php
@@ -52,7 +53,7 @@ $yachtly_image_id     = absint( $yachtly_args['image_id'] );
 			<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'yachtly' ); ?>">
 				<ol class="page-breadcrumb">
 					<li>
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'yachtly' ); ?></a>
+						<a href="<?php echo esc_url( $yachtly_home_url ); ?>"><?php esc_html_e( 'Home', 'yachtly' ); ?></a>
 					</li>
 					<?php if ( '' !== $yachtly_parent_label && '' !== $yachtly_parent_url ) : ?>
 						<li>

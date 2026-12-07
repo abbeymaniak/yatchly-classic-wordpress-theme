@@ -67,11 +67,13 @@ final class Destination {
 	 * @return array[]
 	 */
 	public function get_destinations( $limit = 6 ) {
-		$bounded_limit     = max( 1, min( self::MAX_NUM, absint( $limit ) ) );
+		$raw_limit         = (int) $limit;
+		$bounded_limit     = $raw_limit > 0 ? min( self::MAX_NUM, $raw_limit ) : 6;
 		$destination_query = new WP_Query(
 			array(
 				'post_type'              => self::POST_TYPE,
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => $bounded_limit,
 				'orderby'                => array(
 					'menu_order' => 'ASC',
@@ -81,6 +83,8 @@ final class Destination {
 				'update_post_term_cache' => false,
 			)
 		);
+
+		update_post_thumbnail_cache( $destination_query );
 
 		$items = array();
 		foreach ( $destination_query->posts as $destination_post ) {
@@ -99,13 +103,23 @@ final class Destination {
 	 * @return array
 	 */
 	public function format_destination( WP_Post $destination_post ) {
+		$title = trim( html_entity_decode( wp_strip_all_tags( get_the_title( $destination_post ) ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $title ) {
+			/* translators: %d: destination post ID. */
+			$title = sprintf( __( 'Destination #%d', 'yachtly' ), $destination_post->ID );
+		}
+
+		$thumb_id     = (int) get_post_thumbnail_id( $destination_post );
+		$secondary_id = (int) yachtly_field( 'destination_secondary_image', $destination_post->ID, 0 );
+		$map_bg_id    = (int) yachtly_field( 'destination_map_bg', $destination_post->ID, 0 );
+
 		return array(
 			'id'                 => $destination_post->ID,
-			'title'              => html_entity_decode( wp_strip_all_tags( get_the_title( $destination_post ) ), ENT_QUOTES, 'UTF-8' ),
+			'title'              => $title,
 			'region'             => (string) yachtly_field( 'destination_region', $destination_post->ID, '' ),
-			'primary_image_id'   => (int) get_post_thumbnail_id( $destination_post ),
-			'secondary_image_id' => (int) yachtly_field( 'destination_secondary_image', $destination_post->ID, 0 ),
-			'map_bg_id'          => (int) yachtly_field( 'destination_map_bg', $destination_post->ID, 0 ),
+			'primary_image_id'   => ( $thumb_id > 0 && wp_attachment_is_image( $thumb_id ) ) ? $thumb_id : 0,
+			'secondary_image_id' => ( $secondary_id > 0 && wp_attachment_is_image( $secondary_id ) ) ? $secondary_id : 0,
+			'map_bg_id'          => ( $map_bg_id > 0 && wp_attachment_is_image( $map_bg_id ) ) ? $map_bg_id : 0,
 		);
 	}
 }

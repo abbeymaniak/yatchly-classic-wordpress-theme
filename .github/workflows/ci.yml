@@ -106,7 +106,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: mysqli
+          extensions: mysqli, gd
           coverage: none
 
       - name: Install Playwright
@@ -120,8 +120,10 @@ jobs:
           chmod +x /usr/local/bin/wp
           mkdir -p /tmp/wp-e2e
           wp core download --path=/tmp/wp-e2e
-          wp config create --path=/tmp/wp-e2e --dbname=yachtly_e2e --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php="define( 'WP_ENVIRONMENT_TYPE', 'local' );"
+          wp config create --path=/tmp/wp-e2e --dbname=yachtly_e2e --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php="define( 'WP_ENVIRONMENT_TYPE', 'local' ); define( 'WP_HOME', 'http://127.0.0.1:8899' ); define( 'WP_SITEURL', 'http://127.0.0.1:8899' );"
           wp core install --path=/tmp/wp-e2e --url=http://127.0.0.1:8899 --title="Yachtly" --admin_user=admin --admin_password=password --admin_email=admin@example.org --skip-email
+          wp option update home 'http://127.0.0.1:8899' --path=/tmp/wp-e2e
+          wp option update siteurl 'http://127.0.0.1:8899' --path=/tmp/wp-e2e
           ln -s "$PWD" /tmp/wp-e2e/wp-content/themes/yachtly
           wp theme activate yachtly --path=/tmp/wp-e2e
           wp plugin install secure-custom-fields polylang contact-form-7 --activate --path=/tmp/wp-e2e
@@ -130,36 +132,37 @@ jobs:
             $model = new PLL_Admin_Model( PLL()->options );
             $model->add_language( array( "name" => "English", "slug" => "en", "locale" => "en_US", "rtl" => 0, "flag" => "us", "term_group" => 1 ) );
             $model->add_language( array( "name" => "Français", "slug" => "fr", "locale" => "fr_FR", "rtl" => 0, "flag" => "fr", "term_group" => 2 ) );
-            $opts = get_option( "polylang" );
+            $opts = get_option( "polylang", array() );
             $opts["default_lang"] = "en";
             $opts["hide_default"] = 1;
+            $opts["post_types"]   = array( "yacht", "crew", "destination", "package", "testimonial" );
             update_option( "polylang", $opts );
-            pll_set_post_language( 1, "en" );
-            $fr_id = wp_insert_post( array( "post_title" => "Bienvenue", "post_content" => "Contenu test.", "post_status" => "publish", "post_type" => "post", "post_author" => 1 ) );
-            pll_set_post_language( $fr_id, "fr" );
-            pll_save_post_translations( array( "en" => 1, "fr" => $fr_id ) );
-            $en_menu = wp_create_nav_menu( "Primary EN" );
-            $parent_id = wp_update_nav_menu_item( $en_menu, 0, array( "menu-item-title" => "Pages", "menu-item-url" => home_url( "/" ), "menu-item-status" => "publish", "menu-item-type" => "custom" ) );
-            wp_update_nav_menu_item( $en_menu, 0, array( "menu-item-title" => "About", "menu-item-url" => home_url( "/about/" ), "menu-item-parent-id" => $parent_id, "menu-item-status" => "publish", "menu-item-type" => "custom" ) );
-            $fr_menu = wp_create_nav_menu( "Principal FR" );
-            wp_update_nav_menu_item( $fr_menu, 0, array( "menu-item-title" => "Accueil", "menu-item-url" => home_url( "/fr/" ), "menu-item-status" => "publish", "menu-item-type" => "custom" ) );
-            set_theme_mod( "nav_menu_locations", array( "primary" => $en_menu ) );
-            $opts = get_option( "polylang" );
-            $opts["nav_menus"]["yachtly"]["primary"] = array( "en" => $en_menu, "fr" => $fr_menu );
-            update_option( "polylang", $opts );
-            $cf7 = WPCF7_ContactForm::get_template();
-            $cf7->set_title( "Footer Newsletter" );
-            $props = $cf7->get_properties();
-            $props["form"] = "<label for=\"yachtly-footer-email\" class=\"screen-reader-text\">Email address</label>[email* your-email id:yachtly-footer-email autocomplete:email placeholder \"Enter email\"]<button class=\"email-btn\" type=\"submit\" aria-label=\"Subscribe\"><i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></button>";
-            $cf7->set_properties( $props );
-            $cf7_id = $cf7->save();
-            set_theme_mod( "yachtly_footer_newsletter_shortcode", sprintf( "[contact-form-7 id=\"%d\" title=\"Footer Newsletter\"]", $cf7_id ) );
           '
+          wp eval-file "$PWD/tests/e2e/setup-ci-content.php" --path=/tmp/wp-e2e
           wp rewrite flush --hard --path=/tmp/wp-e2e
-          php -S 127.0.0.1:8899 -t /tmp/wp-e2e >/tmp/wp-server.log 2>&1 &
-          sleep 2
+          cat <<'PHP' > /tmp/wp-router.php
+          <?php
+          $path = parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+          $file = $_SERVER['DOCUMENT_ROOT'] . $path;
+          if ( '/' !== $path && is_file( $file ) ) {
+              return false;
+          }
+          $_SERVER['SCRIPT_NAME'] = '/index.php';
+          require $_SERVER['DOCUMENT_ROOT'] . '/index.php';
+          PHP
+          php -S 127.0.0.1:8899 -t /tmp/wp-e2e /tmp/wp-router.php >/tmp/wp-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sSf http://127.0.0.1:8899/ >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
 
       - name: Run Playwright accessibility and E2E tests
         env:
           WP_BASE_URL: http://127.0.0.1:8899
         run: npx playwright test --grep-invert "visual regression"
+
+      - name: Dump WordPress server log on failure
+        if: failure()
+        run: cat /tmp/wp-server.log || true
