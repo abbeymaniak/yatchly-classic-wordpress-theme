@@ -1,0 +1,191 @@
+{
+	"key": "group_yachtly_pricing",
+	"title": "Pricing Page Sections",
+	"fields": [
+		{
+			"key": "field_pricing_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_pricing_page_banner_title",
+			"label": "Banner Title",
+			"name": "pricing_page_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Overrides the page title in the top banner. Leave empty to fall back to the WordPress page title."
+		},
+		{
+			"key": "field_pricing_page_banner_breadcrumb",
+			"label": "Banner Breadcrumb Label",
+			"name": "pricing_page_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional short breadcrumb label. Leave empty to reuse the banner title."
+		},
+		{
+			"key": "field_pricing_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "pricing_page_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Wide background image displayed behind the page banner."
+		},
+		{
+			"key": "field_pricing_page_tab_plans",
+			"label": "Pricing Plans",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_pricing_page_subtitle",
+			"label": "Optional Section Eyebrow",
+			"name": "pricing_page_subtitle",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional eyebrow label displayed above the pricing plans."
+		},
+		{
+			"key": "field_pricing_page_title_accent",
+			"label": "Optional Heading Accent",
+			"name": "pricing_page_title_accent",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional highlighted leading words of the section heading."
+		},
+		{
+			"key": "field_pricing_page_title_rest",
+			"label": "Optional Heading Continuation",
+			"name": "pricing_page_title_rest",
+			"type": "text",
+			"maxlength": 100,
+			"instructions": "Optional remainder of the section heading."
+		},
+		{
+			"key": "field_pricing_page_plans",
+			"label": "Pricing Plans",
+			"name": "pricing_page_plans",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 6,
+			"button_label": "Add pricing plan",
+			"instructions": "Charter pricing plan cards displayed in a responsive grid.",
+			"sub_fields": [
+				{
+					"key": "field_pricing_page_plan_category",
+					"label": "Category Label",
+					"name": "category",
+					"type": "text",
+					"maxlength": 40,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_badge",
+					"label": "Plan Name",
+					"name": "badge",
+					"type": "text",
+					"maxlength": 60,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_price",
+					"label": "Price",
+					"name": "price",
+					"type": "text",
+					"maxlength": 24,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_caption",
+					"label": "Billing Note",
+					"name": "caption",
+					"type": "text",
+					"maxlength": 100,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_savings",
+					"label": "Savings Tag",
+					"name": "savings",
+					"type": "text",
+					"maxlength": 40,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_featured",
+					"label": "Highlight This Plan",
+					"name": "featured",
+					"type": "true_false",
+					"ui": 1,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_features",
+					"label": "Included Features (one per line)",
+					"name": "features",
+					"type": "textarea",
+					"rows": 6,
+					"new_lines": "",
+					"maxlength": 800,
+					"parent_repeater": "field_pricing_page_plans"
+				},
+				{
+					"key": "field_pricing_page_plan_button",
+					"label": "Plan CTA Button",
+					"name": "button",
+					"type": "link",
+					"return_format": "array",
+					"parent_repeater": "field_pricing_page_plans"
+				}
+			]
+		},
+		{
+			"key": "field_pricing_page_guarantees",
+			"label": "Bottom Guarantees",
+			"name": "pricing_page_guarantees",
+			"type": "repeater",
+			"layout": "table",
+			"min": 0,
+			"max": 6,
+			"button_label": "Add guarantee",
+			"instructions": "Trust highlights displayed below the pricing cards.",
+			"sub_fields": [
+				{
+					"key": "field_pricing_page_guarantee_text",
+					"label": "Guarantee Text",
+					"name": "text",
+					"type": "text",
+					"maxlength": 80,
+					"parent_repeater": "field_pricing_page_guarantees"
+				}
+			]
+		},
+		{
+			"key": "field_pricing_page_empty_text",
+			"label": "Empty State Message",
+			"name": "pricing_page_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Message displayed if no pricing plans are configured. Leave empty to hide the section completely."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-pricing.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796628400
+}

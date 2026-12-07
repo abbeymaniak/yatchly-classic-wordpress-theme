@@ -1,7 +1,7 @@
 <?php
 /**
  * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
- * Seeds T1–T6 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * Seeds T1–T7 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
  * attachments without depending on gitignored /frontend/ or /docs/ directories.
  *
  * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
@@ -876,5 +876,148 @@ yachtly_ci_set_field(
 );
 yachtly_ci_set_field( 'field_pkg_page_max_items', 12, $yachtly_ci_packages_fr );
 yachtly_ci_set_field( 'field_pkg_page_empty_text', 'Aucun forfait de croisière n’est disponible pour le moment.', $yachtly_ci_packages_fr );
+
+// 11. Seed T7 Pricing (EN /pricing/ and FR /fr/tarifs/).
+$yachtly_ci_pricing_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Pricing',
+		'post_name'   => 'pricing',
+	)
+);
+$yachtly_ci_pricing_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Tarifs',
+		'post_name'   => 'tarifs',
+	)
+);
+update_post_meta( $yachtly_ci_pricing_en, '_wp_page_template', 'template-pricing.php' );
+update_post_meta( $yachtly_ci_pricing_fr, '_wp_page_template', 'template-pricing.php' );
+yachtly_ci_set_lang( $yachtly_ci_pricing_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_pricing_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_pricing_en, $yachtly_ci_pricing_fr );
+
+$yachtly_ci_t7_plans_en = array(
+	array(
+		'category' => 'Luxury Yacht',
+		'badge'    => 'Premium Package',
+		'price'    => '$450',
+		'caption'  => 'Per visit (up to 2 bed / 1 bath)',
+		'savings'  => 'Save 35%',
+		'featured' => 0,
+		'features' => "5 Hours Private Yacht Tour\nGourmet Dining Included\nWater Sports Activities\nSunset Viewing Experience\nPrivate room facilities\nFree Support",
+		'button'   => array(
+			'title'  => 'Select Plan',
+			'url'    => home_url( '/yachts/' ),
+			'target' => '',
+		),
+	),
+	array(
+		'category' => 'Luxury Yacht',
+		'badge'    => 'VIP Luxury Package',
+		'price'    => '$120',
+		'caption'  => 'Per visit (up to 3 bed / 2 bath)',
+		'savings'  => 'Save 50%',
+		'featured' => 1,
+		'features' => "Private Chef & Premium Service\nFull-Day Yacht Experience\nEntertainment & Music Setup\nExclusive Island Visit\nPrivate room facilities\nFree Support",
+		'button'   => array(
+			'title'  => 'Select Plan',
+			'url'    => home_url( '/yachts/' ),
+			'target' => '',
+		),
+	),
+	array(
+		'category' => 'Luxury Yacht',
+		'badge'    => 'Ultimate Package',
+		'price'    => '$170',
+		'caption'  => 'Per visit (up to 3 bed / 2 bath)',
+		'savings'  => 'Save 75%',
+		'featured' => 0,
+		'features' => "Personalized Travel Experience\nOvernight Luxury Stay\nUnlimited Food & Beverages\nPremium Suites & Ocean Views\nPrivate room facilities\nFree Support",
+		'button'   => array(
+			'title'  => 'Select Plan',
+			'url'    => home_url( '/yachts/' ),
+			'target' => '',
+		),
+	),
+);
+
+$yachtly_ci_t7_plans_fr = array(
+	array(
+		'category' => 'Yacht de Luxe',
+		'badge'    => 'Forfait Premium',
+		'price'    => '450 $',
+		'caption'  => 'Par sortie (jusqu’à 2 cabines / 1 salle de bain)',
+		'savings'  => 'Économisez 35 %',
+		'featured' => 0,
+		'features' => "Excursion privée en yacht de 5 heures\nDîner gastronomique inclus\nActivités nautiques à bord\nCroisière au coucher du soleil\nCabines privées équipées\nAssistance gratuite",
+		'button'   => array(
+			'title'  => 'Choisir ce forfait',
+			'url'    => home_url( '/fr/nos-yachts/' ),
+			'target' => '',
+		),
+	),
+	array(
+		'category' => 'Yacht de Luxe',
+		'badge'    => 'Forfait VIP Luxe',
+		'price'    => '120 $',
+		'caption'  => 'Par sortie (jusqu’à 3 cabines / 2 salles de bain)',
+		'savings'  => 'Économisez 50 %',
+		'featured' => 1,
+		'features' => "Chef privé et service haut de gamme\nJournée complète en yacht\nSonorisation et divertissement à bord\nEscale exclusive sur une île\nCabines privées équipées\nAssistance gratuite",
+		'button'   => array(
+			'title'  => 'Choisir ce forfait',
+			'url'    => home_url( '/fr/nos-yachts/' ),
+			'target' => '',
+		),
+	),
+	array(
+		'category' => 'Yacht de Luxe',
+		'badge'    => 'Forfait Ultime',
+		'price'    => '170 $',
+		'caption'  => 'Par sortie (jusqu’à 3 cabines / 2 salles de bain)',
+		'savings'  => 'Économisez 75 %',
+		'featured' => 0,
+		'features' => "Itinéraire de voyage sur mesure\nSéjour de luxe avec nuit à bord\nGastronomie et boissons illimitées\nSuites prestige et vue panoramique\nCabines privées équipées\nAssistance gratuite",
+		'button'   => array(
+			'title'  => 'Choisir ce forfait',
+			'url'    => home_url( '/fr/nos-yachts/' ),
+			'target' => '',
+		),
+	),
+);
+
+yachtly_ci_set_field( 'field_pricing_page_banner_title', 'Pricing', $yachtly_ci_pricing_en );
+yachtly_ci_set_field( 'field_pricing_page_banner_breadcrumb', 'Pricing', $yachtly_ci_pricing_en );
+yachtly_ci_set_field( 'field_pricing_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_pricing_en );
+yachtly_ci_set_field( 'field_pricing_page_plans', $yachtly_ci_t7_plans_en, $yachtly_ci_pricing_en );
+yachtly_ci_set_field(
+	'field_pricing_page_guarantees',
+	array(
+		array( 'text' => 'Get 30 Day Free Trial' ),
+		array( 'text' => 'No Any Hidden Fees Pay' ),
+		array( 'text' => 'You Can Cancel Anytime' ),
+	),
+	$yachtly_ci_pricing_en
+);
+yachtly_ci_set_field( 'field_pricing_page_empty_text', 'No pricing plans are currently available.', $yachtly_ci_pricing_en );
+
+yachtly_ci_set_field( 'field_pricing_page_banner_title', 'Tarifs', $yachtly_ci_pricing_fr );
+yachtly_ci_set_field( 'field_pricing_page_banner_breadcrumb', 'Tarifs', $yachtly_ci_pricing_fr );
+yachtly_ci_set_field( 'field_pricing_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_pricing_fr );
+yachtly_ci_set_field( 'field_pricing_page_plans', $yachtly_ci_t7_plans_fr, $yachtly_ci_pricing_fr );
+yachtly_ci_set_field(
+	'field_pricing_page_guarantees',
+	array(
+		array( 'text' => 'Essai gratuit de 30 jours' ),
+		array( 'text' => 'Aucun frais caché' ),
+		array( 'text' => 'Annulation à tout moment' ),
+	),
+	$yachtly_ci_pricing_fr
+);
+yachtly_ci_set_field( 'field_pricing_page_empty_text', 'Aucun tarif n’est disponible pour le moment.', $yachtly_ci_pricing_fr );
 
 flush_rewrite_rules();
