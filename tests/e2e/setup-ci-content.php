@@ -1,7 +1,7 @@
 <?php
 /**
  * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
- * Seeds T1–T8 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * Seeds T1–T9 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
  * attachments without depending on gitignored /frontend/ or /docs/ directories.
  *
  * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
@@ -594,7 +594,7 @@ for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 4; $yachtly_ci_i++ ) {
 	yachtly_ci_set_field( 'field_crew_contact_form_shortcode', $yachtly_ci_cf7_crew_fr, $yachtly_ci_fr_c );
 }
 
-for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 2; $yachtly_ci_i++ ) {
+for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 3; $yachtly_ci_i++ ) {
 	$yachtly_ci_en_t = (int) wp_insert_post(
 		array(
 			'post_type'   => 'testimonial',
@@ -616,10 +616,13 @@ for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 2; $yachtly_ci_i++ ) {
 	yachtly_ci_link_translations( $yachtly_ci_en_t, $yachtly_ci_fr_t );
 	set_post_thumbnail( $yachtly_ci_en_t, $yachtly_ci_img_card );
 	set_post_thumbnail( $yachtly_ci_fr_t, $yachtly_ci_img_card );
+	$yachtly_ci_star_rating = 3 === $yachtly_ci_i ? 4 : 5;
 	yachtly_ci_set_field( 'field_testimonial_quote', 'An unforgettable yacht charter experience from start to finish.', $yachtly_ci_en_t );
 	yachtly_ci_set_field( 'field_testimonial_author_role', 'Private Guest', $yachtly_ci_en_t );
+	yachtly_ci_set_field( 'field_testimonial_rating', $yachtly_ci_star_rating, $yachtly_ci_en_t );
 	yachtly_ci_set_field( 'field_testimonial_quote', 'Une expérience de croisière privée inoubliable du début à la fin.', $yachtly_ci_fr_t );
 	yachtly_ci_set_field( 'field_testimonial_author_role', 'Client Privé', $yachtly_ci_fr_t );
+	yachtly_ci_set_field( 'field_testimonial_rating', $yachtly_ci_star_rating, $yachtly_ci_fr_t );
 }
 
 // Seed 3 EN & 3 FR blog posts (including default post ID 1 if present).
@@ -1147,5 +1150,54 @@ yachtly_ci_set_field( 'field_crew_page_banner_breadcrumb', 'Notre Équipage', $y
 yachtly_ci_set_field( 'field_crew_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_crew_page_fr );
 yachtly_ci_set_field( 'field_crew_page_per_page', 8, $yachtly_ci_crew_page_fr );
 yachtly_ci_set_field( 'field_crew_page_empty_text', 'Aucun membre d’équipage n’est actuellement affiché.', $yachtly_ci_crew_page_fr );
+
+// 14. Seed T9 Testimonials pages (EN /testimonials/ & FR /fr/temoignages/).
+$yachtly_ci_testi_page_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Testimonials',
+		'post_name'   => 'testimonials',
+	)
+);
+$yachtly_ci_testi_page_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Témoignages',
+		'post_name'   => 'temoignages',
+	)
+);
+yachtly_ci_set_lang( $yachtly_ci_testi_page_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_testi_page_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_testi_page_en, $yachtly_ci_testi_page_fr );
+update_post_meta( $yachtly_ci_testi_page_en, '_wp_page_template', 'template-testimonials.php' );
+update_post_meta( $yachtly_ci_testi_page_fr, '_wp_page_template', 'template-testimonials.php' );
+
+yachtly_ci_set_field( 'field_testimonials_page_banner_title', 'Testimonial', $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_banner_breadcrumb', 'Testimonial', $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_subtitle', 'Testimonial', $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_title_accent', 'Experiences', $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_title_rest', 'That Define Excellence', $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_rating_score', '4.8', $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_rating_stars', 5, $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_rating_note', "From 3k Members,\nReviewed by Google", $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_feature_image', $yachtly_ci_img_card, $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_max_items', 6, $yachtly_ci_testi_page_en );
+yachtly_ci_set_field( 'field_testimonials_page_empty_text', 'No client testimonials are currently available.', $yachtly_ci_testi_page_en );
+
+yachtly_ci_set_field( 'field_testimonials_page_banner_title', 'Témoignages', $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_banner_breadcrumb', 'Témoignages', $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_subtitle', 'Témoignages', $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_title_accent', 'Des expériences', $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_title_rest', 'qui définissent l’excellence', $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_rating_score', '4.8', $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_rating_stars', 5, $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_rating_note', "Sur 3 000 membres,\nAvis vérifiés Google", $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_feature_image', $yachtly_ci_img_card, $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_max_items', 6, $yachtly_ci_testi_page_fr );
+yachtly_ci_set_field( 'field_testimonials_page_empty_text', 'Aucun témoignage client n’est disponible pour le moment.', $yachtly_ci_testi_page_fr );
 
 flush_rewrite_rules();
