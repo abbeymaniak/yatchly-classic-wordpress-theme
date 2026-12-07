@@ -3,6 +3,12 @@
 	"title": "Crew Member Details",
 	"fields": [
 		{
+			"key": "field_crew_tab_profile",
+			"label": "Profile & Socials",
+			"name": "",
+			"type": "tab"
+		},
+		{
 			"key": "field_crew_role",
 			"label": "Role / Title",
 			"name": "crew_role",
@@ -11,6 +17,37 @@
 			"maxlength": 80,
 			"default_value": "Lead Yacht Captain",
 			"instructions": "Shown below the crew member name on cards and profile pages."
+		},
+		{
+			"key": "field_crew_tagline",
+			"label": "Highlight Quote / Tagline",
+			"name": "crew_tagline",
+			"type": "textarea",
+			"rows": 2,
+			"maxlength": 220,
+			"instructions": "Short introductory quote displayed under the role on the crew profile page."
+		},
+		{
+			"key": "field_crew_email",
+			"label": "Email Address",
+			"name": "crew_email",
+			"type": "email",
+			"instructions": "Optional direct email address displayed on the profile page."
+		},
+		{
+			"key": "field_crew_phone",
+			"label": "Phone Number",
+			"name": "crew_phone",
+			"type": "text",
+			"maxlength": 40,
+			"instructions": "Optional direct telephone number displayed on the profile page."
+		},
+		{
+			"key": "field_crew_website",
+			"label": "Web Address",
+			"name": "crew_website",
+			"type": "url",
+			"instructions": "Optional personal or charter profile URL (https://...)."
 		},
 		{
 			"key": "field_crew_facebook",
@@ -39,6 +76,126 @@
 			"name": "crew_pinterest",
 			"type": "url",
 			"instructions": "Optional Pinterest profile URL."
+		},
+		{
+			"key": "field_crew_instagram",
+			"label": "Instagram URL",
+			"name": "crew_instagram",
+			"type": "url",
+			"instructions": "Optional Instagram profile URL."
+		},
+		{
+			"key": "field_crew_tab_banner",
+			"label": "Banner & Portrait",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_crew_banner_title",
+			"label": "Banner Title Override",
+			"name": "crew_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Optional heading override shown inside the profile banner. Defaults to the crew member name."
+		},
+		{
+			"key": "field_crew_banner_image",
+			"label": "Banner Background Image",
+			"name": "crew_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"instructions": "Optional banner background. Falls back to the Our Crew listing page banner."
+		},
+		{
+			"key": "field_crew_detail_image",
+			"label": "Detail Portrait Override",
+			"name": "crew_detail_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"instructions": "Optional high-resolution portrait for the details page. Falls back to the Featured Image."
+		},
+		{
+			"key": "field_crew_tab_experience",
+			"label": "Experience & Skills",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_crew_experience_heading",
+			"label": "Experience Heading",
+			"name": "crew_experience_heading",
+			"type": "text",
+			"maxlength": 100,
+			"default_value": "Personal Experience",
+			"instructions": "Heading above the biography section."
+		},
+		{
+			"key": "field_crew_experience_text",
+			"label": "Experience Summary",
+			"name": "crew_experience_text",
+			"type": "textarea",
+			"rows": 4,
+			"instructions": "Biography text shown beside the skills meters. Additional details can also be written in the main editor."
+		},
+		{
+			"key": "field_crew_skills",
+			"label": "Skills",
+			"name": "crew_skills",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add Skill",
+			"sub_fields": [
+				{
+					"key": "field_crew_skill_label",
+					"label": "Skill Name",
+					"name": "label",
+					"type": "text",
+					"required": 1,
+					"maxlength": 80
+				},
+				{
+					"key": "field_crew_skill_percent",
+					"label": "Proficiency (%)",
+					"name": "percent",
+					"type": "number",
+					"required": 1,
+					"min": 0,
+					"max": 100,
+					"default_value": 90
+				}
+			]
+		},
+		{
+			"key": "field_crew_tab_contact",
+			"label": "Contact Form",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_crew_contact_subtitle",
+			"label": "Form Eyebrow Subtitle",
+			"name": "crew_contact_subtitle",
+			"type": "text",
+			"maxlength": 80,
+			"default_value": "Contact With Us Now"
+		},
+		{
+			"key": "field_crew_contact_heading",
+			"label": "Form Heading",
+			"name": "crew_contact_heading",
+			"type": "textarea",
+			"rows": 2,
+			"maxlength": 160,
+			"default_value": "Feel Free to Write Our\nYacht Specialists"
+		},
+		{
+			"key": "field_crew_contact_form_shortcode",
+			"label": "Contact Form 7 Shortcode",
+			"name": "crew_contact_form_shortcode",
+			"type": "text",
+			"instructions": "Paste a Contact Form 7 shortcode (e.g. [contact-form-7 id=\"...\" title=\"Crew Contact\"]). Leave blank to hide the contact section."
 		}
 	],
 	"location": [
@@ -53,5 +210,5 @@
 	"position": "normal",
 	"style": "default",
 	"active": true,
-	"modified": 1796579200
+	"modified": 1796629400
 }

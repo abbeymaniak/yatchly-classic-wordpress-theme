@@ -1,7 +1,7 @@
 <?php
 /**
  * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
- * Seeds T1–T7 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * Seeds T1–T8 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
  * attachments without depending on gitignored /frontend/ or /docs/ directories.
  *
  * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
@@ -200,6 +200,34 @@ $yachtly_ci_cf7_booking_fr = yachtly_ci_create_cf7(
 	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-guests-fr">Invités *</label>[select* guests id:yachtly-sb-guests-fr class:form-select class:form-control class:bg-white first_as_label "Choisir" "2" "4" "6" "8"]</div>'
 	. '<div class="mb-3"><label class="form-label" for="yachtly-sb-email-fr">Adresse e-mail *</label>[email* your-email id:yachtly-sb-email-fr class:form-control class:bg-white autocomplete:email]</div>'
 	. '<div class="mb-0"><button type="submit" class="theme-btn btn-style-one w-100"><span class="btn-title">Réserver maintenant</span></button></div>'
+);
+
+$yachtly_ci_cf7_crew_en = yachtly_ci_create_cf7(
+	'Crew Contact',
+	'<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-name-en">Your Name <span aria-hidden="true">*</span></label>[text* your-name id:crew-contact-name-en class:form-control autocomplete:name placeholder "Enter Name"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-email-en">Email Address <span aria-hidden="true">*</span></label>[email* your-email id:crew-contact-email-en class:form-control autocomplete:email placeholder "Enter Email"]</div>'
+	. '</div>'
+	. '<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-subject-en">Subject <span aria-hidden="true">*</span></label>[text* your-subject id:crew-contact-subject-en class:form-control placeholder "Enter Subject"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-phone-en">Phone Number</label>[tel your-phone id:crew-contact-phone-en class:form-control autocomplete:tel placeholder "Enter Phone"]</div>'
+	. '</div>'
+	. '<div class="mb-3"><label for="crew-contact-message-en">Message <span aria-hidden="true">*</span></label>[textarea* your-message id:crew-contact-message-en class:form-control rows:5 placeholder "Enter Message"]</div>'
+	. '<div class="yachtly-crew-form-actions">[submit class:theme-btn class:btn-style-two "Send Message"]<button type="reset" class="theme-btn btn-style-two yachtly-crew-btn-reset">Reset</button></div>'
+);
+
+$yachtly_ci_cf7_crew_fr = yachtly_ci_create_cf7(
+	'Contact Équipage',
+	'<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-name-fr">Votre nom <span aria-hidden="true">*</span></label>[text* your-name id:crew-contact-name-fr class:form-control autocomplete:name placeholder "Votre nom"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-email-fr">Adresse e-mail <span aria-hidden="true">*</span></label>[email* your-email id:crew-contact-email-fr class:form-control autocomplete:email placeholder "Votre e-mail"]</div>'
+	. '</div>'
+	. '<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-subject-fr">Objet <span aria-hidden="true">*</span></label>[text* your-subject id:crew-contact-subject-fr class:form-control placeholder "Objet du message"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="crew-contact-phone-fr">Téléphone</label>[tel your-phone id:crew-contact-phone-fr class:form-control autocomplete:tel placeholder "Numéro de téléphone"]</div>'
+	. '</div>'
+	. '<div class="mb-3"><label for="crew-contact-message-fr">Message <span aria-hidden="true">*</span></label>[textarea* your-message id:crew-contact-message-fr class:form-control rows:5 placeholder "Votre message"]</div>'
+	. '<div class="yachtly-crew-form-actions">[submit class:theme-btn class:btn-style-two "Envoyer le message"]<button type="reset" class="theme-btn btn-style-two yachtly-crew-btn-reset">Réinitialiser</button></div>'
 );
 
 // 4. Create EN & FR Primary menus.
@@ -498,7 +526,72 @@ for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 4; $yachtly_ci_i++ ) {
 	set_post_thumbnail( $yachtly_ci_en_c, $yachtly_ci_img_card );
 	set_post_thumbnail( $yachtly_ci_fr_c, $yachtly_ci_img_card );
 	yachtly_ci_set_field( 'field_crew_role', 'Senior Captain', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_tagline', 'Seasoned yacht captain dedicated to safe, curated coastal voyages.', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_email', 'crew' . $yachtly_ci_i . '@yachtly.test', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_phone', '+1 (305) 555-010' . $yachtly_ci_i, $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_website', home_url( '/our-crew/' ), $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_facebook', 'https://facebook.com/yachtly', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_twitter', 'https://x.com/yachtly', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_instagram', 'https://instagram.com/yachtly', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_banner_title', 'Crew Details', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_banner_image', $yachtly_ci_img_banner, $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_experience_heading', 'Personal Experience', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_experience_text', 'Over 15 years leading luxury charter crews across Mediterranean and Caribbean waters.', $yachtly_ci_en_c );
+	yachtly_ci_set_field(
+		'field_crew_skills',
+		array(
+			array(
+				'label'   => 'Offshore Navigation',
+				'percent' => 95,
+			),
+			array(
+				'label'   => 'Charter Operations',
+				'percent' => 90,
+			),
+			array(
+				'label'   => 'Maritime Safety',
+				'percent' => 88,
+			),
+		),
+		$yachtly_ci_en_c
+	);
+	yachtly_ci_set_field( 'field_crew_contact_subtitle', 'Contact With Us Now', $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_contact_heading', "Feel Free to Write Our\nYacht Specialists", $yachtly_ci_en_c );
+	yachtly_ci_set_field( 'field_crew_contact_form_shortcode', $yachtly_ci_cf7_crew_en, $yachtly_ci_en_c );
+
 	yachtly_ci_set_field( 'field_crew_role', 'Capitaine Principal', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_tagline', 'Capitaine expérimenté dédié aux croisières privées d’exception.', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_email', 'crew' . $yachtly_ci_i . '@yachtly.test', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_phone', '+33 4 93 55 01 0' . $yachtly_ci_i, $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_website', home_url( '/fr/equipage/' ), $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_facebook', 'https://facebook.com/yachtly', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_twitter', 'https://x.com/yachtly', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_instagram', 'https://instagram.com/yachtly', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_banner_title', 'Détails de l’équipage', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_banner_image', $yachtly_ci_img_banner, $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_experience_heading', 'Expérience personnelle', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_experience_text', 'Plus de 15 ans à la direction d’équipages de yachts privés en Méditerranée.', $yachtly_ci_fr_c );
+	yachtly_ci_set_field(
+		'field_crew_skills',
+		array(
+			array(
+				'label'   => 'Navigation hauturière',
+				'percent' => 95,
+			),
+			array(
+				'label'   => 'Gestion de croisière',
+				'percent' => 90,
+			),
+			array(
+				'label'   => 'Sécurité maritime',
+				'percent' => 88,
+			),
+		),
+		$yachtly_ci_fr_c
+	);
+	yachtly_ci_set_field( 'field_crew_contact_subtitle', 'Contactez-nous dès maintenant', $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_contact_heading', "Écrivez en toute confiance à nos\nExperts du yachting", $yachtly_ci_fr_c );
+	yachtly_ci_set_field( 'field_crew_contact_form_shortcode', $yachtly_ci_cf7_crew_fr, $yachtly_ci_fr_c );
 }
 
 for ( $yachtly_ci_i = 1; $yachtly_ci_i <= 2; $yachtly_ci_i++ ) {
@@ -1019,5 +1112,40 @@ yachtly_ci_set_field(
 	$yachtly_ci_pricing_fr
 );
 yachtly_ci_set_field( 'field_pricing_page_empty_text', 'Aucun tarif n’est disponible pour le moment.', $yachtly_ci_pricing_fr );
+
+// 13. Seed T8 Our Crew listing pages (EN /our-crew/ & FR /fr/equipage/).
+$yachtly_ci_crew_page_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Our Crew',
+		'post_name'   => 'our-crew',
+	)
+);
+$yachtly_ci_crew_page_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Notre Équipage',
+		'post_name'   => 'equipage',
+	)
+);
+yachtly_ci_set_lang( $yachtly_ci_crew_page_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_crew_page_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_crew_page_en, $yachtly_ci_crew_page_fr );
+update_post_meta( $yachtly_ci_crew_page_en, '_wp_page_template', 'template-crew.php' );
+update_post_meta( $yachtly_ci_crew_page_fr, '_wp_page_template', 'template-crew.php' );
+
+yachtly_ci_set_field( 'field_crew_page_banner_title', 'Our Crew', $yachtly_ci_crew_page_en );
+yachtly_ci_set_field( 'field_crew_page_banner_breadcrumb', 'Our Crew', $yachtly_ci_crew_page_en );
+yachtly_ci_set_field( 'field_crew_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_crew_page_en );
+yachtly_ci_set_field( 'field_crew_page_per_page', 8, $yachtly_ci_crew_page_en );
+yachtly_ci_set_field( 'field_crew_page_empty_text', 'No crew members are currently listed.', $yachtly_ci_crew_page_en );
+
+yachtly_ci_set_field( 'field_crew_page_banner_title', 'Notre Équipage', $yachtly_ci_crew_page_fr );
+yachtly_ci_set_field( 'field_crew_page_banner_breadcrumb', 'Notre Équipage', $yachtly_ci_crew_page_fr );
+yachtly_ci_set_field( 'field_crew_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_crew_page_fr );
+yachtly_ci_set_field( 'field_crew_page_per_page', 8, $yachtly_ci_crew_page_fr );
+yachtly_ci_set_field( 'field_crew_page_empty_text', 'Aucun membre d’équipage n’est actuellement affiché.', $yachtly_ci_crew_page_fr );
 
 flush_rewrite_rules();

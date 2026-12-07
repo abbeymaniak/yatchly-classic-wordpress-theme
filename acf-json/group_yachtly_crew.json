@@ -1,0 +1,100 @@
+{
+	"key": "group_yachtly_crew",
+	"title": "Crew Listing Page",
+	"fields": [
+		{
+			"key": "field_crew_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_crew_page_banner_title",
+			"label": "Banner Title",
+			"name": "crew_page_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"default_value": "Our Crew",
+			"instructions": "Optional heading override shown inside the page banner. Defaults to the page title."
+		},
+		{
+			"key": "field_crew_page_banner_breadcrumb",
+			"label": "Breadcrumb Label",
+			"name": "crew_page_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"default_value": "Our Crew",
+			"instructions": "Optional current-page label in the breadcrumb trail."
+		},
+		{
+			"key": "field_crew_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "crew_page_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"instructions": "Recommended: 1920x500px landscape photograph."
+		},
+		{
+			"key": "field_crew_page_tab_grid",
+			"label": "Crew Grid",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_crew_page_subtitle",
+			"label": "Section Subtitle",
+			"name": "crew_page_subtitle",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Optional eyebrow subtitle above the crew grid."
+		},
+		{
+			"key": "field_crew_page_title_accent",
+			"label": "Heading Accent",
+			"name": "crew_page_title_accent",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Optional highlighted first portion of the grid heading."
+		},
+		{
+			"key": "field_crew_page_title_rest",
+			"label": "Heading Remainder",
+			"name": "crew_page_title_rest",
+			"type": "text",
+			"maxlength": 120,
+			"instructions": "Optional remainder of the grid heading."
+		},
+		{
+			"key": "field_crew_page_per_page",
+			"label": "Crew Members Per Page",
+			"name": "crew_page_per_page",
+			"type": "number",
+			"default_value": 8,
+			"min": 1,
+			"max": 24,
+			"instructions": "Number of crew cards shown per page (1 to 24)."
+		},
+		{
+			"key": "field_crew_page_empty_text",
+			"label": "Empty State Message",
+			"name": "crew_page_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Optional fallback text shown when no published crew members exist."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-crew.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796629400
+}

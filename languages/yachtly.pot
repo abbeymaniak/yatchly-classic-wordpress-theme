@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T07:33:45+00:00\n"
+"POT-Creation-Date: 2026-12-07T07:52:10+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -266,8 +266,43 @@ msgstr ""
 #: template-parts/content-packages.php:97
 #: template-parts/content-packages.php:148
 #: template-parts/content-pricing.php:152
+#: template-parts/single/content-crew.php:172
 #: template-parts/single/content-yacht.php:256
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: app/Pages/Crew.php:144
+#: template-parts/content-about.php:536
+#: template-parts/content-home.php:18
+#: template-parts/content-home.php:921
+#: _partials/_social-links.php:20
+msgid "Facebook"
+msgstr ""
+
+#: app/Pages/Crew.php:148
+#: template-parts/content-about.php:540
+#: template-parts/content-home.php:925
+#: _partials/_social-links.php:24
+msgid "X (Twitter)"
+msgstr ""
+
+#: app/Pages/Crew.php:152
+#: template-parts/content-about.php:544
+#: template-parts/content-home.php:929
+msgid "YouTube"
+msgstr ""
+
+#: app/Pages/Crew.php:156
+#: template-parts/content-about.php:548
+#: template-parts/content-home.php:933
+#: _partials/_social-links.php:32
+msgid "Pinterest"
+msgstr ""
+
+#: app/Pages/Crew.php:160
+#: template-parts/content-home.php:20
+#: _partials/_social-links.php:36
+msgid "Instagram"
 msgstr ""
 
 #: app/Pages/Yachts.php:175
@@ -286,27 +321,27 @@ msgstr ""
 msgid "Share on LinkedIn"
 msgstr ""
 
-#: app/PostTypes/Crew.php:35
+#: app/PostTypes/Crew.php:36
 msgid "Crew"
 msgstr ""
 
-#: app/PostTypes/Crew.php:36
+#: app/PostTypes/Crew.php:37
 msgid "Crew Member"
 msgstr ""
 
-#: app/PostTypes/Crew.php:37
+#: app/PostTypes/Crew.php:38
 msgid "Add New Crew Member"
 msgstr ""
 
-#: app/PostTypes/Crew.php:38
+#: app/PostTypes/Crew.php:39
 msgid "Edit Crew Member"
 msgstr ""
 
-#: app/PostTypes/Crew.php:39
+#: app/PostTypes/Crew.php:40
 msgid "All Crew"
 msgstr ""
 
-#: app/PostTypes/Crew.php:62
+#: app/PostTypes/Crew.php:70
 msgid "Crew member full name"
 msgstr ""
 
@@ -423,6 +458,7 @@ msgstr ""
 #: archive.php:40
 #: index.php:45
 #: search.php:45
+#: template-parts/content-crew.php:202
 #: template-parts/content-yachts.php:180
 msgid "Previous"
 msgstr ""
@@ -430,6 +466,7 @@ msgstr ""
 #: archive.php:41
 #: index.php:46
 #: search.php:46
+#: template-parts/content-crew.php:203
 #: template-parts/content-yachts.php:181
 msgid "Next"
 msgstr ""
@@ -521,6 +558,11 @@ msgid "About Page"
 msgstr ""
 
 #. Template Name of the theme
+#: template-crew.php:3
+msgid "Crew Page"
+msgstr ""
+
+#. Template Name of the theme
 #: template-destination.php:3
 msgid "Destinations Page"
 msgstr ""
@@ -564,35 +606,31 @@ msgstr ""
 msgid "Why Choose Us"
 msgstr ""
 
-#: template-parts/content-about.php:536
-#: template-parts/content-home.php:18
-#: template-parts/content-home.php:921
-#: _partials/_social-links.php:20
-msgid "Facebook"
-msgstr ""
-
-#: template-parts/content-about.php:540
-#: template-parts/content-home.php:925
-#: _partials/_social-links.php:24
-msgid "X (Twitter)"
-msgstr ""
-
-#: template-parts/content-about.php:544
-#: template-parts/content-home.php:929
-msgid "YouTube"
-msgstr ""
-
-#: template-parts/content-about.php:548
-#: template-parts/content-home.php:933
-#: _partials/_social-links.php:32
-msgid "Pinterest"
-msgstr ""
-
 #. translators: 1: crew member name, 2: social network name.
 #: template-parts/content-about.php:574
+#: template-parts/content-crew.php:136
+#: template-parts/content-crew.php:169
 #: template-parts/content-home.php:961
+#: template-parts/single/content-crew.php:192
 #, php-format
 msgid "%1$s on %2$s (opens in a new tab)"
+msgstr ""
+
+#: template-parts/content-crew.php:86
+msgid "Our crew"
+msgstr ""
+
+#: template-parts/content-crew.php:208
+msgid "Crew pagination"
+msgstr ""
+
+#: template-parts/content-crew.php:217
+msgid "No crew members were found on this page."
+msgstr ""
+
+#: template-parts/content-crew.php:219
+#: template-parts/content-yachts.php:197
+msgid "Back to first page"
 msgstr ""
 
 #: template-parts/content-destination.php:38
@@ -610,11 +648,6 @@ msgstr ""
 #: template-parts/content-home.php:19
 #: _partials/_social-links.php:28
 msgid "LinkedIn"
-msgstr ""
-
-#: template-parts/content-home.php:20
-#: _partials/_social-links.php:36
-msgid "Instagram"
 msgstr ""
 
 #: template-parts/content-home.php:138
@@ -720,8 +753,28 @@ msgstr ""
 msgid "No yachts were found on this page."
 msgstr ""
 
-#: template-parts/content-yachts.php:197
-msgid "Back to first page"
+#: template-parts/single/content-crew.php:17
+msgid "Crew Details"
+msgstr ""
+
+#: template-parts/single/content-crew.php:89
+msgid "Crew member profile"
+msgstr ""
+
+#: template-parts/single/content-crew.php:141
+msgid "Email Address"
+msgstr ""
+
+#: template-parts/single/content-crew.php:152
+msgid "Phone Number"
+msgstr ""
+
+#: template-parts/single/content-crew.php:167
+msgid "Web Address"
+msgstr ""
+
+#: template-parts/single/content-crew.php:276
+msgid "Contact crew member"
 msgstr ""
 
 #: template-parts/single/content-yacht.php:25
