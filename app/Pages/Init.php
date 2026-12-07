@@ -22,6 +22,7 @@ final class Init {
 		Testimonials::class,
 		Faq::class,
 		News::class,
+		Contact::class,
 	);
 
 	/**

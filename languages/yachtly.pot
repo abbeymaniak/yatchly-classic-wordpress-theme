@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T11:48:12+00:00\n"
+"POT-Creation-Date: 2026-12-07T12:33:26+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -646,6 +646,11 @@ msgid "About Page"
 msgstr ""
 
 #. Template Name of the theme
+#: template-contact.php:3
+msgid "Contact Page"
+msgstr ""
+
+#. Template Name of the theme
 #: template-crew.php:3
 msgid "Crew Page"
 msgstr ""
@@ -709,6 +714,28 @@ msgstr ""
 msgid "%1$s on %2$s (opens in a new tab)"
 msgstr ""
 
+#: template-parts/content-contact.php:20
+msgid "Contact Us"
+msgstr ""
+
+#: template-parts/content-contact.php:38
+#: template-parts/content-destination.php:38
+#: template-parts/content-faq.php:38
+#: template-parts/content-news.php:61
+#: template-parts/content-packages.php:38
+#: template-parts/content-pricing.php:38
+msgid "Protected content"
+msgstr ""
+
+#: template-parts/content-contact.php:75
+#: template-parts/content-contact.php:184
+msgid "Contact details"
+msgstr ""
+
+#: template-parts/content-contact.php:195
+msgid "Location map"
+msgstr ""
+
 #: template-parts/content-crew.php:86
 msgid "Our crew"
 msgstr ""
@@ -724,14 +751,6 @@ msgstr ""
 #: template-parts/content-crew.php:219
 #: template-parts/content-yachts.php:197
 msgid "Back to first page"
-msgstr ""
-
-#: template-parts/content-destination.php:38
-#: template-parts/content-faq.php:38
-#: template-parts/content-news.php:61
-#: template-parts/content-packages.php:38
-#: template-parts/content-pricing.php:38
-msgid "Protected content"
 msgstr ""
 
 #: template-parts/content-destination.php:62
