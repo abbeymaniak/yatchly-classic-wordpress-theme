@@ -766,16 +766,6 @@ body.admin-bar .main-header.fixed-header {
 	color: #f8fafc;
 }
 
-.pricing-section .pricing-block-one:not(.active) .pricing-list li {
-	color: #334155;
-}
-
-.pricing-section .pricing-block-one:not(.active) .pricing-list li i {
-	color: #7c5216;
-}
-
-.pricing-section .pricing-block-one .btn-style-one,
-.pricing-section .pricing-block-one .btn-style-one .btn-title,
 .contact-section-new .contact-box-1 .btn-style-one,
 .contact-section-new .contact-box-1 .btn-style-one .btn-title {
 	background-color: var(--theme-color2, #00142B);
@@ -784,16 +774,8 @@ body.admin-bar .main-header.fixed-header {
 
 .pricing-section .pricing-block-one.active .price-header .text,
 .pricing-section .pricing-block-one.active .price-header .text-2,
-.pricing-section .pricing-block-one.active .price-header .save-text,
-.pricing-section .pricing-block-one.active .pricing-list li {
+.pricing-section .pricing-block-one.active .price-header .save-text {
 	color: #f8fafc;
-}
-
-.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one,
-.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one:hover {
-	background-color: var(--theme-color1, #C8964B);
-	color: var(--theme-color2, #00142B);
-	font-weight: 600;
 }
 
 .pricing-section .pricing-check-list li i {
@@ -1211,6 +1193,181 @@ body.admin-bar .main-header.fixed-header {
 		font-size: clamp(32px, 8vw, 44px);
 	}
 }
+
+/* Pricing section & Pricing page WCAG 2.2 AA contrast, layout, and card alignment */
+.yachtly-pricing-page .pricing-block-one {
+	height: 100%;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box,
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .price-header-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .price-title-group {
+	min-width: 0;
+	flex: 1 1 150px;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .price-header .plan-badge {
+	margin-bottom: 0;
+	line-height: 1.25;
+	overflow-wrap: break-word;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .price-header .price-header-top .save-text {
+	position: static;
+	flex-shrink: 0;
+	max-width: 100%;
+	height: auto;
+	font-size: 14px;
+	line-height: 1.4;
+	padding: 6px 12px;
+	white-space: normal;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .price-header .price {
+	font-size: clamp(40px, 4vw, 60px);
+	overflow-wrap: anywhere;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .pricing-list-wrap {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .pricing-list-wrap .pricing-list li {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.pricing-section .pricing-block-one .inner-box .card-content .pricing-list-wrap .pricing-list li {
+	color: #334155;
+}
+
+.pricing-section .pricing-block-one .inner-box .card-content .pricing-list-wrap .pricing-list li i {
+	color: #7c5216;
+	flex-shrink: 0;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .pricing-list-wrap .pricing-list li i {
+	margin-right: 0;
+}
+
+.pricing-section .pricing-block-one:not(.active) .inner-box .card-content .pricing-list-wrap .pricing-list li:nth-last-child(-n+2) {
+	color: #334155;
+}
+
+.pricing-section .pricing-block-one:not(.active) .inner-box .card-content .pricing-list-wrap .pricing-list li:nth-last-child(-n+2) i {
+	color: #7c5216;
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .pricing-list-wrap .pricing-list li,
+.pricing-section .pricing-block-one.active .inner-box .card-content .pricing-list-wrap .pricing-list li:nth-last-child(-n+2) {
+	color: #f8fafc;
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .pricing-list-wrap .pricing-list li i,
+.pricing-section .pricing-block-one.active .inner-box .card-content .pricing-list-wrap .pricing-list li:nth-last-child(-n+2) i {
+	color: #e8b874;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .pricing-list-wrap .pricing-button {
+	margin-top: auto;
+}
+
+.yachtly-pricing-page .pricing-block-one .inner-box .card-content .btn-style-one {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: auto;
+	min-height: 56px;
+	line-height: 1.3;
+	padding: 14px 24px;
+}
+
+.pricing-section .pricing-block-one:not(.active) .inner-box .card-content .btn-style-one {
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.pricing-section .pricing-block-one:not(.active) .inner-box .card-content .btn-style-one::before {
+	background-color: var(--theme-color1, #C8964B);
+}
+
+.pricing-section .pricing-block-one:not(.active) .inner-box .card-content .btn-style-one:hover {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+}
+
+.pricing-section .pricing-block-one:not(.active) .inner-box .card-content .btn-style-one:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	font-weight: 600;
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one::before {
+	background-color: #ffffff;
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one:hover {
+	background-color: #ffffff;
+	color: var(--theme-color2, #00142B);
+}
+
+.pricing-section .pricing-block-one.active .inner-box .card-content .btn-style-one:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: 3px;
+}
+
+.yachtly-pricing-page .pricing-check-list {
+	flex-wrap: wrap;
+	row-gap: 12px;
+	column-gap: 28px;
+}
+
+.pricing-section .pricing-check-list li {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-pricing-page .pricing-check-list li i {
+	margin-inline-end: 0;
+	flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+	.yachtly-pricing-page .pricing-block-one .inner-box .card-content .price-header .price {
+		font-size: clamp(40px, 11vw, 56px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pricing-section .pricing-block-one .inner-box,
+	.pricing-section .pricing-block-one .inner-box:hover,
+	.pricing-section .pricing-block-one .btn-style-one::before {
+		transition: none;
+		transform: none;
+	}
+}
+
 
 
 

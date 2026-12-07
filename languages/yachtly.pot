@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T07:04:07+00:00\n"
+"POT-Creation-Date: 2026-12-07T07:33:45+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -265,6 +265,7 @@ msgstr ""
 #: template-parts/content-home.php:1359
 #: template-parts/content-packages.php:97
 #: template-parts/content-packages.php:148
+#: template-parts/content-pricing.php:152
 #: template-parts/single/content-yacht.php:256
 msgid "(opens in a new tab)"
 msgstr ""
@@ -596,6 +597,7 @@ msgstr ""
 
 #: template-parts/content-destination.php:38
 #: template-parts/content-packages.php:38
+#: template-parts/content-pricing.php:38
 msgid "Protected content"
 msgstr ""
 
@@ -692,6 +694,14 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
+#: template-parts/content-pricing.php:20
+msgid "Pricing"
+msgstr ""
+
+#: template-parts/content-pricing.php:62
+msgid "Pricing plans"
+msgstr ""
+
 #: template-parts/content-yachts.php:60
 msgid "Yacht fleet"
 msgstr ""
@@ -754,6 +764,11 @@ msgstr ""
 
 #: template-parts/single/content-yacht.php:299
 msgid "Compare Yachts"
+msgstr ""
+
+#. Template Name of the theme
+#: template-pricing.php:3
+msgid "Pricing Page"
 msgstr ""
 
 #. Template Name of the theme
