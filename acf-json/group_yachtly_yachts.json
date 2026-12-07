@@ -1,0 +1,96 @@
+{
+	"key": "group_yachtly_yachts",
+	"title": "Yachts Listing Page",
+	"fields": [
+		{
+			"key": "field_yachts_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_yachts_banner_title",
+			"label": "Banner Title",
+			"name": "yachts_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Leave blank to use the page title."
+		},
+		{
+			"key": "field_yachts_banner_breadcrumb",
+			"label": "Banner Breadcrumb Label",
+			"name": "yachts_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional shorter breadcrumb label. Defaults to the banner title."
+		},
+		{
+			"key": "field_yachts_banner_image",
+			"label": "Banner Background Image",
+			"name": "yachts_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium"
+		},
+		{
+			"key": "field_yachts_tab_listing",
+			"label": "Fleet Listing",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_yachts_section_subtitle",
+			"label": "Section Subtitle",
+			"name": "yachts_section_subtitle",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Optional subtitle displayed above the fleet grid."
+		},
+		{
+			"key": "field_yachts_section_title_accent",
+			"label": "Section Title (Accent)",
+			"name": "yachts_section_title_accent",
+			"type": "text",
+			"maxlength": 80
+		},
+		{
+			"key": "field_yachts_section_title_rest",
+			"label": "Section Title (Main)",
+			"name": "yachts_section_title_rest",
+			"type": "text",
+			"maxlength": 120
+		},
+		{
+			"key": "field_yachts_per_page",
+			"label": "Yachts Per Page",
+			"name": "yachts_per_page",
+			"type": "number",
+			"default_value": 9,
+			"min": 1,
+			"max": 24,
+			"step": 1,
+			"instructions": "Number of yachts shown per page before pagination appears (1–24)."
+		},
+		{
+			"key": "field_yachts_empty_text",
+			"label": "Empty State Message",
+			"name": "yachts_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Message displayed if no yachts are published yet."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-yachts.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796665600
+}

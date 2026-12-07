@@ -583,6 +583,14 @@ body.admin-bar .main-header.fixed-header {
 	}
 }
 
+@media (max-width: 575.98px) {
+	.main-header .ui-btn-outer .contact-btn,
+	.main-header .ui-btn-outer .line-1,
+	.main-header .ui-btn-outer .yachtly-lang-switcher {
+		display: none;
+	}
+}
+
 /* Respect prefers-reduced-motion (WCAG 2.2 §13.7) */
 @media (prefers-reduced-motion: reduce) {
 	*,
@@ -733,7 +741,9 @@ body.admin-bar .main-header.fixed-header {
 }
 
 .pricing-section .pricing-block-one .btn-style-one,
-.contact-section-new .contact-box-1 .btn-style-one {
+.pricing-section .pricing-block-one .btn-style-one .btn-title,
+.contact-section-new .contact-box-1 .btn-style-one,
+.contact-section-new .contact-box-1 .btn-style-one .btn-title {
 	background-color: var(--theme-color2, #00142B);
 	color: #ffffff;
 }
@@ -870,4 +880,232 @@ body.admin-bar .main-header.fixed-header {
 .service-section .swiper-dot .swiper-pagination-bullet.swiper-pagination-bullet-active {
 	width: 44px;
 }
+
+/* Yachts listing & single yacht details WCAG 2.2 AA polish */
+.btn-style-one,
+.btn-style-one .btn-title {
+	color: var(--theme-color2, #00142B);
+	font-weight: 600;
+}
+
+.btn-style-one:hover,
+.btn-style-one:hover .btn-title {
+	background-color: var(--headings-color, #00142B);
+	color: #ffffff;
+}
+
+/* Guarantee WCAG 2.2 AA contrast on Yacht card hover states (overrides main.css 0,4,0) */
+.service-section .service-block-one:hover .content-block .link-btns {
+	color: var(--theme-color2, #00142B);
+	font-weight: 600;
+}
+
+.service-section .service-block-one .content-block .title a:hover {
+	color: #7c5216;
+}
+
+.service-block-one .yachtly-card-price {
+	color: #7c5216;
+	font-weight: 600;
+	font-size: 16px;
+}
+
+.yachtly-empty-state {
+	color: #334155;
+	font-size: 18px;
+}
+
+.product-details .bxslider .image-box {
+	margin-right: 0;
+	margin-bottom: 14px;
+}
+
+.product-details .yachtly-gallery-trigger {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: zoom-in;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.product-details .yachtly-gallery-main-img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	display: block;
+	border-radius: 10px;
+}
+
+.product-details .bxslider .thumb-box {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0 0 30px;
+	padding: 0;
+}
+
+.product-details .bxslider .thumb-box li {
+	float: none;
+	margin-right: 0;
+	width: 100px;
+	height: 80px;
+}
+
+.product-details .yachtly-gallery-thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #00142B;
+	cursor: pointer;
+	transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.product-details .yachtly-gallery-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.product-details .yachtly-gallery-thumb.active {
+	border-color: var(--theme-color1, #C8964B);
+}
+
+.yachtly-lightbox {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	max-width: min(92vw, 1100px);
+	max-height: 90vh;
+	overflow: visible;
+}
+
+.yachtly-lightbox::backdrop {
+	background: rgba(0, 20, 43, 0.86);
+}
+
+.yachtly-lightbox__inner {
+	position: relative;
+	background: #00142B;
+	border-radius: 12px;
+	padding: 12px;
+}
+
+.yachtly-lightbox__close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 2px solid #ffffff;
+	background: rgba(0, 20, 43, 0.92);
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.yachtly-lightbox__img {
+	display: block;
+	max-width: 100%;
+	max-height: 82vh;
+	width: auto;
+	height: auto;
+	border-radius: 8px;
+}
+
+.room-details__left .text,
+.room-details__left .text p {
+	color: #334155;
+}
+
+.room-details__left .list-style li {
+	text-transform: none;
+}
+
+.room-details__details-box dt.h6 {
+	font-weight: 600;
+	color: var(--headings-color, #00142B);
+}
+
+.room-details__details-box dd.text {
+	color: #334155;
+}
+
+/* Fix upstream typo (--headins-color) in main.css for high-contrast share buttons */
+.blog-details__social-list a {
+	color: var(--headings-color, #00142B);
+	min-width: 44px;
+	min-height: 44px;
+}
+
+/* Fix upstream white-on-white text color on .sidebar__post and give cards subtle borders */
+.sidebar__post,
+.yachtly-question-card {
+	color: var(--headings-color, #00142B);
+	border: 1px solid rgba(0, 20, 43, 0.12);
+	border-radius: 10px;
+	box-shadow: 0 8px 28px rgba(0, 20, 43, 0.05);
+}
+
+.sidebar__post .sidebar__title {
+	color: var(--headings-color, #00142B);
+}
+
+.sidebar__post .sidebar__post-list .sidebar__post-content-meta {
+	display: block;
+}
+
+.sidebar__post .sidebar__post-list .sidebar__post-content-meta i {
+	color: #7c5216;
+	margin-inline-end: 6px;
+}
+
+.sidebar__post .sidebar__post-list .yachtly-compare-price {
+	display: block;
+	font-size: 15px;
+	color: #334155;
+	font-weight: 500;
+}
+
+.sidebar__post .sidebar__post-list .sidebar__post-content h3 a:hover,
+.sidebar__post .sidebar__post-list .sidebar__post-content h3 a:hover .sidebar__post-content-meta {
+	color: #7c5216;
+}
+
+.sidebar__post .sidebar__post-list .sidebar__post-image > img {
+	width: 80px;
+	height: 68px;
+	object-fit: cover;
+}
+
+.sidebar__post .wpcf7 label,
+.yachtly-question-card .wpcf7 label {
+	display: block;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--headings-color, #00142B);
+	margin-bottom: 6px;
+}
+
+.sidebar__post .wpcf7 .form-control,
+.yachtly-question-card .wpcf7 .form-control {
+	color: var(--headings-color, #00142B);
+	min-height: 48px;
+}
+
+.yachtly-question-card .wpcf7 textarea.form-control {
+	min-height: 120px;
+}
+
 
