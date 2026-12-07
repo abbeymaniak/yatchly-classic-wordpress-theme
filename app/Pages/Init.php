@@ -20,6 +20,7 @@ final class Init {
 		Pricing::class,
 		Crew::class,
 		Testimonials::class,
+		Faq::class,
 	);
 
 	/**

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T08:22:22+00:00\n"
+"POT-Creation-Date: 2026-12-07T08:39:38+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -568,6 +568,11 @@ msgid "Destinations Page"
 msgstr ""
 
 #. Template Name of the theme
+#: template-faq.php:3
+msgid "FAQ Page"
+msgstr ""
+
+#. Template Name of the theme
 #: template-packages.php:3
 msgid "Packages Page"
 msgstr ""
@@ -634,6 +639,7 @@ msgid "Back to first page"
 msgstr ""
 
 #: template-parts/content-destination.php:38
+#: template-parts/content-faq.php:38
 #: template-parts/content-packages.php:38
 #: template-parts/content-pricing.php:38
 msgid "Protected content"
@@ -643,6 +649,14 @@ msgstr ""
 #: template-parts/content-destination.php:93
 #: template-parts/content-home.php:564
 msgid "Coastal destinations"
+msgstr ""
+
+#: template-parts/content-faq.php:20
+msgid "FAQ"
+msgstr ""
+
+#: template-parts/content-faq.php:62
+msgid "Frequently asked questions"
 msgstr ""
 
 #: template-parts/content-home.php:19

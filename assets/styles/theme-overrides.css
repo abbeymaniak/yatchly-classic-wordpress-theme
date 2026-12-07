@@ -1950,6 +1950,224 @@ body.admin-bar .main-header.fixed-header {
 	}
 }
 
+/* FAQ page accessible accordion & WCAG 2.2 AA contrast polish */
+.yachtly-faq-page .sec-title .sub-title {
+	color: #7c5216;
+	display: inline-block;
+}
+
+.yachtly-faq-page .faq-block-one {
+	border: 1px solid rgba(0, 20, 43, 0.1);
+	line-height: 1.4;
+	z-index: auto;
+	overflow: visible;
+}
+
+.yachtly-faq-page .yachtly-faq-heading {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger {
+	appearance: none;
+	-webkit-appearance: none;
+	border: 0;
+	text-align: start;
+	font: inherit;
+	min-height: 72px;
+	padding: 18px 28px 18px 25px;
+	gap: 20px;
+	border-radius: 19px;
+	touch-action: manipulation;
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="false"]:hover {
+	background-color: rgba(200, 150, 75, 0.12);
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content {
+	padding: 0;
+	flex: 1 1 auto;
+	min-width: 0;
+	gap: 24px;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content .number {
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content .line {
+	align-self: stretch;
+	height: auto;
+	min-height: 36px;
+	flex-shrink: 0;
+	background-color: rgba(0, 20, 43, 0.14);
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content .title {
+	flex: 1 1 auto;
+	min-width: 0;
+	line-height: 1.35;
+	overflow-wrap: break-word;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .icon {
+	flex-shrink: 0;
+	width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .yachtly-faq-icon-minus,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .yachtly-faq-icon-plus {
+	display: none;
+}
+
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .yachtly-faq-icon-minus {
+	display: inline-block;
+}
+
+/* Override low-contrast white-on-gold active FAQ header with high-contrast navy-on-gold (6.98:1) */
+.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .number,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .number,
+.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .title,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .title,
+.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .icon,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .icon,
+.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .icon i,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .icon i {
+	color: var(--theme-color2, #00142B) !important;
+}
+
+.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .line,
+.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .line {
+	background-color: rgba(0, 20, 43, 0.25) !important;
+}
+
+/* Revert display to UA stylesheet (overriding Bootstrap [hidden]{display:none!important}) so hidden="until-found" preserves content-visibility: hidden and Safari [hidden] */
+.yachtly-faq-page .faq-block-one .content-box {
+	display: revert;
+}
+
+.yachtly-faq-page .faq-block-one .content-box[hidden="until-found"] {
+	display: revert !important;
+}
+
+.yachtly-faq-page .faq-block-one .inner .text,
+.yachtly-faq-page .faq-block-one .inner .text p {
+	color: #334155;
+	line-height: 1.7;
+	font-size: 18px;
+	letter-spacing: -0.01em;
+}
+
+.yachtly-faq-page .faq-block-one .inner .text p {
+	margin-bottom: 0;
+}
+
+.yachtly-faq-page .faq-block-one .inner .text p + p {
+	margin-top: 12px;
+}
+
+@media (max-width: 575.98px) {
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger {
+		padding: 16px;
+		gap: 12px;
+	}
+
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content {
+		gap: 12px;
+	}
+
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content .number,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .content .title {
+		font-size: 16px;
+	}
+
+	.yachtly-faq-page .faq-block-one .inner {
+		padding: 20px 18px;
+	}
+
+	.yachtly-faq-page .faq-block-one .inner .text,
+	.yachtly-faq-page .faq-block-one .inner .text p {
+		font-size: 16px;
+	}
+}
+
+@media (forced-colors: active) {
+	.yachtly-faq-page .faq-block-one {
+		border: 1px solid CanvasText;
+	}
+
+	.yachtly-faq-page .faq-block-one.active {
+		border: 2px solid Highlight;
+	}
+
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger {
+		background-color: ButtonFace;
+		color: ButtonText;
+	}
+
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .line {
+		background-color: ButtonText !important;
+	}
+
+	.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] {
+		background-color: ButtonFace;
+		color: ButtonText;
+		border-bottom: 1px solid CanvasText;
+	}
+
+	.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .number,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .number,
+	.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .title,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .title,
+	.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .icon,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .icon,
+	.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .icon i,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .icon i {
+		color: ButtonText !important;
+	}
+
+	.yachtly-faq-page .faq-block-one.active .yachtly-faq-trigger .line,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger[aria-expanded="true"] .line {
+		background-color: ButtonText !important;
+	}
+
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger:focus-visible {
+		outline: 3px solid Highlight;
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.yachtly-faq-page .faq-block-one,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger,
+	.yachtly-faq-page .faq-block-one .yachtly-faq-trigger .icon i {
+		transition: none;
+	}
+}
+
 
 
 

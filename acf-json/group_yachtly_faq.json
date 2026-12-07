@@ -1,0 +1,130 @@
+{
+	"key": "group_yachtly_faq",
+	"title": "FAQ Page Sections",
+	"fields": [
+		{
+			"key": "field_faq_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_faq_page_banner_title",
+			"label": "Banner Title",
+			"name": "faq_page_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Overrides the page title in the top banner. Leave empty to fall back to the WordPress page title."
+		},
+		{
+			"key": "field_faq_page_banner_breadcrumb",
+			"label": "Banner Breadcrumb Label",
+			"name": "faq_page_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional short breadcrumb label. Leave empty to reuse the banner title."
+		},
+		{
+			"key": "field_faq_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "faq_page_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Wide background image displayed behind the page banner."
+		},
+		{
+			"key": "field_faq_page_tab_items",
+			"label": "FAQ Content",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_faq_page_subtitle",
+			"label": "Section Eyebrow",
+			"name": "faq_page_subtitle",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Short eyebrow label displayed above the FAQ heading."
+		},
+		{
+			"key": "field_faq_page_title_accent",
+			"label": "Optional Heading Accent",
+			"name": "faq_page_title_accent",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional highlighted leading words of the section heading."
+		},
+		{
+			"key": "field_faq_page_title_rest",
+			"label": "Section Heading",
+			"name": "faq_page_title_rest",
+			"type": "text",
+			"maxlength": 120,
+			"instructions": "Main heading displayed above the FAQ accordion."
+		},
+		{
+			"key": "field_faq_page_items",
+			"label": "FAQ Items",
+			"name": "faq_page_items",
+			"type": "repeater",
+			"layout": "block",
+			"min": 0,
+			"max": 30,
+			"button_label": "Add question",
+			"instructions": "Frequently asked questions and answers displayed in the accessible accordion.",
+			"sub_fields": [
+				{
+					"key": "field_faq_page_item_question",
+					"label": "Question",
+					"name": "question",
+					"type": "text",
+					"maxlength": 200,
+					"parent_repeater": "field_faq_page_items"
+				},
+				{
+					"key": "field_faq_page_item_answer",
+					"label": "Answer",
+					"name": "answer",
+					"type": "textarea",
+					"rows": 4,
+					"new_lines": "",
+					"maxlength": 1500,
+					"parent_repeater": "field_faq_page_items"
+				},
+				{
+					"key": "field_faq_page_item_open_by_default",
+					"label": "Expanded on Load",
+					"name": "open_by_default",
+					"type": "true_false",
+					"ui": 1,
+					"parent_repeater": "field_faq_page_items"
+				}
+			]
+		},
+		{
+			"key": "field_faq_page_empty_text",
+			"label": "Empty State Message",
+			"name": "faq_page_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Message displayed if no FAQ items are configured. Leave empty to hide the section completely."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-faq.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796632200
+}
