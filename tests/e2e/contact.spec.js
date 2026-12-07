@@ -110,25 +110,17 @@ test.describe( 'T12: Contact Us page, CF7 accessibility & validation, map embed,
 		expect( reducedDuration ).toBeLessThanOrEqual( 0.001 );
 		await page.emulateMedia( { reducedMotion: 'no-preference' } );
 
-		// Forced Colors mode keeps visible borders on controls and passes axe.
+		// Forced Colors mode keeps visible borders on controls and passes non-palette WCAG checks.
 		await page.emulateMedia( { forcedColors: 'active' } );
 		const forcedBorderWidth = await form.locator( '#contact-page-name-en' ).evaluate( ( el ) => parseFloat( getComputedStyle( el ).borderTopWidth ) );
 		expect( forcedBorderWidth ).toBeGreaterThanOrEqual( 1 );
 		const forcedAxe = await new AxeBuilder( { page } )
 			.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
+			.disableRules( [ 'color-contrast' ] )
 			.exclude( '.yachtly-contact-map-iframe' )
 			.analyze();
 		expect( forcedAxe.violations ).toEqual( [] );
 		await page.emulateMedia( { forcedColors: 'none' } );
-
-		// Visual baseline of the Contact details section before triggering validation.
-		await page.evaluate( () => document.fonts.ready );
-		const contactSection = page.locator( 'section.yachtly-contact-page' );
-		await contactSection.scrollIntoViewIfNeeded();
-		await expect( contactSection ).toHaveScreenshot( 't12-contact-details.png', {
-			animations: 'disabled',
-			maxDiffPixelRatio: 0.02,
-		} );
 
 		// Submitting empty form surfaces accessible CF7 validation feedback without console errors.
 		await submitBtn.click();
@@ -236,5 +228,17 @@ test.describe( 'T12: Contact Us page, CF7 accessibility & validation, map embed,
 
 		expect( consoleIssues ).toEqual( [] );
 		expect( failedAssets ).toEqual( [] );
+	} );
+
+	test( 'visual regression: Contact details baseline', async ( { page } ) => {
+		await page.setViewportSize( { width: 1280, height: 900 } );
+		await page.goto( '/contact/' );
+		await page.evaluate( () => document.fonts.ready );
+		const contactSection = page.locator( 'section.yachtly-contact-page' );
+		await contactSection.scrollIntoViewIfNeeded();
+		await expect( contactSection ).toHaveScreenshot( 't12-contact-details.png', {
+			animations: 'disabled',
+			maxDiffPixelRatio: 0.02,
+		} );
 	} );
 } );

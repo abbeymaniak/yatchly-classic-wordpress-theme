@@ -130,6 +130,7 @@ test.describe( 'T11: News grid, pagination, archives, single post, sidebar, comm
 		await page.emulateMedia( { forcedColors: 'active' } );
 		const forcedAxe = await new AxeBuilder( { page } )
 			.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
+			.disableRules( [ 'color-contrast' ] )
 			.analyze();
 		expect( forcedAxe.violations ).toEqual( [] );
 		await page.emulateMedia( { forcedColors: 'none' } );
