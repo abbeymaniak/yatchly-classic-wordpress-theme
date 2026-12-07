@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T06:00:41+00:00\n"
+"POT-Creation-Date: 2026-12-07T06:18:47+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -312,6 +312,7 @@ msgid "Destinations"
 msgstr ""
 
 #: app/PostTypes/Destination.php:36
+#: template-parts/content-destination.php:20
 msgid "Destination"
 msgstr ""
 
@@ -329,6 +330,12 @@ msgstr ""
 
 #: app/PostTypes/Destination.php:60
 msgid "Destination name"
+msgstr ""
+
+#. translators: %d: destination post ID.
+#: app/PostTypes/Destination.php:109
+#, php-format
+msgid "Destination #%d"
 msgstr ""
 
 #: app/PostTypes/Package.php:35
@@ -503,6 +510,11 @@ msgstr ""
 msgid "About Page"
 msgstr ""
 
+#. Template Name of the theme
+#: template-destination.php:3
+msgid "Destinations Page"
+msgstr ""
+
 #: template-parts/content-about.php:230
 #: template-parts/content-home.php:390
 #: template-parts/content-yachts.php:155
@@ -567,6 +579,16 @@ msgstr ""
 msgid "%1$s on %2$s (opens in a new tab)"
 msgstr ""
 
+#: template-parts/content-destination.php:38
+msgid "Protected content"
+msgstr ""
+
+#: template-parts/content-destination.php:62
+#: template-parts/content-destination.php:93
+#: template-parts/content-home.php:564
+msgid "Coastal destinations"
+msgstr ""
+
 #: template-parts/content-home.php:19
 #: _partials/_social-links.php:28
 msgid "LinkedIn"
@@ -583,10 +605,6 @@ msgstr ""
 
 #: template-parts/content-home.php:159
 msgid "Key Services"
-msgstr ""
-
-#: template-parts/content-home.php:564
-msgid "Coastal destinations"
 msgstr ""
 
 #: template-parts/content-home.php:878

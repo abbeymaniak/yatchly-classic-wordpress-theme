@@ -84,6 +84,8 @@ body.admin-bar .main-header.fixed-header {
 	display: inline-flex;
 	align-items: center;
 	text-decoration: none;
+	color: var(--headings-color, #00142B);
+	font-weight: 700;
 }
 
 .main-header .logo img,
@@ -639,12 +641,19 @@ body.admin-bar .main-header.fixed-header {
 .destination-section .default-tabs .tab-buttons .tab-btn {
 	cursor: pointer;
 	min-height: 44px;
+	margin: 0;
+	padding: 12px 30px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	background-color: #f3f6fd;
 	border: 1px solid rgba(0, 20, 43, 0.16);
 	color: var(--headings-color, #00142B);
+}
+
+.destination-section .default-tabs .tab-buttons .tab-btn:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
 }
 
 .destination-section .default-tabs .tab-buttons .tab-btn:hover,
@@ -655,6 +664,22 @@ body.admin-bar .main-header.fixed-header {
 	border-color: var(--theme-color1, #C8964B);
 	color: var(--theme-color2, #00142B);
 	font-weight: 600;
+}
+
+.destination-section .tabs-content .tab .tab-block {
+	min-height: 460px;
+}
+
+.destination-section .tabs-content .tab .tab-block .bg-image {
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.destination-section .tabs-content .tab .tab-block .image-box .image img {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
 }
 
 .package-section .package-block-one .inner-box.active .pricing-box .price sub {
