@@ -1,0 +1,108 @@
+{
+	"key": "group_yachtly_packages",
+	"title": "Packages Page Sections",
+	"fields": [
+		{
+			"key": "field_pkg_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_pkg_page_banner_title",
+			"label": "Banner Title",
+			"name": "packages_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Overrides the page title in the top banner. Leave empty to fall back to the WordPress page title."
+		},
+		{
+			"key": "field_pkg_page_banner_breadcrumb",
+			"label": "Banner Breadcrumb Label",
+			"name": "packages_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional short breadcrumb label. Leave empty to reuse the banner title."
+		},
+		{
+			"key": "field_pkg_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "packages_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"instructions": "Wide background image displayed behind the page banner."
+		},
+		{
+			"key": "field_pkg_page_tab_list",
+			"label": "Packages Showcase",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_pkg_page_subtitle",
+			"label": "Section Eyebrow",
+			"name": "packages_subtitle",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Small eyebrow label above the packages heading (e.g. PACKAGES)."
+		},
+		{
+			"key": "field_pkg_page_title_accent",
+			"label": "Heading Accent",
+			"name": "packages_title_accent",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Leading accent words styled in brand highlight (e.g. Choose Your)."
+		},
+		{
+			"key": "field_pkg_page_title_rest",
+			"label": "Heading Continuation",
+			"name": "packages_title_rest",
+			"type": "text",
+			"maxlength": 100,
+			"instructions": "Remainder of the section heading (e.g. Perfect Sea Experience)."
+		},
+		{
+			"key": "field_pkg_page_cta",
+			"label": "Section CTA Button",
+			"name": "packages_cta",
+			"type": "link",
+			"return_format": "array",
+			"instructions": "Optional call-to-action button displayed alongside the heading."
+		},
+		{
+			"key": "field_pkg_page_max_items",
+			"label": "Maximum Packages to Display",
+			"name": "packages_max_items",
+			"type": "number",
+			"default_value": 12,
+			"min": 1,
+			"max": 24,
+			"instructions": "Maximum number of published Package items to render on this page (1–24)."
+		},
+		{
+			"key": "field_pkg_page_empty_text",
+			"label": "Empty State Message",
+			"name": "packages_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Message displayed if no packages are published. Leave empty to hide the section completely."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "template-packages.php"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796626500
+}

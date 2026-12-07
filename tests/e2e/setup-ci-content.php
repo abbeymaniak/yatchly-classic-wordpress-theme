@@ -1,7 +1,7 @@
 <?php
 /**
  * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
- * Seeds T1–T5 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * Seeds T1–T6 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
  * attachments without depending on gitignored /frontend/ or /docs/ directories.
  *
  * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
@@ -817,5 +817,64 @@ yachtly_ci_set_field( 'field_dest_page_subtitle', 'destinations populaires', $ya
 yachtly_ci_set_field( 'field_dest_page_title_accent', 'Explorez les', $yachtly_ci_dest_fr );
 yachtly_ci_set_field( 'field_dest_page_title_rest', 'plus belles côtes du monde', $yachtly_ci_dest_fr );
 yachtly_ci_set_field( 'field_dest_page_max_items', 6, $yachtly_ci_dest_fr );
+
+// 10. Seed T6 Packages (EN /packages/ and FR /fr/forfaits/).
+$yachtly_ci_packages_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Packages',
+		'post_name'   => 'packages',
+	)
+);
+$yachtly_ci_packages_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Forfaits',
+		'post_name'   => 'forfaits',
+	)
+);
+update_post_meta( $yachtly_ci_packages_en, '_wp_page_template', 'template-packages.php' );
+update_post_meta( $yachtly_ci_packages_fr, '_wp_page_template', 'template-packages.php' );
+yachtly_ci_set_lang( $yachtly_ci_packages_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_packages_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_packages_en, $yachtly_ci_packages_fr );
+
+yachtly_ci_set_field( 'field_pkg_page_banner_title', 'Packages', $yachtly_ci_packages_en );
+yachtly_ci_set_field( 'field_pkg_page_banner_breadcrumb', 'Packages', $yachtly_ci_packages_en );
+yachtly_ci_set_field( 'field_pkg_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_packages_en );
+yachtly_ci_set_field( 'field_pkg_page_subtitle', 'PACKAGES', $yachtly_ci_packages_en );
+yachtly_ci_set_field( 'field_pkg_page_title_accent', 'Choose Your', $yachtly_ci_packages_en );
+yachtly_ci_set_field( 'field_pkg_page_title_rest', 'Perfect Sea Experience', $yachtly_ci_packages_en );
+yachtly_ci_set_field(
+	'field_pkg_page_cta',
+	array(
+		'title'  => 'Explore All',
+		'url'    => home_url( '/yachts/' ),
+		'target' => '',
+	),
+	$yachtly_ci_packages_en
+);
+yachtly_ci_set_field( 'field_pkg_page_max_items', 12, $yachtly_ci_packages_en );
+yachtly_ci_set_field( 'field_pkg_page_empty_text', 'No charter packages are currently available.', $yachtly_ci_packages_en );
+
+yachtly_ci_set_field( 'field_pkg_page_banner_title', 'Forfaits', $yachtly_ci_packages_fr );
+yachtly_ci_set_field( 'field_pkg_page_banner_breadcrumb', 'Forfaits', $yachtly_ci_packages_fr );
+yachtly_ci_set_field( 'field_pkg_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_packages_fr );
+yachtly_ci_set_field( 'field_pkg_page_subtitle', 'FORFAITS', $yachtly_ci_packages_fr );
+yachtly_ci_set_field( 'field_pkg_page_title_accent', 'Choisissez votre', $yachtly_ci_packages_fr );
+yachtly_ci_set_field( 'field_pkg_page_title_rest', 'Expérience en mer idéale', $yachtly_ci_packages_fr );
+yachtly_ci_set_field(
+	'field_pkg_page_cta',
+	array(
+		'title'  => 'Voir tout',
+		'url'    => home_url( '/fr/nos-yachts/' ),
+		'target' => '',
+	),
+	$yachtly_ci_packages_fr
+);
+yachtly_ci_set_field( 'field_pkg_page_max_items', 12, $yachtly_ci_packages_fr );
+yachtly_ci_set_field( 'field_pkg_page_empty_text', 'Aucun forfait de croisière n’est disponible pour le moment.', $yachtly_ci_packages_fr );
 
 flush_rewrite_rules();

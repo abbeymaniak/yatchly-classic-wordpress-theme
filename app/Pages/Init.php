@@ -16,6 +16,7 @@ final class Init {
 		About::class,
 		Yachts::class,
 		Destination::class,
+		Packages::class,
 	);
 
 	/**

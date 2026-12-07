@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T06:18:47+00:00\n"
+"POT-Creation-Date: 2026-12-07T07:04:07+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -249,7 +249,7 @@ msgstr ""
 msgid "Toggle %s submenu"
 msgstr ""
 
-#: app/Helpers/helpers.php:103
+#: app/Helpers/helpers.php:104
 #: template-parts/content-about.php:93
 #: template-parts/content-about.php:276
 #: template-parts/content-about.php:317
@@ -263,6 +263,8 @@ msgstr ""
 #: template-parts/content-home.php:513
 #: template-parts/content-home.php:881
 #: template-parts/content-home.php:1359
+#: template-parts/content-packages.php:97
+#: template-parts/content-packages.php:148
 #: template-parts/single/content-yacht.php:256
 msgid "(opens in a new tab)"
 msgstr ""
@@ -339,6 +341,7 @@ msgid "Destination #%d"
 msgstr ""
 
 #: app/PostTypes/Package.php:35
+#: template-parts/content-packages.php:20
 msgid "Packages"
 msgstr ""
 
@@ -360,6 +363,12 @@ msgstr ""
 
 #: app/PostTypes/Package.php:60
 msgid "Package title"
+msgstr ""
+
+#. translators: %d: package post ID.
+#: app/PostTypes/Package.php:109
+#, php-format
+msgid "Package #%d"
 msgstr ""
 
 #: app/PostTypes/Testimonial.php:35
@@ -515,6 +524,11 @@ msgstr ""
 msgid "Destinations Page"
 msgstr ""
 
+#. Template Name of the theme
+#: template-packages.php:3
+msgid "Packages Page"
+msgstr ""
+
 #: template-parts/content-about.php:230
 #: template-parts/content-home.php:390
 #: template-parts/content-yachts.php:155
@@ -532,6 +546,7 @@ msgstr ""
 #. translators: %s: package title.
 #: template-parts/content-about.php:352
 #: template-parts/content-home.php:508
+#: template-parts/content-packages.php:143
 #, php-format
 msgid "Explore %s"
 msgstr ""
@@ -580,6 +595,7 @@ msgid "%1$s on %2$s (opens in a new tab)"
 msgstr ""
 
 #: template-parts/content-destination.php:38
+#: template-parts/content-packages.php:38
 msgid "Protected content"
 msgstr ""
 
@@ -667,6 +683,10 @@ msgstr ""
 msgid "It seems we cannot find what you are looking for. Perhaps searching can help."
 msgstr ""
 
+#: template-parts/content-packages.php:64
+msgid "Charter packages"
+msgstr ""
+
 #: template-parts/content-page.php:26
 #: template-parts/single/content.php:35
 msgid "Pages:"
@@ -741,11 +761,11 @@ msgstr ""
 msgid "Yachts Page"
 msgstr ""
 
-#: _partials/_page-banner.php:52
+#: _partials/_page-banner.php:53
 msgid "Breadcrumb"
 msgstr ""
 
-#: _partials/_page-banner.php:55
+#: _partials/_page-banner.php:56
 msgid "Home"
 msgstr ""
 

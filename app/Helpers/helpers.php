@@ -18,11 +18,12 @@ if ( ! function_exists( 'yachtly_field' ) ) {
 	 * @return mixed
 	 */
 	function yachtly_field( $selector, $post_id = false, $fallback = null, $format = true ) {
-		if ( ! function_exists( 'get_field' ) ) {
-			return $fallback;
+		$value = $fallback;
+		if ( function_exists( 'get_field' ) ) {
+			$raw_value = get_field( $selector, $post_id, $format );
+			$value     = null === $raw_value ? $fallback : $raw_value;
 		}
-		$value = get_field( $selector, $post_id, $format );
-		return null === $value ? $fallback : $value;
+		return apply_filters( 'yachtly_field_value', $value, $selector, $post_id, $fallback );
 	}
 }
 
