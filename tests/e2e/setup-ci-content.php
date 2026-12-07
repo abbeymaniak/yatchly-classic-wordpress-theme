@@ -1,7 +1,7 @@
 <?php
 /**
  * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
- * Seeds T1–T10 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * Seeds T1–T11 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
  * attachments without depending on gitignored /frontend/ or /docs/ directories.
  *
  * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
@@ -1297,5 +1297,146 @@ yachtly_ci_set_field( 'field_faq_page_subtitle', 'faqs', $yachtly_ci_faq_page_fr
 yachtly_ci_set_field( 'field_faq_page_title_rest', 'Avez-vous des questions en tête ?', $yachtly_ci_faq_page_fr );
 yachtly_ci_set_field( 'field_faq_page_items', $yachtly_ci_faq_items_fr, $yachtly_ci_faq_page_fr );
 yachtly_ci_set_field( 'field_faq_page_empty_text', 'Aucune question fréquente n’est disponible pour le moment.', $yachtly_ci_faq_page_fr );
+
+// 16. Seed T11 News / Blog pages (EN /news/ & FR /fr/actualites/), categories, tags, extra posts for pagination, and comments.
+$yachtly_ci_news_page_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'News',
+		'post_name'   => 'news',
+	)
+);
+$yachtly_ci_news_page_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Actualités',
+		'post_name'   => 'actualites',
+	)
+);
+yachtly_ci_set_lang( $yachtly_ci_news_page_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_news_page_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_news_page_en, $yachtly_ci_news_page_fr );
+update_option( 'page_for_posts', $yachtly_ci_news_page_en );
+update_option( 'posts_per_page', 6 );
+
+yachtly_ci_set_field( 'field_news_page_banner_title', 'News Grid', $yachtly_ci_news_page_en );
+yachtly_ci_set_field( 'field_news_page_banner_breadcrumb', 'News', $yachtly_ci_news_page_en );
+yachtly_ci_set_field( 'field_news_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_news_page_en );
+yachtly_ci_set_field( 'field_news_sidebar_latest_title', 'Latest Posts', $yachtly_ci_news_page_en );
+yachtly_ci_set_field( 'field_news_sidebar_categories_title', 'Categories', $yachtly_ci_news_page_en );
+yachtly_ci_set_field( 'field_news_sidebar_tags_title', 'Tags', $yachtly_ci_news_page_en );
+yachtly_ci_set_field( 'field_news_sidebar_comments_title', 'Recent Comments', $yachtly_ci_news_page_en );
+
+yachtly_ci_set_field( 'field_news_page_banner_title', 'Actualités', $yachtly_ci_news_page_fr );
+yachtly_ci_set_field( 'field_news_page_banner_breadcrumb', 'Actualités', $yachtly_ci_news_page_fr );
+yachtly_ci_set_field( 'field_news_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_news_page_fr );
+yachtly_ci_set_field( 'field_news_sidebar_latest_title', 'Derniers articles', $yachtly_ci_news_page_fr );
+yachtly_ci_set_field( 'field_news_sidebar_categories_title', 'Catégories', $yachtly_ci_news_page_fr );
+yachtly_ci_set_field( 'field_news_sidebar_tags_title', 'Étiquettes', $yachtly_ci_news_page_fr );
+yachtly_ci_set_field( 'field_news_sidebar_comments_title', 'Commentaires récents', $yachtly_ci_news_page_fr );
+
+$yachtly_ci_cat_en_res = wp_insert_term( 'Luxury Yacht', 'category', array( 'slug' => 'luxury-yacht' ) );
+$yachtly_ci_cat_en_id  = is_wp_error( $yachtly_ci_cat_en_res ) ? (int) $yachtly_ci_cat_en_res->get_error_data( 'term_exists' ) : (int) $yachtly_ci_cat_en_res['term_id'];
+$yachtly_ci_cat_fr_res = wp_insert_term( 'Yachts de luxe', 'category', array( 'slug' => 'yachts-de-luxe' ) );
+$yachtly_ci_cat_fr_id  = is_wp_error( $yachtly_ci_cat_fr_res ) ? (int) $yachtly_ci_cat_fr_res->get_error_data( 'term_exists' ) : (int) $yachtly_ci_cat_fr_res['term_id'];
+if ( function_exists( 'pll_set_term_language' ) ) {
+	pll_set_term_language( $yachtly_ci_cat_en_id, 'en' );
+	pll_set_term_language( $yachtly_ci_cat_fr_id, 'fr' );
+	pll_save_term_translations(
+		array(
+			'en' => $yachtly_ci_cat_en_id,
+			'fr' => $yachtly_ci_cat_fr_id,
+		)
+	);
+}
+
+$yachtly_ci_tag_en_res = wp_insert_term( 'Luxury Yacht', 'post_tag', array( 'slug' => 'tag-luxury-yacht' ) );
+$yachtly_ci_tag_en_id  = is_wp_error( $yachtly_ci_tag_en_res ) ? (int) $yachtly_ci_tag_en_res->get_error_data( 'term_exists' ) : (int) $yachtly_ci_tag_en_res['term_id'];
+$yachtly_ci_tag_fr_res = wp_insert_term( 'Yacht de luxe', 'post_tag', array( 'slug' => 'tag-yacht-de-luxe' ) );
+$yachtly_ci_tag_fr_id  = is_wp_error( $yachtly_ci_tag_fr_res ) ? (int) $yachtly_ci_tag_fr_res->get_error_data( 'term_exists' ) : (int) $yachtly_ci_tag_fr_res['term_id'];
+if ( function_exists( 'pll_set_term_language' ) ) {
+	pll_set_term_language( $yachtly_ci_tag_en_id, 'en' );
+	pll_set_term_language( $yachtly_ci_tag_fr_id, 'fr' );
+	pll_save_term_translations(
+		array(
+			'en' => $yachtly_ci_tag_en_id,
+			'fr' => $yachtly_ci_tag_fr_id,
+		)
+	);
+}
+
+$yachtly_ci_lead_en_post = 0;
+$yachtly_ci_lead_fr_post = 0;
+for ( $yachtly_ci_i = 4; $yachtly_ci_i <= 7; $yachtly_ci_i++ ) {
+	$yachtly_ci_en_extra = (int) wp_insert_post(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'post_title'     => 7 === $yachtly_ci_i ? 'Everything there is to know about ubiquitous yacht charters' : 'Charter Guide ' . $yachtly_ci_i,
+			'post_name'      => 7 === $yachtly_ci_i ? 'everything-about-yacht-charters' : 'charter-guide-' . $yachtly_ci_i,
+			'post_content'   => '<p>Insights on private yacht charters, coastal itineraries, and bespoke onboard hospitality.</p><p>Plan your next Mediterranean crossing with our dedicated crew.</p>',
+			'comment_status' => 'open',
+		)
+	);
+	$yachtly_ci_fr_extra = (int) wp_insert_post(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'post_title'     => 7 === $yachtly_ci_i ? 'Tout savoir sur la location de yachts privés sur mesure' : 'Guide Croisière ' . $yachtly_ci_i,
+			'post_name'      => 7 === $yachtly_ci_i ? 'tout-savoir-location-yachts-prives' : 'guide-croisiere-' . $yachtly_ci_i,
+			'post_content'   => '<p>Conseils pour préparer votre croisière privée en yacht et vos escales en Méditerranée.</p><p>Naviguez sereinement avec nos équipages certifiés.</p>',
+			'comment_status' => 'open',
+		)
+	);
+	yachtly_ci_set_lang( $yachtly_ci_en_extra, 'en' );
+	yachtly_ci_set_lang( $yachtly_ci_fr_extra, 'fr' );
+	yachtly_ci_link_translations( $yachtly_ci_en_extra, $yachtly_ci_fr_extra );
+	set_post_thumbnail( $yachtly_ci_en_extra, $yachtly_ci_img_card );
+	set_post_thumbnail( $yachtly_ci_fr_extra, $yachtly_ci_img_card );
+	wp_set_post_categories( $yachtly_ci_en_extra, array( $yachtly_ci_cat_en_id ) );
+	wp_set_post_categories( $yachtly_ci_fr_extra, array( $yachtly_ci_cat_fr_id ) );
+	wp_set_post_tags( $yachtly_ci_en_extra, array( $yachtly_ci_tag_en_id ) );
+	wp_set_post_tags( $yachtly_ci_fr_extra, array( $yachtly_ci_tag_fr_id ) );
+
+	if ( 7 === $yachtly_ci_i ) {
+		$yachtly_ci_lead_en_post = $yachtly_ci_en_extra;
+		$yachtly_ci_lead_fr_post = $yachtly_ci_fr_extra;
+	}
+}
+
+if ( $yachtly_ci_lead_en_post ) {
+	wp_insert_comment(
+		array(
+			'comment_post_ID'      => $yachtly_ci_lead_en_post,
+			'comment_author'       => 'Kevin Martin',
+			'comment_author_email' => 'kevin.martin@example.com',
+			'comment_content'      => 'Wonderful charter advice for planning coastal voyages.',
+			'comment_approved'     => 1,
+		)
+	);
+	wp_insert_comment(
+		array(
+			'comment_post_ID'      => $yachtly_ci_lead_en_post,
+			'comment_author'       => 'Sarah Albert',
+			'comment_author_email' => 'sarah.albert@example.com',
+			'comment_content'      => 'Our Mediterranean trip was unforgettable thanks to these tips.',
+			'comment_approved'     => 1,
+		)
+	);
+}
+
+if ( $yachtly_ci_lead_fr_post ) {
+	wp_insert_comment(
+		array(
+			'comment_post_ID'      => $yachtly_ci_lead_fr_post,
+			'comment_author'       => 'Kevin Martin',
+			'comment_author_email' => 'kevin.martin@example.com',
+			'comment_content'      => 'Excellents conseils pour préparer notre croisière privée.',
+			'comment_approved'     => 1,
+		)
+	);
+}
 
 flush_rewrite_rules();

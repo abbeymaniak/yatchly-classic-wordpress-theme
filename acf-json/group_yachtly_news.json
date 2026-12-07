@@ -1,0 +1,123 @@
+{
+	"key": "group_yachtly_news",
+	"title": "News & Blog Page Sections",
+	"fields": [
+		{
+			"key": "field_news_page_tab_banner",
+			"label": "Page Banner",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_news_page_banner_title",
+			"label": "Banner Title",
+			"name": "news_page_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Overrides the News index title in the top banner. Leave empty to fall back to the Posts page title."
+		},
+		{
+			"key": "field_news_page_banner_breadcrumb",
+			"label": "Banner Breadcrumb Label",
+			"name": "news_page_banner_breadcrumb",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional short breadcrumb label used on the News index and single post trail. Leave empty to reuse the banner title."
+		},
+		{
+			"key": "field_news_page_banner_image",
+			"label": "Banner Background Image",
+			"name": "news_page_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"mime_types": "jpg, jpeg, png, webp",
+			"instructions": "Wide background image displayed behind the News index, archive, and single post banners."
+		},
+		{
+			"key": "field_news_page_tab_options",
+			"label": "Grid & Sidebar Options",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_news_page_subtitle",
+			"label": "Optional Section Eyebrow",
+			"name": "news_page_subtitle",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional eyebrow label displayed above the news grid."
+		},
+		{
+			"key": "field_news_page_title_accent",
+			"label": "Optional Heading Accent",
+			"name": "news_page_title_accent",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Optional highlighted leading words of the grid section heading."
+		},
+		{
+			"key": "field_news_page_title_rest",
+			"label": "Optional Heading Continuation",
+			"name": "news_page_title_rest",
+			"type": "text",
+			"maxlength": 120,
+			"instructions": "Optional remainder of the grid section heading."
+		},
+		{
+			"key": "field_news_page_empty_text",
+			"label": "Empty State Message",
+			"name": "news_page_empty_text",
+			"type": "text",
+			"maxlength": 160,
+			"instructions": "Message displayed if no articles are published yet."
+		},
+		{
+			"key": "field_news_sidebar_latest_title",
+			"label": "Sidebar: Latest Posts Heading",
+			"name": "news_sidebar_latest_title",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Heading for the Latest Posts widget on single articles. Defaults to Latest Posts."
+		},
+		{
+			"key": "field_news_sidebar_categories_title",
+			"label": "Sidebar: Categories Heading",
+			"name": "news_sidebar_categories_title",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Heading for the Categories widget on single articles. Defaults to Categories."
+		},
+		{
+			"key": "field_news_sidebar_tags_title",
+			"label": "Sidebar: Tags Heading",
+			"name": "news_sidebar_tags_title",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Heading for the Tags widget on single articles. Defaults to Tags."
+		},
+		{
+			"key": "field_news_sidebar_comments_title",
+			"label": "Sidebar: Recent Comments Heading",
+			"name": "news_sidebar_comments_title",
+			"type": "text",
+			"maxlength": 60,
+			"instructions": "Heading for the Recent Comments widget on single articles. Defaults to Recent Comments."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "posts_page"
+			}
+		]
+	],
+	"position": "normal",
+	"style": "default",
+	"active": true,
+	"modified": 1796633400
+}

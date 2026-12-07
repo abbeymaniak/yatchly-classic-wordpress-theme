@@ -21,6 +21,7 @@ final class Init {
 		Crew::class,
 		Testimonials::class,
 		Faq::class,
+		News::class,
 	);
 
 	/**

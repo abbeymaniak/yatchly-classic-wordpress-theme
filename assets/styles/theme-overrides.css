@@ -2168,6 +2168,676 @@ body.admin-bar .main-header.fixed-header {
 	}
 }
 
+/* News grid, archive, single post details, sidebar, and comments WCAG 2.2 AA polish */
+.yachtly-news-page .news-block-one .inner-block .image-block {
+	border-radius: 10px;
+}
+
+.yachtly-news-page .news-block-one .inner-block .image-block img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	display: block;
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block .news-tag {
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 8px;
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block .news-tag li,
+.yachtly-news-page .news-block-one .inner-block .content-block .news-tag time {
+	color: #334155;
+	font-size: 14px;
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block .news-tag li a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block .news-tag li a:hover,
+.yachtly-news-page .news-block-one .inner-block .content-block .title a:hover,
+.yachtly-news-page .news-block-one .inner-block .content-block .read-more-btn:hover .btn-title {
+	color: #7c5216;
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block .title {
+	text-transform: none;
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block .read-more-btn i {
+	color: #7c5216;
+}
+
+.yachtly-news-page .news-block-one .inner-block .content-block a:focus-visible,
+.yachtly-news-details a:focus-visible,
+.yachtly-news-details button:focus-visible,
+.yachtly-news-details input:focus-visible,
+.yachtly-news-details textarea:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+}
+
+.yachtly-archive-description p {
+	color: #334155;
+	max-width: 720px;
+	margin-inline: auto;
+	font-size: 17px;
+}
+
+/* Isolate WordPress pagination .nav-links from main.css .nav-links / .prev / .next post-nav rules */
+.yachtly-pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.yachtly-pagination .nav-links .prev,
+.yachtly-pagination .nav-links .next {
+	width: auto;
+	height: auto;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 18px;
+	flex-direction: row;
+}
+
+.yachtly-news-details .blog-details__img {
+	overflow: hidden;
+}
+
+.yachtly-news-details .blog-details__img img {
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	display: block;
+}
+
+/* Override low-contrast white-on-gold date badge with navy-on-gold (6.98:1 WCAG AA/AAA) */
+.yachtly-news-details .blog-details__date {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-news-details .blog-details__date .day,
+.yachtly-news-details .blog-details__date .month {
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-news-details .blog-details__meta {
+	flex-wrap: wrap;
+	gap: 10px 20px;
+	margin-bottom: 20px;
+}
+
+.yachtly-news-details .blog-details__meta li + li {
+	margin-left: 0;
+}
+
+.yachtly-news-details .blog-details__meta li,
+.yachtly-news-details .blog-details__meta li a {
+	font-size: 15px;
+	color: #334155;
+	font-weight: 500;
+}
+
+.yachtly-news-details .blog-details__meta li a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+}
+
+.yachtly-news-details .blog-details__meta li a:hover {
+	color: #7c5216;
+}
+
+.yachtly-news-details .blog-details__meta li i {
+	color: #7c5216;
+	margin-inline-end: 6px;
+}
+
+.yachtly-news-details .yachtly-post-body,
+.yachtly-news-details .yachtly-post-body p,
+.yachtly-news-details .yachtly-post-body li {
+	color: #334155;
+	line-height: 1.75;
+	font-size: 17px;
+}
+
+.yachtly-news-details .yachtly-post-body h2,
+.yachtly-news-details .yachtly-post-body h3,
+.yachtly-news-details .yachtly-post-body h4 {
+	color: var(--headings-color, #00142B);
+	margin-top: 28px;
+	margin-bottom: 12px;
+}
+
+.yachtly-news-details .yachtly-page-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+.yachtly-news-details .yachtly-page-links .post-page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 12px;
+	border: 1px solid rgba(0, 20, 43, 0.16);
+	border-radius: 8px;
+	background-color: #ffffff;
+	color: var(--headings-color, #00142B);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.yachtly-news-details .yachtly-page-links .post-page-numbers.current,
+.yachtly-news-details .yachtly-page-links a.post-page-numbers:hover {
+	background-color: var(--theme-color2, #00142B);
+	border-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-news-details .blog-details__bottom {
+	gap: 20px;
+	border-top: 1px solid rgba(0, 20, 43, 0.14);
+}
+
+.yachtly-news-details .blog-details__tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.yachtly-news-details .blog-details__tags .yachtly-tags-label {
+	margin-right: 4px;
+}
+
+.yachtly-news-details .blog-details__tags .yachtly-tags-items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.yachtly-news-details .blog-details__tags a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 6px 20px;
+	margin-left: 0;
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-news-details .blog-details__tags a + a {
+	margin-left: 0;
+}
+
+.yachtly-news-details .blog-details__tags a:hover {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-news-details .yachtly-post-nav .nav-links {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 20px;
+	margin-bottom: 48px;
+}
+
+.yachtly-news-details .yachtly-post-nav .nav-links .prev,
+.yachtly-news-details .yachtly-post-nav .nav-links .next {
+	width: 100%;
+	margin: 0;
+	flex-direction: row;
+}
+
+.yachtly-news-details .yachtly-post-nav .nav-links > div > a {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+	padding: 28px 26px;
+	border: 1px solid rgba(0, 20, 43, 0.12);
+	background-color: #ffffff;
+	color: var(--headings-color, #00142B);
+	font-size: 18px;
+	line-height: 1.4;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.yachtly-news-details .yachtly-post-nav .yachtly-post-nav__label {
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #7c5216;
+}
+
+.yachtly-news-details .yachtly-post-nav .nav-links > div > a:hover {
+	background-color: var(--theme-color1, #C8964B);
+	border-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-news-details .yachtly-post-nav .nav-links > div > a:hover .yachtly-post-nav__label {
+	color: var(--theme-color2, #00142B);
+}
+
+/* News sidebar WCAG 2.2 AA contrast & border polish */
+.yachtly-news-sidebar .sidebar__search-form input[type="search"] {
+	border: 1px solid #64748b;
+	font-size: max(1rem, 1em);
+	padding-inline-start: 22px;
+	padding-inline-end: 78px;
+	color: var(--headings-color, #00142B);
+	background-color: #ffffff;
+}
+
+.yachtly-news-sidebar .sidebar__search-form input[type="search"]::placeholder {
+	color: #475569;
+	opacity: 1;
+}
+
+.yachtly-news-sidebar .sidebar__search-form button[type="submit"] {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	min-width: 56px;
+	cursor: pointer;
+}
+
+.yachtly-news-sidebar .sidebar__search-form button[type="submit"]:hover {
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-news-sidebar .sidebar__category,
+.yachtly-news-sidebar .sidebar__tags,
+.yachtly-news-sidebar .sidebar__comments {
+	border: 1px solid rgba(0, 20, 43, 0.12);
+	box-shadow: 0 8px 28px rgba(0, 20, 43, 0.05);
+}
+
+.yachtly-news-sidebar .sidebar__title {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-news-sidebar .sidebar__post-list .sidebar__post-content {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.yachtly-news-sidebar .sidebar__category-list li a {
+	color: var(--headings-color, #00142B);
+	background-color: var(--theme-color3, #F3F6FD);
+	border: 1px solid rgba(0, 20, 43, 0.08);
+	padding-inline-end: 44px;
+}
+
+.yachtly-news-sidebar .sidebar__category-list li a:hover,
+.yachtly-news-sidebar .sidebar__category-list li.active a {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	text-shadow: none;
+}
+
+.yachtly-news-sidebar .sidebar__category-list li a:hover span,
+.yachtly-news-sidebar .sidebar__category-list li.active a span {
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-news-sidebar .sidebar__tags-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 0;
+}
+
+.yachtly-news-sidebar .sidebar__tags-list a {
+	margin: 0;
+	padding: 8px 18px;
+	min-height: 40px;
+	display: inline-flex;
+	align-items: center;
+	color: var(--headings-color, #00142B);
+	background-color: var(--theme-color3, #F3F6FD);
+	border: 1px solid rgba(0, 20, 43, 0.1);
+}
+
+.yachtly-news-sidebar .sidebar__tags-list a + a {
+	margin: 0;
+}
+
+.yachtly-news-sidebar .sidebar__tags-list a:hover {
+	background-color: var(--theme-color2, #00142B);
+	border-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-news-sidebar .sidebar__comments-icon {
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-news-sidebar .sidebar__comments-text-box p,
+.yachtly-news-sidebar .sidebar__comments-text-box a {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-news-sidebar .sidebar__comments-text-box a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.yachtly-news-sidebar .sidebar__comments-text-box a:hover {
+	color: #7c5216;
+}
+
+/* Comments list & form WCAG 2.2 AA polish */
+.yachtly-comments-area .comment-one__title,
+.yachtly-comments-area .comment-form__title {
+	color: var(--headings-color, #00142B);
+	font-size: 28px;
+}
+
+.yachtly-comments-area .comment-one__single {
+	padding-bottom: 36px;
+	margin-bottom: 36px;
+	border-bottom: 1px solid rgba(0, 20, 43, 0.14);
+	align-items: flex-start;
+	gap: 24px;
+}
+
+.yachtly-comments-area .comment-one__image {
+	flex: 0 0 84px;
+	width: 84px;
+}
+
+.yachtly-comments-area .comment-one__image img {
+	width: 84px;
+	height: 84px;
+	object-fit: cover;
+	border-radius: 50%;
+	display: block;
+}
+
+.yachtly-comments-area .comment-one__content {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-left: 0;
+}
+
+.yachtly-comments-area .yachtly-comment-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.yachtly-comments-area .comment-one__content h3.yachtly-comment-author {
+	color: var(--headings-color, #00142B);
+	font-size: 20px;
+	margin: 0 0 4px;
+}
+
+.yachtly-comments-area .yachtly-comment-date {
+	display: block;
+	font-size: 14px;
+	color: #475569;
+}
+
+.yachtly-comments-area .yachtly-comment-reply a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 6px 20px;
+	border-radius: 999px;
+	background-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.yachtly-comments-area .yachtly-comment-reply a:hover {
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-comments-area .yachtly-comment-body p,
+.yachtly-comments-area .yachtly-comment-body li,
+.yachtly-comments-area .yachtly-comment-body blockquote,
+.yachtly-comments-area .yachtly-comment-moderation,
+.yachtly-comments-area .yachtly-comment-notes,
+.yachtly-comments-area .logged-in-as,
+.yachtly-comments-area .must-log-in {
+	color: #334155;
+	line-height: 1.7;
+}
+
+.yachtly-comments-area .yachtly-comment-body a,
+.yachtly-comments-area .logged-in-as a,
+.yachtly-comments-area .must-log-in a {
+	color: var(--headings-color, #00142B);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	font-weight: 500;
+}
+
+.yachtly-comments-area .yachtly-comment-body a:hover,
+.yachtly-comments-area .logged-in-as a:hover,
+.yachtly-comments-area .must-log-in a:hover {
+	color: #7c5216;
+}
+
+.yachtly-comments-area .yachtly-cancel-reply a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 4px 10px;
+	font-size: 15px;
+	line-height: 1.3;
+	color: var(--headings-color, #00142B);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.yachtly-comments-area .yachtly-cancel-reply a:hover {
+	color: #7c5216;
+}
+
+.yachtly-comments-area .children {
+	list-style: none;
+	padding-inline-start: 32px;
+	margin-top: 0;
+}
+
+.yachtly-comment-form .comment-form__inner {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 20px;
+}
+
+.yachtly-comment-form .comment-form__inner > * {
+	grid-column: 1 / -1;
+}
+
+.yachtly-comment-form .comment-form__inner > .yachtly-comment-field--half {
+	grid-column: span 1;
+}
+
+@media (max-width: 575.98px) {
+	.yachtly-comment-form .comment-form__inner {
+		grid-template-columns: 1fr;
+	}
+
+	.yachtly-comment-form .comment-form__inner > .yachtly-comment-field--half {
+		grid-column: 1 / -1;
+	}
+}
+
+.yachtly-comment-form .yachtly-comment-field label {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--headings-color, #00142B);
+	margin-bottom: 6px;
+}
+
+.yachtly-comment-form .yachtly-comment-field .form-control {
+	width: 100%;
+	font-size: max(1rem, 1em);
+	min-height: 48px;
+	padding: 12px 16px;
+	color: var(--headings-color, #00142B);
+	background-color: #ffffff;
+	border: 1px solid #64748b;
+	border-radius: 8px;
+}
+
+.yachtly-comment-form .yachtly-comment-field .form-control:user-invalid {
+	border-color: #b91c1c;
+}
+
+.yachtly-comment-form .yachtly-comment-field textarea.form-control {
+	min-height: 140px;
+	height: auto;
+	resize: vertical;
+}
+
+.yachtly-comment-form .yachtly-comment-cookies {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.yachtly-comment-form .yachtly-comment-cookies input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	margin-top: 2px;
+	flex-shrink: 0;
+	accent-color: var(--theme-color2, #00142B);
+}
+
+.yachtly-comment-form .yachtly-comment-cookies label {
+	color: #334155;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.yachtly-comment-form .yachtly-comment-submit {
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+	border: 2px solid var(--theme-color2, #00142B);
+	min-height: 52px;
+	cursor: pointer;
+}
+
+.yachtly-comment-form .yachtly-comment-submit .btn-title {
+	color: #ffffff;
+}
+
+.yachtly-comment-form .yachtly-comment-submit .btn-arrow-left,
+.yachtly-comment-form .yachtly-comment-submit .btn-arrow-right {
+	background-color: #ffffff;
+}
+
+.yachtly-comment-form .yachtly-comment-submit .btn-arrow-left i,
+.yachtly-comment-form .yachtly-comment-submit .btn-arrow-right i {
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-comment-form .yachtly-comment-submit:hover {
+	background-color: var(--theme-color1, #C8964B);
+	border-color: var(--theme-color1, #C8964B);
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-comment-form .yachtly-comment-submit:hover .btn-title {
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-comment-form .yachtly-comment-submit:hover .btn-arrow-left,
+.yachtly-comment-form .yachtly-comment-submit:hover .btn-arrow-right {
+	background-color: var(--theme-color2, #00142B);
+}
+
+.yachtly-comment-form .yachtly-comment-submit:hover .btn-arrow-left i,
+.yachtly-comment-form .yachtly-comment-submit:hover .btn-arrow-right i {
+	color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+	.yachtly-news-details.pt-120 {
+		padding-top: 72px;
+	}
+
+	.yachtly-news-details.pb-120 {
+		padding-bottom: 72px;
+	}
+
+	.yachtly-comments-area .children {
+		padding-inline-start: 16px;
+	}
+}
+
+@media (forced-colors: active) {
+	.yachtly-news-details .blog-details__date,
+	.yachtly-news-details .blog-details__tags a,
+	.yachtly-news-details .blog-details__social-list a,
+	.yachtly-news-details .yachtly-page-links .post-page-numbers,
+	.yachtly-news-details .yachtly-post-nav .nav-links > div > a,
+	.yachtly-news-sidebar .sidebar__search-form button[type="submit"],
+	.yachtly-news-sidebar .sidebar__post,
+	.yachtly-news-sidebar .sidebar__category,
+	.yachtly-news-sidebar .sidebar__tags,
+	.yachtly-news-sidebar .sidebar__comments,
+	.yachtly-news-sidebar .sidebar__category-list li a,
+	.yachtly-news-sidebar .sidebar__tags-list a,
+	.yachtly-comments-area .yachtly-comment-reply a,
+	.yachtly-comment-form .yachtly-comment-field .form-control,
+	.yachtly-comment-form .yachtly-comment-submit {
+		border: 1px solid CanvasText;
+	}
+
+	.yachtly-news-sidebar .sidebar__category-list li.active a,
+	.yachtly-pagination .page-numbers.current {
+		border: 2px solid Highlight;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.yachtly-news-page .news-block-one .inner-block .image-block img,
+	.yachtly-news-page .news-block-one .inner-block .content-block .read-more-btn,
+	.yachtly-news-page .news-block-one .inner-block .content-block .read-more-btn span,
+	.yachtly-news-details .blog-details__tags a,
+	.yachtly-news-details .yachtly-post-nav .nav-links > div > a,
+	.yachtly-news-sidebar .sidebar__category-list li a,
+	.yachtly-news-sidebar .sidebar__tags-list a,
+	.yachtly-comment-form .yachtly-comment-submit,
+	.yachtly-comment-form .yachtly-comment-submit .btn-title,
+	.yachtly-comment-form .yachtly-comment-submit .btn-arrow-left,
+	.yachtly-comment-form .yachtly-comment-submit .btn-arrow-right {
+		transition: none;
+		transform: none;
+	}
+}
+
 
 
 

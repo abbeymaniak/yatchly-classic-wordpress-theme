@@ -117,7 +117,7 @@ final class Assets {
 			);
 		}
 
-		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		if ( is_singular() && ! post_password_required() && comments_open() && get_option( 'thread_comments' ) ) {
 			wp_enqueue_script( 'comment-reply' );
 		}
 	}
