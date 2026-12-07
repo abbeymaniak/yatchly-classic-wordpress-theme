@@ -67,11 +67,13 @@ final class Package {
 	 * @return array[]
 	 */
 	public function get_packages( $limit = 4 ) {
-		$bounded_limit = max( 1, min( self::MAX_NUM, absint( $limit ) ) );
+		$raw_limit     = (int) $limit;
+		$bounded_limit = $raw_limit > 0 ? min( self::MAX_NUM, $raw_limit ) : 4;
 		$package_query = new WP_Query(
 			array(
 				'post_type'              => self::POST_TYPE,
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => $bounded_limit,
 				'orderby'                => array(
 					'menu_order' => 'ASC',
@@ -81,6 +83,8 @@ final class Package {
 				'update_post_term_cache' => false,
 			)
 		);
+
+		update_post_thumbnail_cache( $package_query );
 
 		$items = array();
 		foreach ( $package_query->posts as $package_post ) {
@@ -99,15 +103,23 @@ final class Package {
 	 * @return array
 	 */
 	public function format_package( WP_Post $package_post ) {
-		$link = yachtly_field( 'package_link', $package_post->ID );
+		$title = trim( html_entity_decode( wp_strip_all_tags( get_the_title( $package_post ) ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $title ) {
+			/* translators: %d: package post ID. */
+			$title = sprintf( __( 'Package #%d', 'yachtly' ), $package_post->ID );
+		}
+
+		$description = trim( html_entity_decode( wp_strip_all_tags( (string) get_the_excerpt( $package_post ) ), ENT_QUOTES, 'UTF-8' ) );
+		$thumb_id    = (int) get_post_thumbnail_id( $package_post );
+		$link        = yachtly_field( 'package_link', $package_post->ID );
 
 		return array(
 			'id'          => $package_post->ID,
-			'title'       => html_entity_decode( wp_strip_all_tags( get_the_title( $package_post ) ), ENT_QUOTES, 'UTF-8' ),
-			'description' => (string) get_the_excerpt( $package_post ),
-			'price'       => (string) yachtly_field( 'package_price', $package_post->ID, '' ),
-			'period'      => (string) yachtly_field( 'package_period', $package_post->ID, '' ),
-			'image_id'    => (int) get_post_thumbnail_id( $package_post ),
+			'title'       => $title,
+			'description' => $description,
+			'price'       => trim( (string) yachtly_field( 'package_price', $package_post->ID, '' ) ),
+			'period'      => trim( (string) yachtly_field( 'package_period', $package_post->ID, '' ) ),
+			'image_id'    => ( $thumb_id > 0 && wp_attachment_is_image( $thumb_id ) ) ? $thumb_id : 0,
 			'link'        => is_array( $link ) ? $link : array(),
 		);
 	}

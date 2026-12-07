@@ -246,9 +246,18 @@ body.admin-bar .main-header.fixed-header {
 }
 
 .main-header .contact-btn:hover,
-.btn-style-two:hover,
+.btn-style-two:hover {
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
 .btn-style-two:hover .btn-title {
 	color: #ffffff;
+}
+
+.btn-style-two:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
 }
 
 /* Polylang language switcher in header & mobile drawer */
@@ -1132,5 +1141,76 @@ body.admin-bar .main-header.fixed-header {
 .yachtly-question-card .wpcf7 textarea.form-control {
 	min-height: 120px;
 }
+
+/* Packages page & shared package rows WCAG 2.2 AA contrast and keyboard polish */
+.package-section .package-block-one .inner-box {
+	gap: 24px;
+}
+
+.package-section .package-block-one .inner-box .content-box,
+.package-section .package-block-one .inner-box .pricing-box {
+	min-width: 0;
+}
+
+.package-section .package-block-one .inner-box.active .content-box .text {
+	color: #e2e8f0;
+}
+
+.package-section .package-block-one .inner-box .pricing-box .price sub {
+	color: #334155;
+}
+
+.package-section .package-block-one .inner-box .pricing-box .arrow-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.package-section .package-block-one .inner-box .pricing-box .arrow-icon img {
+	filter: brightness(0);
+}
+
+.package-section .package-block-one .inner-box .pricing-box .arrow-icon:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
+}
+
+.package-section .package-block-one .inner-box.active .pricing-box .arrow-icon:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: 3px;
+}
+
+.package-section .package-block-one .inner-box .pricing-box .arrow-icon:active {
+	transform: scale(0.96);
+}
+
+.package-section .package-block-one .inner-box .hover-image {
+	margin: -160px 0 0 0;
+}
+
+.package-section .package-block-one .inner-box.is-preview-dismissed .hover-image {
+	opacity: 0 !important;
+	visibility: hidden !important;
+}
+
+.package-section .package-block-one .inner-box .hover-image img {
+	max-width: 240px;
+	height: auto;
+	border-radius: 12px;
+}
+
+@media (max-width: 1199.98px) {
+	.package-section .package-block-one .inner-box .pricing-box {
+		gap: 48px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.package-section .package-block-one .inner-box .pricing-box .price {
+		font-size: clamp(32px, 8vw, 44px);
+	}
+}
+
 
 
