@@ -17,7 +17,7 @@ $yachtly_email_label = (string) yachtly_mod( 'yachtly_contact_email_label' );
 $yachtly_email       = (string) yachtly_mod( 'yachtly_contact_email' );
 $yachtly_hours_label = (string) yachtly_mod( 'yachtly_contact_hours_label' );
 $yachtly_hours       = (string) yachtly_mod( 'yachtly_contact_hours' );
-$yachtly_is_overlay  = ( is_front_page() && ! is_home() ) || is_page_template() || is_singular( 'yacht' );
+$yachtly_is_overlay  = ( is_front_page() && ! is_home() ) || is_page_template() || is_singular( array( 'yacht', 'crew' ) );
 $yachtly_header_cls  = $yachtly_is_overlay ? 'main-header header-style-one header-2' : 'main-header header-style-one header-2 header-solid';
 ?>
 <!DOCTYPE html>

@@ -18,6 +18,7 @@ final class Init {
 		Destination::class,
 		Packages::class,
 		Pricing::class,
+		Crew::class,
 	);
 
 	/**

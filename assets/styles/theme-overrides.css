@@ -705,6 +705,7 @@ body.admin-bar .main-header.fixed-header {
 .team-block-one .inner-block:hover .image-box .social-icon,
 .team-block-one .inner-block:focus-within .image-box .social-icon {
 	opacity: 1;
+	transform: translateY(0);
 }
 
 .gallery-block-two .inner-block .image-block .icon {
@@ -1367,6 +1368,348 @@ body.admin-bar .main-header.fixed-header {
 		transform: none;
 	}
 }
+
+/* Crew listing & single Crew details WCAG 2.2 AA contrast, native <progress>, and form polish */
+.team-block-one .inner-block .social-icon a:hover {
+	background: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.team-block-one .inner-block .content-box .title a:hover {
+	color: #7c5216;
+}
+
+.team-block-one .inner-block .content-box .text {
+	color: #334155;
+}
+
+.yachtly-crew-page .team-block-one .inner-block .image-box img {
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	display: block;
+}
+
+.yachtly-crew-page .team-block-one .inner-block .social-icon a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	line-height: 1;
+	font-size: 13px;
+}
+
+.yachtly-crew-page .team-block-one .inner-block .social-icon a:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+}
+
+.yachtly-crew-page .team-block-one .inner-block .social-icon.social-icon--inline {
+	position: static;
+	display: flex;
+	flex-wrap: wrap;
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	margin-top: 12px;
+	padding-inline-end: 44px;
+}
+
+.yachtly-crew-page .team-block-one .inner-block .content-box .title a:focus-visible,
+.yachtly-crew-details .team-details-contact dd a:focus-visible,
+.yachtly-pagination .page-numbers:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+}
+
+.yachtly-crew-page .btn-style-one:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
+}
+
+.yachtly-crew-details .team-details__top-img img {
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	display: block;
+}
+
+.yachtly-crew-details .team-details__top-name {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-crew-details .team-details__top-title {
+	color: #7c5216;
+	font-weight: 600;
+	margin-bottom: 14px;
+}
+
+.yachtly-crew-details .team-details__top-text-1 {
+	color: #7c5216;
+}
+
+.yachtly-crew-details .team-details-contact dt {
+	color: var(--headings-color, #00142B);
+	font-weight: 700;
+	margin-bottom: 4px;
+}
+
+.yachtly-crew-details .team-details-contact dd,
+.yachtly-crew-details .team-details-contact dd a {
+	color: #334155;
+	font-size: 16px;
+	overflow-wrap: anywhere;
+}
+
+.yachtly-crew-details .team-details-contact dd a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.yachtly-crew-details .team-details-contact dd a:hover,
+.yachtly-crew-details .team-details-contact dd a:focus-visible {
+	color: #7c5216;
+}
+
+.yachtly-crew-details .team-details__social {
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 0;
+	margin: 24px 0 0;
+}
+
+.yachtly-crew-details .team-details__social a {
+	width: 44px;
+	height: 44px;
+	line-height: 1;
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-crew-details .team-details__social a + a {
+	margin-left: 0;
+}
+
+.yachtly-crew-details .team-details__social a:hover {
+	background-color: #7c5216;
+	color: #ffffff;
+}
+
+.yachtly-crew-details .team-details__social a:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
+}
+
+.yachtly-crew-details .team-details__bottom-left-title {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-crew-details .team-details__bottom-left-text,
+.yachtly-crew-details .team-details__bottom-left-text p {
+	color: #334155;
+}
+
+.yachtly-crew-details .team-details__progress-single + .team-details__progress-single {
+	margin-top: 24px;
+}
+
+.yachtly-crew-details .yachtly-skill-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+.yachtly-crew-details .yachtly-skill-header .team-details__progress-title {
+	color: var(--headings-color, #00142B);
+	margin-bottom: 0;
+}
+
+.yachtly-crew-details .yachtly-skill-percent {
+	color: var(--headings-color, #00142B);
+	font-size: 15px;
+	font-weight: 600;
+	flex-shrink: 0;
+}
+
+.yachtly-crew-details progress.yachtly-skill-meter {
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	width: 100%;
+	height: 13px;
+	border: 1px solid #64748b;
+	border-radius: 999px;
+	background-color: #dce2ee;
+	box-shadow: inset 0 1px 2px rgba(0, 20, 43, 0.14);
+	overflow: clip;
+}
+
+.yachtly-crew-details progress.yachtly-skill-meter::-webkit-progress-bar {
+	background: transparent;
+}
+
+.yachtly-crew-details progress.yachtly-skill-meter::-webkit-progress-value {
+	background-color: #7c5216;
+	border-radius: 999px;
+}
+
+.yachtly-crew-details progress.yachtly-skill-meter::-moz-progress-bar {
+	background-color: #7c5216;
+	border-radius: 999px;
+}
+
+@media (forced-colors: active) {
+	.yachtly-crew-details progress.yachtly-skill-meter {
+		border: 1px solid CanvasText;
+		background-color: Canvas;
+	}
+
+	.yachtly-crew-details progress.yachtly-skill-meter::-webkit-progress-value {
+		background-color: Highlight;
+	}
+
+	.yachtly-crew-details progress.yachtly-skill-meter::-moz-progress-bar {
+		background-color: Highlight;
+	}
+}
+
+.team-contact-form .sec-title .sub-title {
+	color: #7c5216;
+}
+
+.team-contact-form .sec-title .section-title__title {
+	color: var(--headings-color, #00142B);
+}
+
+.yachtly-crew-contact-form .wpcf7 p {
+	margin: 0;
+}
+
+.yachtly-crew-contact-form .wpcf7 label {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--headings-color, #00142B);
+	margin-bottom: 6px;
+}
+
+.yachtly-crew-contact-form .wpcf7 .form-control {
+	width: 100%;
+	font-size: max(1rem, 1em);
+	min-height: 48px;
+	padding: 12px 16px;
+	color: var(--headings-color, #00142B);
+	background-color: #ffffff;
+	border: 1px solid #64748b;
+	border-radius: 8px;
+}
+
+.yachtly-crew-contact-form .wpcf7 .form-control:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 2px;
+	border-color: var(--theme-color2, #00142B);
+}
+
+.yachtly-crew-contact-form .wpcf7 textarea.form-control {
+	min-height: 150px;
+	height: auto;
+	resize: vertical;
+}
+
+.yachtly-crew-contact-form .yachtly-crew-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 8px;
+}
+
+.yachtly-crew-contact-form .theme-btn.btn-style-two {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	min-width: 180px;
+	padding: 12px 28px;
+	border-radius: 999px;
+	border: 2px solid var(--theme-color2, #00142B);
+	background-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.yachtly-crew-contact-form .theme-btn.btn-style-two:hover {
+	background-color: #7c5216;
+	border-color: #7c5216;
+	color: #ffffff;
+}
+
+.yachtly-crew-contact-form .theme-btn.btn-style-two.yachtly-crew-btn-reset {
+	background-color: #ffffff;
+	color: var(--theme-color2, #00142B);
+}
+
+.yachtly-crew-contact-form .theme-btn.btn-style-two.yachtly-crew-btn-reset:hover {
+	background-color: var(--theme-color2, #00142B);
+	border-color: var(--theme-color2, #00142B);
+	color: #ffffff;
+}
+
+.yachtly-crew-contact-form .theme-btn.btn-style-two:focus-visible {
+	outline: 3px solid var(--theme-color2, #00142B);
+	outline-offset: 3px;
+}
+
+@media (max-width: 991.98px) {
+	.yachtly-crew-details .team-details__top-left,
+	.yachtly-crew-details .team-details__bottom-left {
+		margin-right: 0;
+	}
+
+	.yachtly-crew-details .team-details__top-right,
+	.yachtly-crew-details .team-details__bottom-right {
+		margin-top: 36px;
+	}
+
+	.yachtly-crew-details .container.pt-120,
+	.team-contact-form .container.pt-120 {
+		padding-top: 72px;
+	}
+
+	.yachtly-crew-details .container.pb-100,
+	.team-contact-form .container.pb-120 {
+		padding-bottom: 72px;
+	}
+
+	.yachtly-crew-details .team-details__top-name {
+		font-size: clamp(28px, 7vw, 40px);
+		line-height: 1.25;
+	}
+
+	.yachtly-crew-details .team-details__top-text-1 {
+		font-size: clamp(20px, 5.5vw, 30px);
+		line-height: 1.4;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.yachtly-crew-page .team-block-one .inner-block,
+	.yachtly-crew-page .team-block-one .inner-block:hover,
+	.yachtly-crew-page .team-block-one .inner-block .image-box img,
+	.yachtly-crew-page .team-block-one .inner-block:hover .image-box img,
+	.yachtly-crew-page .team-block-one .inner-block .image-box::after,
+	.yachtly-crew-page .team-block-one .inner-block:hover .image-box::after,
+	.yachtly-crew-page .team-block-one .inner-block .image-box .social-icon,
+	.yachtly-crew-page .team-block-one .inner-block .social-icon a,
+	.yachtly-crew-page .team-block-one .inner-block .arrow-shape svg path {
+		transition: none;
+		transform: none;
+	}
+}
+
 
 
 
