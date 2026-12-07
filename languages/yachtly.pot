@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T19:18:57+00:00\n"
+"POT-Creation-Date: 2026-12-07T06:00:41+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -263,7 +263,24 @@ msgstr ""
 #: template-parts/content-home.php:513
 #: template-parts/content-home.php:881
 #: template-parts/content-home.php:1359
+#: template-parts/single/content-yacht.php:256
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: app/Pages/Yachts.php:175
+msgid "Share on X"
+msgstr ""
+
+#: app/Pages/Yachts.php:180
+msgid "Share on Facebook"
+msgstr ""
+
+#: app/Pages/Yachts.php:187
+msgid "Share on Pinterest"
+msgstr ""
+
+#: app/Pages/Yachts.php:192
+msgid "Share on LinkedIn"
 msgstr ""
 
 #: app/PostTypes/Crew.php:35
@@ -362,39 +379,41 @@ msgstr ""
 msgid "Reviewer full name"
 msgstr ""
 
-#: app/PostTypes/Yacht.php:35
+#: app/PostTypes/Yacht.php:36
 msgid "Yachts"
 msgstr ""
 
-#: app/PostTypes/Yacht.php:36
+#: app/PostTypes/Yacht.php:37
 msgid "Yacht"
 msgstr ""
 
-#: app/PostTypes/Yacht.php:37
+#: app/PostTypes/Yacht.php:38
 msgid "Add New Yacht"
 msgstr ""
 
-#: app/PostTypes/Yacht.php:38
+#: app/PostTypes/Yacht.php:39
 msgid "Edit Yacht"
 msgstr ""
 
-#: app/PostTypes/Yacht.php:39
+#: app/PostTypes/Yacht.php:40
 msgid "All Yachts"
 msgstr ""
 
-#: app/PostTypes/Yacht.php:62
+#: app/PostTypes/Yacht.php:70
 msgid "Yacht name"
 msgstr ""
 
 #: archive.php:40
 #: index.php:45
 #: search.php:45
+#: template-parts/content-yachts.php:180
 msgid "Previous"
 msgstr ""
 
 #: archive.php:41
 #: index.php:46
 #: search.php:46
+#: template-parts/content-yachts.php:181
 msgid "Next"
 msgstr ""
 
@@ -486,6 +505,7 @@ msgstr ""
 
 #: template-parts/content-about.php:230
 #: template-parts/content-home.php:390
+#: template-parts/content-yachts.php:155
 msgid "Learn More"
 msgstr ""
 
@@ -634,11 +654,80 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: _partials/_page-banner.php:48
+#: template-parts/content-yachts.php:60
+msgid "Yacht fleet"
+msgstr ""
+
+#. translators: %s: yacht name.
+#: template-parts/content-yachts.php:159
+#, php-format
+msgid "about %s"
+msgstr ""
+
+#: template-parts/content-yachts.php:186
+msgid "Yachts pagination"
+msgstr ""
+
+#: template-parts/content-yachts.php:195
+msgid "No yachts were found on this page."
+msgstr ""
+
+#: template-parts/content-yachts.php:197
+msgid "Back to first page"
+msgstr ""
+
+#: template-parts/single/content-yacht.php:25
+msgid "Yacht Details"
+msgstr ""
+
+#. translators: %s: yacht name.
+#: template-parts/single/content-yacht.php:107
+#, php-format
+msgid "View full-size photo of %s"
+msgstr ""
+
+#. translators: 1: yacht name, 2: photo number.
+#: template-parts/single/content-yacht.php:133
+#, php-format
+msgid "%1$s photo %2$d"
+msgstr ""
+
+#. translators: %d: image number.
+#: template-parts/single/content-yacht.php:146
+#, php-format
+msgid "Show yacht photo %d"
+msgstr ""
+
+#: template-parts/single/content-yacht.php:166
+msgid "Yacht photo preview"
+msgstr ""
+
+#: template-parts/single/content-yacht.php:173
+msgid "Close photo preview"
+msgstr ""
+
+#: template-parts/single/content-yacht.php:244
+msgid "Share Details"
+msgstr ""
+
+#: template-parts/single/content-yacht.php:280
+msgid "Yacht booking and related fleet"
+msgstr ""
+
+#: template-parts/single/content-yacht.php:299
+msgid "Compare Yachts"
+msgstr ""
+
+#. Template Name of the theme
+#: template-yachts.php:3
+msgid "Yachts Page"
+msgstr ""
+
+#: _partials/_page-banner.php:52
 msgid "Breadcrumb"
 msgstr ""
 
-#: _partials/_page-banner.php:51
+#: _partials/_page-banner.php:55
 msgid "Home"
 msgstr ""
 

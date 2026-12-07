@@ -3,6 +3,12 @@
 	"title": "Yacht Details",
 	"fields": [
 		{
+			"key": "field_yacht_tab_summary",
+			"label": "Card Summary",
+			"name": "",
+			"type": "tab"
+		},
+		{
 			"key": "field_yacht_beds",
 			"label": "Beds",
 			"name": "yacht_beds",
@@ -35,7 +41,161 @@
 			"name": "yacht_price",
 			"type": "text",
 			"maxlength": 40,
-			"instructions": "Optional charter or sale price displayed on listing and detail pages."
+			"instructions": "Optional charter or sale price displayed on listing and detail pages (e.g. $250/Day)."
+		},
+		{
+			"key": "field_yacht_tab_banner_gallery",
+			"label": "Banner & Gallery",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_yacht_banner_title",
+			"label": "Banner Title Override",
+			"name": "yacht_banner_title",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Optional override for the page banner heading. Defaults to the yacht title."
+		},
+		{
+			"key": "field_yacht_banner_image",
+			"label": "Banner Background Image",
+			"name": "yacht_banner_image",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"instructions": "Optional banner background. Falls back to the Yachts page banner or featured image."
+		},
+		{
+			"key": "field_yacht_gallery",
+			"label": "Yacht Gallery",
+			"name": "yacht_gallery",
+			"type": "gallery",
+			"return_format": "id",
+			"preview_size": "medium",
+			"instructions": "Photos displayed in the yacht detail gallery switcher. Falls back to the featured image if empty."
+		},
+		{
+			"key": "field_yacht_tab_specs",
+			"label": "Overview & Specifications",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_yacht_overview_heading",
+			"label": "Overview Heading",
+			"name": "yacht_overview_heading",
+			"type": "text",
+			"maxlength": 120,
+			"instructions": "Heading above the yacht overview and specification table."
+		},
+		{
+			"key": "field_yacht_specs",
+			"label": "Specifications",
+			"name": "yacht_specs",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add Specification",
+			"sub_fields": [
+				{
+					"key": "field_yacht_spec_label",
+					"label": "Label",
+					"name": "label",
+					"type": "text",
+					"maxlength": 60
+				},
+				{
+					"key": "field_yacht_spec_value",
+					"label": "Value",
+					"name": "value",
+					"type": "text",
+					"maxlength": 80
+				}
+			]
+		},
+		{
+			"key": "field_yacht_additional_description",
+			"label": "Additional Description",
+			"name": "yacht_additional_description",
+			"type": "textarea",
+			"rows": 4,
+			"instructions": "Optional paragraph displayed below the specification box."
+		},
+		{
+			"key": "field_yacht_requirements_heading",
+			"label": "Requirements Heading",
+			"name": "yacht_requirements_heading",
+			"type": "text",
+			"maxlength": 120
+		},
+		{
+			"key": "field_yacht_requirements",
+			"label": "Booking Requirements",
+			"name": "yacht_requirements",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add Requirement",
+			"sub_fields": [
+				{
+					"key": "field_yacht_requirement_text",
+					"label": "Requirement",
+					"name": "text",
+					"type": "text",
+					"maxlength": 180
+				}
+			]
+		},
+		{
+			"key": "field_yacht_show_share",
+			"label": "Show Share Bar",
+			"name": "yacht_show_share",
+			"type": "true_false",
+			"default_value": 1,
+			"ui": 1
+		},
+		{
+			"key": "field_yacht_tab_forms",
+			"label": "Inquiry Forms & Sidebar",
+			"name": "",
+			"type": "tab"
+		},
+		{
+			"key": "field_yacht_question_heading",
+			"label": "Question Form Heading",
+			"name": "yacht_question_heading",
+			"type": "text",
+			"maxlength": 120
+		},
+		{
+			"key": "field_yacht_question_form_shortcode",
+			"label": "Question Contact Form 7 Shortcode",
+			"name": "yacht_question_form_shortcode",
+			"type": "text",
+			"maxlength": 255,
+			"instructions": "Paste a Contact Form 7 shortcode (e.g. [contact-form-7 id=\"...\" title=\"...\"]). Leave blank to hide."
+		},
+		{
+			"key": "field_yacht_booking_heading",
+			"label": "Sidebar Booking Heading",
+			"name": "yacht_booking_heading",
+			"type": "text",
+			"maxlength": 120
+		},
+		{
+			"key": "field_yacht_booking_form_shortcode",
+			"label": "Sidebar Booking Contact Form 7 Shortcode",
+			"name": "yacht_booking_form_shortcode",
+			"type": "text",
+			"maxlength": 255,
+			"instructions": "Paste a Contact Form 7 shortcode for the sidebar booking inquiry form. Leave blank to hide."
+		},
+		{
+			"key": "field_yacht_compare_heading",
+			"label": "Sidebar Related Yachts Heading",
+			"name": "yacht_compare_heading",
+			"type": "text",
+			"maxlength": 80,
+			"instructions": "Heading for the related yachts widget in the sidebar (e.g. Compare Yachts)."
 		}
 	],
 	"location": [
@@ -50,5 +210,5 @@
 	"position": "normal",
 	"style": "default",
 	"active": true,
-	"modified": 1796579200
+	"modified": 1796665600
 }
