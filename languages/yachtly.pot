@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T08:39:38+00:00\n"
+"POT-Creation-Date: 2026-12-07T11:48:12+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -43,11 +43,13 @@ msgid "Search this site"
 msgstr ""
 
 #: 404.php:64
+#: template-parts/single/content-post.php:247
 msgid "Search here"
 msgstr ""
 
 #: 404.php:66
 #: header.php:241
+#: template-parts/single/content-post.php:253
 msgid "Submit search"
 msgstr ""
 
@@ -272,6 +274,7 @@ msgid "(opens in a new tab)"
 msgstr ""
 
 #: app/Pages/Crew.php:149
+#: app/Pages/News.php:350
 #: template-parts/content-about.php:536
 #: template-parts/content-home.php:18
 #: template-parts/content-home.php:921
@@ -280,6 +283,7 @@ msgid "Facebook"
 msgstr ""
 
 #: app/Pages/Crew.php:153
+#: app/Pages/News.php:345
 #: template-parts/content-about.php:540
 #: template-parts/content-home.php:925
 #: _partials/_social-links.php:24
@@ -293,6 +297,7 @@ msgid "YouTube"
 msgstr ""
 
 #: app/Pages/Crew.php:161
+#: app/Pages/News.php:355
 #: template-parts/content-about.php:548
 #: template-parts/content-home.php:933
 #: _partials/_social-links.php:32
@@ -303,6 +308,47 @@ msgstr ""
 #: template-parts/content-home.php:20
 #: _partials/_social-links.php:36
 msgid "Instagram"
+msgstr ""
+
+#: app/Pages/News.php:82
+msgid "Latest Posts"
+msgstr ""
+
+#: app/Pages/News.php:83
+msgid "Categories"
+msgstr ""
+
+#: app/Pages/News.php:84
+#: template-parts/single/content-post.php:163
+msgid "Tags"
+msgstr ""
+
+#: app/Pages/News.php:85
+msgid "Recent Comments"
+msgstr ""
+
+#: app/Pages/News.php:140
+msgid "Untitled article"
+msgstr ""
+
+#: app/Pages/News.php:305
+msgid "Guest"
+msgstr ""
+
+#: app/Pages/News.php:360
+#: template-parts/content-home.php:19
+#: _partials/_social-links.php:28
+msgid "LinkedIn"
+msgstr ""
+
+#. translators: 1: comment date, 2: comment time.
+#: app/Pages/News.php:403
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: app/Pages/News.php:427
+msgid "Your comment is awaiting moderation."
 msgstr ""
 
 #: app/Pages/Yachts.php:175
@@ -455,32 +501,58 @@ msgstr ""
 msgid "Yacht name"
 msgstr ""
 
-#: archive.php:40
-#: index.php:45
-#: search.php:45
-#: template-parts/content-crew.php:202
-#: template-parts/content-yachts.php:180
-msgid "Previous"
-msgstr ""
-
-#: archive.php:41
-#: index.php:46
-#: search.php:46
-#: template-parts/content-crew.php:203
-#: template-parts/content-yachts.php:181
-msgid "Next"
-msgstr ""
-
-#. translators: 1: number of comments, 2: post title.
-#: comments.php:21
+#. translators: %s: number of comments.
+#: comments.php:30
+#: template-parts/single/content-post.php:115
 #, php-format
-msgid "%1$s comment on &ldquo;%2$s&rdquo;"
-msgid_plural "%1$s comments on &ldquo;%2$s&rdquo;"
+msgid "%s Comment"
+msgid_plural "%s Comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: comments.php:42
+#: comments.php:52
+msgid "Older Comments"
+msgstr ""
+
+#: comments.php:53
+msgid "Newer Comments"
+msgstr ""
+
+#: comments.php:54
+#: comments.php:55
+msgid "Comments pagination"
+msgstr ""
+
+#: comments.php:66
 msgid "Comments are closed."
+msgstr ""
+
+#: comments.php:74
+msgid "Your Name"
+msgstr ""
+
+#: comments.php:82
+msgid "Your Email"
+msgstr ""
+
+#: comments.php:90
+msgid "Your Comment"
+msgstr ""
+
+#: comments.php:103
+msgid "Save my name and email in this browser for the next time I comment."
+msgstr ""
+
+#: comments.php:111
+msgid "Leave a Comment"
+msgstr ""
+
+#: comments.php:116
+msgid "Your email address will not be published. Required fields are marked *"
+msgstr ""
+
+#: comments.php:120
+msgid "Submit Comment"
 msgstr ""
 
 #: footer.php:142
@@ -540,6 +612,22 @@ msgstr ""
 
 #: index.php:21
 msgid "Latest News"
+msgstr ""
+
+#: index.php:45
+#: search.php:45
+#: template-parts/content-crew.php:202
+#: template-parts/content-news.php:174
+#: template-parts/content-yachts.php:180
+msgid "Previous"
+msgstr ""
+
+#: index.php:46
+#: search.php:46
+#: template-parts/content-crew.php:203
+#: template-parts/content-news.php:175
+#: template-parts/content-yachts.php:181
+msgid "Next"
 msgstr ""
 
 #. translators: %s: search query.
@@ -640,6 +728,7 @@ msgstr ""
 
 #: template-parts/content-destination.php:38
 #: template-parts/content-faq.php:38
+#: template-parts/content-news.php:61
 #: template-parts/content-packages.php:38
 #: template-parts/content-pricing.php:38
 msgid "Protected content"
@@ -657,11 +746,6 @@ msgstr ""
 
 #: template-parts/content-faq.php:62
 msgid "Frequently asked questions"
-msgstr ""
-
-#: template-parts/content-home.php:19
-#: _partials/_social-links.php:28
-msgid "LinkedIn"
 msgstr ""
 
 #: template-parts/content-home.php:138
@@ -712,14 +796,38 @@ msgid "Email: %s"
 msgstr ""
 
 #: template-parts/content-home.php:1407
+#: template-parts/content-news.php:150
 msgid "Read More"
 msgstr ""
 
 #. translators: %s: blog post title.
 #: template-parts/content-home.php:1412
+#: template-parts/content-news.php:155
 #, php-format
 msgctxt "article link suffix"
 msgid "about %s"
+msgstr ""
+
+#: template-parts/content-news.php:26
+#: template-parts/content-news.php:39
+msgid "News Grid"
+msgstr ""
+
+#: template-parts/content-news.php:31
+msgid "News Archive"
+msgstr ""
+
+#: template-parts/content-news.php:80
+msgid "Latest news articles"
+msgstr ""
+
+#: template-parts/content-news.php:176
+#: template-parts/content-news.php:177
+msgid "News articles pagination"
+msgstr ""
+
+#: template-parts/content-news.php:192
+msgid "No articles have been published yet."
 msgstr ""
 
 #: template-parts/content-none.php:12
@@ -739,6 +847,7 @@ msgid "Charter packages"
 msgstr ""
 
 #: template-parts/content-page.php:26
+#: template-parts/single/content-post.php:151
 #: template-parts/single/content.php:35
 msgid "Pages:"
 msgstr ""
@@ -832,6 +941,56 @@ msgstr ""
 
 #: template-parts/single/content-crew.php:276
 msgid "Contact crew member"
+msgstr ""
+
+#: template-parts/single/content-post.php:20
+msgid "News Details"
+msgstr ""
+
+#: template-parts/single/content-post.php:31
+msgid "News"
+msgstr ""
+
+#: template-parts/single/content-post.php:47
+msgid "Protected article"
+msgstr ""
+
+#: template-parts/single/content-post.php:151
+msgid "Article pages"
+msgstr ""
+
+#: template-parts/single/content-post.php:178
+msgid "Share this article"
+msgstr ""
+
+#. translators: %s: social network name.
+#: template-parts/single/content-post.php:190
+#, php-format
+msgid "Share on %s (opens in a new tab)"
+msgstr ""
+
+#: template-parts/single/content-post.php:203
+msgid "Adjacent articles"
+msgstr ""
+
+#: template-parts/single/content-post.php:208
+msgid "Previous Article"
+msgstr ""
+
+#: template-parts/single/content-post.php:217
+msgid "Next Article"
+msgstr ""
+
+#: template-parts/single/content-post.php:235
+msgid "Blog sidebar"
+msgstr ""
+
+#: template-parts/single/content-post.php:240
+msgid "Search articles"
+msgstr ""
+
+#: template-parts/single/content-post.php:331
+msgid "on"
 msgstr ""
 
 #: template-parts/single/content-yacht.php:25
