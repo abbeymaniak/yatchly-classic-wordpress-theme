@@ -1,7 +1,7 @@
 <?php
 /**
  * Self-contained CI fixture script for GitHub Actions Playwright E2E and WCAG 2.2 AA tests.
- * Seeds T1–T9 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
+ * Seeds T1–T10 pages, CPTs, Polylang EN/FR translations, menus, CF7 forms, and synthetic PNG
  * attachments without depending on gitignored /frontend/ or /docs/ directories.
  *
  * Run via WP-CLI in CI: wp eval-file tests/e2e/setup-ci-content.php --path=/tmp/wp-e2e
@@ -1199,5 +1199,103 @@ yachtly_ci_set_field( 'field_testimonials_page_rating_note', "Sur 3 000 membres,
 yachtly_ci_set_field( 'field_testimonials_page_feature_image', $yachtly_ci_img_card, $yachtly_ci_testi_page_fr );
 yachtly_ci_set_field( 'field_testimonials_page_max_items', 6, $yachtly_ci_testi_page_fr );
 yachtly_ci_set_field( 'field_testimonials_page_empty_text', 'Aucun témoignage client n’est disponible pour le moment.', $yachtly_ci_testi_page_fr );
+
+// 15. Seed T10 FAQ pages (EN /faq/ & FR /fr/questions-frequentes/).
+$yachtly_ci_faq_page_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'FAQ',
+		'post_name'   => 'faq',
+	)
+);
+$yachtly_ci_faq_page_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'FAQ',
+		'post_name'   => 'questions-frequentes',
+	)
+);
+yachtly_ci_set_lang( $yachtly_ci_faq_page_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_faq_page_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_faq_page_en, $yachtly_ci_faq_page_fr );
+update_post_meta( $yachtly_ci_faq_page_en, '_wp_page_template', 'template-faq.php' );
+update_post_meta( $yachtly_ci_faq_page_fr, '_wp_page_template', 'template-faq.php' );
+
+$yachtly_ci_faq_answer_en = 'Absolutely. We specialize in romantic stays and celebrations, offering curated packages that include private dining, room décor, and personalized surprises.';
+$yachtly_ci_faq_answer_fr = 'Absolument. Nous sommes spécialisés dans les séjours romantiques et les célébrations, avec des forfaits sur mesure incluant dîners privés, décoration dédiée et attentions personnalisées.';
+
+$yachtly_ci_faq_items_en = array(
+	array(
+		'question'        => 'What time is check-in and check-out?',
+		'answer'          => $yachtly_ci_faq_answer_en,
+		'open_by_default' => 0,
+	),
+	array(
+		'question'        => 'Can I schedule a private viewing of the property?',
+		'answer'          => $yachtly_ci_faq_answer_en,
+		'open_by_default' => 0,
+	),
+	array(
+		'question'        => 'Is the hotel suitable for honeymooners or special occasions?',
+		'answer'          => $yachtly_ci_faq_answer_en,
+		'open_by_default' => 1,
+	),
+	array(
+		'question'        => 'Is breakfast included with the stay?',
+		'answer'          => $yachtly_ci_faq_answer_en,
+		'open_by_default' => 0,
+	),
+	array(
+		'question'        => 'Do you have spa and wellness facilities?',
+		'answer'          => $yachtly_ci_faq_answer_en,
+		'open_by_default' => 0,
+	),
+);
+
+$yachtly_ci_faq_items_fr = array(
+	array(
+		'question'        => 'Quels sont les horaires d’arrivée et de départ ?',
+		'answer'          => $yachtly_ci_faq_answer_fr,
+		'open_by_default' => 0,
+	),
+	array(
+		'question'        => 'Puis-je planifier une visite privée ?',
+		'answer'          => $yachtly_ci_faq_answer_fr,
+		'open_by_default' => 0,
+	),
+	array(
+		'question'        => 'Est-ce adapté aux lunes de miel ou aux occasions spéciales ?',
+		'answer'          => $yachtly_ci_faq_answer_fr,
+		'open_by_default' => 1,
+	),
+	array(
+		'question'        => 'Le petit-déjeuner est-il inclus dans le séjour ?',
+		'answer'          => $yachtly_ci_faq_answer_fr,
+		'open_by_default' => 0,
+	),
+	array(
+		'question'        => 'Disposez-vous d’installations de spa et de bien-être ?',
+		'answer'          => $yachtly_ci_faq_answer_fr,
+		'open_by_default' => 0,
+	),
+);
+
+yachtly_ci_set_field( 'field_faq_page_banner_title', 'FAQ', $yachtly_ci_faq_page_en );
+yachtly_ci_set_field( 'field_faq_page_banner_breadcrumb', 'FAQ', $yachtly_ci_faq_page_en );
+yachtly_ci_set_field( 'field_faq_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_faq_page_en );
+yachtly_ci_set_field( 'field_faq_page_subtitle', 'faqs', $yachtly_ci_faq_page_en );
+yachtly_ci_set_field( 'field_faq_page_title_rest', 'Have Questions in your mind?', $yachtly_ci_faq_page_en );
+yachtly_ci_set_field( 'field_faq_page_items', $yachtly_ci_faq_items_en, $yachtly_ci_faq_page_en );
+yachtly_ci_set_field( 'field_faq_page_empty_text', 'No frequently asked questions are currently available.', $yachtly_ci_faq_page_en );
+
+yachtly_ci_set_field( 'field_faq_page_banner_title', 'FAQ', $yachtly_ci_faq_page_fr );
+yachtly_ci_set_field( 'field_faq_page_banner_breadcrumb', 'FAQ', $yachtly_ci_faq_page_fr );
+yachtly_ci_set_field( 'field_faq_page_banner_image', $yachtly_ci_img_banner, $yachtly_ci_faq_page_fr );
+yachtly_ci_set_field( 'field_faq_page_subtitle', 'faqs', $yachtly_ci_faq_page_fr );
+yachtly_ci_set_field( 'field_faq_page_title_rest', 'Avez-vous des questions en tête ?', $yachtly_ci_faq_page_fr );
+yachtly_ci_set_field( 'field_faq_page_items', $yachtly_ci_faq_items_fr, $yachtly_ci_faq_page_fr );
+yachtly_ci_set_field( 'field_faq_page_empty_text', 'Aucune question fréquente n’est disponible pour le moment.', $yachtly_ci_faq_page_fr );
 
 flush_rewrite_rules();
