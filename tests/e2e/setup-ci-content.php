@@ -1439,4 +1439,108 @@ if ( $yachtly_ci_lead_fr_post ) {
 	);
 }
 
+// 17. T12 Contact Us pages (EN & FR) + accessible Contact Form 7 forms.
+$yachtly_ci_cf7_contact_en = yachtly_ci_create_cf7(
+	'Contact Us',
+	'<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-name-en">Your Name <span aria-hidden="true">*</span></label>[text* your-name id:contact-page-name-en class:form-control autocomplete:name placeholder "Enter Name"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-email-en">Email Address <span aria-hidden="true">*</span></label>[email* your-email id:contact-page-email-en class:form-control autocomplete:email placeholder "Enter Email"]</div>'
+	. '</div>'
+	. '<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-subject-en">Subject <span aria-hidden="true">*</span></label>[text* your-subject id:contact-page-subject-en class:form-control placeholder "Enter Subject"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-phone-en">Phone Number</label>[tel your-phone id:contact-page-phone-en class:form-control autocomplete:tel placeholder "Enter Phone"]</div>'
+	. '</div>'
+	. '<div class="mb-3"><label for="contact-page-message-en">Message <span aria-hidden="true">*</span></label>[textarea* your-message id:contact-page-message-en class:form-control rows:7 placeholder "Enter Message"]</div>'
+	. '<div class="yachtly-contact-form-actions">[submit class:theme-btn class:btn-style-two "Send message"]<button type="reset" class="theme-btn btn-style-two yachtly-contact-btn-reset">Reset</button></div>'
+);
+$yachtly_ci_cf7_contact_fr = yachtly_ci_create_cf7(
+	'Contactez-nous',
+	'<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-name-fr">Votre nom <span aria-hidden="true">*</span></label>[text* your-name id:contact-page-name-fr class:form-control autocomplete:name placeholder "Votre nom"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-email-fr">Adresse e-mail <span aria-hidden="true">*</span></label>[email* your-email id:contact-page-email-fr class:form-control autocomplete:email placeholder "Votre e-mail"]</div>'
+	. '</div>'
+	. '<div class="row">'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-subject-fr">Objet <span aria-hidden="true">*</span></label>[text* your-subject id:contact-page-subject-fr class:form-control placeholder "Objet du message"]</div>'
+	. '<div class="col-sm-6 mb-3"><label for="contact-page-phone-fr">Téléphone</label>[tel your-phone id:contact-page-phone-fr class:form-control autocomplete:tel placeholder "Numéro de téléphone"]</div>'
+	. '</div>'
+	. '<div class="mb-3"><label for="contact-page-message-fr">Message <span aria-hidden="true">*</span></label>[textarea* your-message id:contact-page-message-fr class:form-control rows:7 placeholder "Votre message"]</div>'
+	. '<div class="yachtly-contact-form-actions">[submit class:theme-btn class:btn-style-two "Envoyer le message"]<button type="reset" class="theme-btn btn-style-two yachtly-contact-btn-reset">Réinitialiser</button></div>'
+);
+
+$yachtly_ci_contact_en = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Contact Us',
+		'post_name'   => 'contact',
+	)
+);
+$yachtly_ci_contact_fr = (int) wp_insert_post(
+	array(
+		'post_type'   => 'page',
+		'post_status' => 'publish',
+		'post_title'  => 'Contactez-nous',
+		'post_name'   => 'contactez-nous',
+	)
+);
+update_post_meta( $yachtly_ci_contact_en, '_wp_page_template', 'template-contact.php' );
+update_post_meta( $yachtly_ci_contact_fr, '_wp_page_template', 'template-contact.php' );
+yachtly_ci_set_lang( $yachtly_ci_contact_en, 'en' );
+yachtly_ci_set_lang( $yachtly_ci_contact_fr, 'fr' );
+yachtly_ci_link_translations( $yachtly_ci_contact_en, $yachtly_ci_contact_fr );
+
+$yachtly_ci_contact_en_fields = array(
+	'field_contact_page_banner_title'      => 'Contact Us',
+	'field_contact_page_banner_breadcrumb' => 'Contact Us',
+	'field_contact_page_banner_image'      => $yachtly_ci_img_banner,
+	'field_contact_form_subtitle'          => 'Send us email',
+	'field_contact_form_heading'           => 'Feel free to write',
+	'field_contact_form_shortcode'         => $yachtly_ci_cf7_contact_en,
+	'field_contact_info_subtitle'          => 'Need any help?',
+	'field_contact_info_heading'           => 'Get in touch with us',
+	'field_contact_info_text'              => 'Lorem ipsum is simply free text available dolor sit amet consectetur notted adipisicing elit sed do eiusmod tempor incididunt simply dolore magna.',
+	'field_contact_phone_label'            => 'Have any question?',
+	'field_contact_phone_prefix'           => 'Free',
+	'field_contact_phone_number'           => '+92 (020)-9850',
+	'field_contact_email_label'            => 'Write email',
+	'field_contact_email_address'          => 'needhelp@company.com',
+	'field_contact_address_label'          => 'Visit anytime',
+	'field_contact_address_text'           => '66 broklyn golden street. New York',
+	'field_contact_map_embed_url'          => 'https://maps.google.com/maps?width=100%25&height=600&hl=en&q=1%20Grafton%20Street,%20Dublin,%20Ireland+(Yachtly)&t=&z=14&ie=UTF8&iwloc=B&output=embed',
+	'field_contact_map_title'              => 'Yachtly office location map',
+	'field_contact_page_empty_text'        => 'Contact details will be published soon.',
+);
+foreach ( $yachtly_ci_contact_en_fields as $yachtly_ci_fk => $yachtly_ci_fv ) {
+	if ( function_exists( 'update_field' ) ) {
+		update_field( $yachtly_ci_fk, $yachtly_ci_fv, $yachtly_ci_contact_en );
+	}
+}
+
+$yachtly_ci_contact_fr_fields = array(
+	'field_contact_page_banner_title'      => 'Contactez-nous',
+	'field_contact_page_banner_breadcrumb' => 'Contactez-nous',
+	'field_contact_page_banner_image'      => $yachtly_ci_img_banner,
+	'field_contact_form_subtitle'          => 'Envoyez-nous un e-mail',
+	'field_contact_form_heading'           => 'N’hésitez pas à nous écrire',
+	'field_contact_form_shortcode'         => $yachtly_ci_cf7_contact_fr,
+	'field_contact_info_subtitle'          => 'Besoin d’aide ?',
+	'field_contact_info_heading'           => 'Prenez contact avec nous',
+	'field_contact_info_text'              => 'Notre équipe de conciergerie maritime vous accompagne dans la préparation de votre croisière privée, de l’itinéraire sur mesure jusqu’à l’équipage à bord.',
+	'field_contact_phone_label'            => 'Une question ?',
+	'field_contact_phone_prefix'           => 'Appel',
+	'field_contact_phone_number'           => '+92 (020)-9850',
+	'field_contact_email_label'            => 'Écrire un e-mail',
+	'field_contact_email_address'          => 'needhelp@company.com',
+	'field_contact_address_label'          => 'Nous rendre visite',
+	'field_contact_address_text'           => '66 broklyn golden street. New York',
+	'field_contact_map_embed_url'          => 'https://maps.google.com/maps?width=100%25&height=600&hl=fr&q=1%20Grafton%20Street,%20Dublin,%20Ireland+(Yachtly)&t=&z=14&ie=UTF8&iwloc=B&output=embed',
+	'field_contact_map_title'              => 'Carte de localisation de Yachtly',
+	'field_contact_page_empty_text'        => 'Nos coordonnées seront publiées prochainement.',
+);
+foreach ( $yachtly_ci_contact_fr_fields as $yachtly_ci_fk => $yachtly_ci_fv ) {
+	if ( function_exists( 'update_field' ) ) {
+		update_field( $yachtly_ci_fk, $yachtly_ci_fv, $yachtly_ci_contact_fr );
+	}
+}
+
 flush_rewrite_rules();
