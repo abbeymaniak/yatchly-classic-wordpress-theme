@@ -150,3 +150,40 @@ if ( ! function_exists( 'yachtly_phone_href' ) ) {
 		return '' !== $digits ? 'tel:' . $digits : '';
 	}
 }
+
+if ( ! function_exists( 'yachtly_home_url' ) ) {
+	/**
+	 * Return the active Polylang language home URL, falling back to home_url( '/' ).
+	 *
+	 * @return string
+	 */
+	function yachtly_home_url() {
+		if ( function_exists( 'pll_home_url' ) ) {
+			$lang_home = (string) pll_home_url();
+			if ( '' !== $lang_home ) {
+				return $lang_home;
+			}
+		}
+
+		return home_url( '/' );
+	}
+}
+
+if ( ! function_exists( 'yachtly_search_url' ) ) {
+	/**
+	 * Return the active Polylang language search endpoint URL (e.g. /fr/ rather than /fr/accueil/),
+	 * falling back to home_url( '/' ).
+	 *
+	 * @return string
+	 */
+	function yachtly_search_url() {
+		if ( function_exists( 'PLL' ) && isset( PLL()->curlang ) && is_object( PLL()->curlang ) && method_exists( PLL()->curlang, 'get_search_url' ) ) {
+			$search_url = (string) PLL()->curlang->get_search_url();
+			if ( '' !== $search_url ) {
+				return $search_url;
+			}
+		}
+
+		return home_url( '/' );
+	}
+}

@@ -27,7 +27,7 @@ $yachtly_crumb_label  = '' !== (string) $yachtly_args['breadcrumb_label'] ? (str
 $yachtly_parent_label = (string) $yachtly_args['parent_label'];
 $yachtly_parent_url   = (string) $yachtly_args['parent_url'];
 $yachtly_image_id     = absint( $yachtly_args['image_id'] );
-$yachtly_home_url     = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
+$yachtly_home_url     = yachtly_home_url();
 ?>
 <section class="page-title">
 	<?php

@@ -128,4 +128,12 @@ class MenusAndHelpersTest extends WP_UnitTestCase {
 		$post_id = self::factory()->post->create();
 		$this->assertSame( 'fallback-value', yachtly_field( 'nonexistent_field_key', $post_id, 'fallback-value' ) );
 	}
+
+	/**
+	 * Helpers yachtly_home_url() and yachtly_search_url() fall back cleanly to home_url( '/' ) when Polylang is inactive.
+	 */
+	public function test_yachtly_home_url_and_search_url_fallbacks() {
+		$this->assertSame( home_url( '/' ), yachtly_home_url() );
+		$this->assertSame( home_url( '/' ), yachtly_search_url() );
+	}
 }

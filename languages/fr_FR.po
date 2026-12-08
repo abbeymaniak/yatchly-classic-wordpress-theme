@@ -1,0 +1,748 @@
+# Copyright (C) 2026 Yachtly
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Yachtly 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
+"POT-Creation-Date: 2026-12-08T06:25:28+00:00\n"
+"PO-Revision-Date: 2026-12-08 07:50+0100\n"
+"Last-Translator: Yachtly\n"
+"Language-Team: Français\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: yachtly\n"
+
+msgid "Yachtly"
+msgstr "Yachtly"
+
+msgid "Luxury yacht charter and brokerage classic WordPress theme built on a namespaced OOP architecture."
+msgstr "Thème WordPress classique de location et courtage de yachts de luxe bâti sur une architecture POO."
+
+msgid "Page not found!"
+msgstr "Page introuvable !"
+
+msgid "Sorry we could not find that page. It may have been moved or removed."
+msgstr "Désolé, nous n’avons pas trouvé cette page. Elle a peut-être été déplacée ou supprimée."
+
+msgid "Back to Home"
+msgstr "Retour à l’accueil"
+
+msgid "Search this site"
+msgstr "Rechercher sur ce site"
+
+msgid "Search here"
+msgstr "Rechercher ici"
+
+msgid "Submit search"
+msgstr "Lancer la recherche"
+
+msgid "Header"
+msgstr "En-tête"
+
+msgid "CTA button label"
+msgstr "Libellé du bouton d’action"
+
+msgid "CTA button URL"
+msgstr "URL du bouton d’action"
+
+msgid "Contact Information"
+msgstr "Coordonnées"
+
+msgid "Footer contact heading"
+msgstr "Titre des coordonnées du pied de page"
+
+msgid "Phone label (mobile menu)"
+msgstr "Libellé téléphone (menu mobile)"
+
+msgid "Phone number"
+msgstr "Numéro de téléphone"
+
+msgid "Email label (mobile menu)"
+msgstr "Libellé e-mail (menu mobile)"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Opening hours label (mobile menu)"
+msgstr "Libellé horaires (menu mobile)"
+
+msgid "Opening hours"
+msgstr "Horaires d’ouverture"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Social Links"
+msgstr "Réseaux sociaux"
+
+msgid "Facebook URL"
+msgstr "URL Facebook"
+
+msgid "X / Twitter URL"
+msgstr "URL X / Twitter"
+
+msgid "LinkedIn URL"
+msgstr "URL LinkedIn"
+
+msgid "Pinterest URL"
+msgstr "URL Pinterest"
+
+msgid "Instagram URL"
+msgstr "URL Instagram"
+
+msgid "Footer"
+msgstr "Pied de page"
+
+msgid "Footer logo"
+msgstr "Logo du pied de page"
+
+msgid "Footer background image"
+msgstr "Image d’arrière-plan du pied de page"
+
+msgid "Newsletter heading"
+msgstr "Titre de la newsletter"
+
+msgid "Newsletter form shortcode (Contact Form 7)"
+msgstr "Code court du formulaire newsletter (Contact Form 7)"
+
+msgid "Newsletter caption"
+msgstr "Légende de la newsletter"
+
+msgid "Column 1 menu heading"
+msgstr "Titre du menu colonne 1"
+
+msgid "Column 2 menu heading"
+msgstr "Titre du menu colonne 2"
+
+msgid "Copyright text"
+msgstr "Texte de copyright"
+
+msgid "Footer large wordmark"
+msgstr "Grand mot-symbole du pied de page"
+
+msgid "404 Page"
+msgstr "Page 404"
+
+msgid "404 illustration image"
+msgstr "Image d’illustration 404"
+
+msgid "404 heading"
+msgstr "Titre 404"
+
+msgid "404 description"
+msgstr "Description 404"
+
+msgid "404 home button label"
+msgstr "Libellé du bouton d’accueil 404"
+
+msgid "Mobile Drawer Logo (Light)"
+msgstr "Logo du menu mobile (clair)"
+
+msgid "Theme Settings"
+msgstr "Réglages du thème"
+
+msgid "Open navigation menu"
+msgstr "Ouvrir le menu de navigation"
+
+msgid "Close navigation menu"
+msgstr "Fermer le menu de navigation"
+
+msgid "Open search"
+msgstr "Ouvrir la recherche"
+
+msgid "Close search"
+msgstr "Fermer la recherche"
+
+msgid "Expand submenu"
+msgstr "Déplier le sous-menu"
+
+msgid "Collapse submenu"
+msgstr "Replier le sous-menu"
+
+msgid "Blog Sidebar"
+msgstr "Barre latérale du blog"
+
+msgid "Widgets displayed on fallback single templates."
+msgstr "Widgets affichés sur les modèles d’article par défaut."
+
+msgid "Primary Navigation"
+msgstr "Navigation principale"
+
+msgid "Footer Company"
+msgstr "Pied de page — Entreprise"
+
+msgid "Footer Yacht Types"
+msgstr "Pied de page — Types de yachts"
+
+msgid "Footer Legal"
+msgstr "Pied de page — Mentions légales"
+
+#, php-format
+msgid "Toggle %s submenu"
+msgstr "Afficher ou masquer le sous-menu %s"
+
+msgid "(opens in a new tab)"
+msgstr "(s’ouvre dans un nouvel onglet)"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "Pinterest"
+msgstr "Pinterest"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "Latest Posts"
+msgstr "Derniers articles"
+
+msgid "Categories"
+msgstr "Catégories"
+
+msgid "Tags"
+msgstr "Étiquettes"
+
+msgid "Recent Comments"
+msgstr "Commentaires récents"
+
+msgid "Untitled article"
+msgstr "Article sans titre"
+
+msgid "Guest"
+msgstr "Invité"
+
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#, php-format
+msgid "%1$s at %2$s"
+msgstr "%1$s à %2$s"
+
+msgid "Your comment is awaiting moderation."
+msgstr "Votre commentaire est en attente de modération."
+
+msgid "Share on X"
+msgstr "Partager sur X"
+
+msgid "Share on Facebook"
+msgstr "Partager sur Facebook"
+
+msgid "Share on Pinterest"
+msgstr "Partager sur Pinterest"
+
+msgid "Share on LinkedIn"
+msgstr "Partager sur LinkedIn"
+
+msgid "Crew"
+msgstr "Équipage"
+
+msgid "Crew Member"
+msgstr "Membre d’équipage"
+
+msgid "Add New Crew Member"
+msgstr "Ajouter un membre d’équipage"
+
+msgid "Edit Crew Member"
+msgstr "Modifier le membre d’équipage"
+
+msgid "All Crew"
+msgstr "Tout l’équipage"
+
+msgid "Crew member full name"
+msgstr "Nom complet du membre d’équipage"
+
+msgid "Destinations"
+msgstr "Destinations"
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "Add New Destination"
+msgstr "Ajouter une destination"
+
+msgid "Edit Destination"
+msgstr "Modifier la destination"
+
+msgid "All Destinations"
+msgstr "Toutes les destinations"
+
+msgid "Destination name"
+msgstr "Nom de la destination"
+
+#, php-format
+msgid "Destination #%d"
+msgstr "Destination n°%d"
+
+msgid "Packages"
+msgstr "Forfaits"
+
+msgid "Package"
+msgstr "Forfait"
+
+msgid "Add New Package"
+msgstr "Ajouter un forfait"
+
+msgid "Edit Package"
+msgstr "Modifier le forfait"
+
+msgid "All Packages"
+msgstr "Tous les forfaits"
+
+msgid "Package title"
+msgstr "Titre du forfait"
+
+#, php-format
+msgid "Package #%d"
+msgstr "Forfait n°%d"
+
+msgid "Testimonials"
+msgstr "Témoignages"
+
+msgid "Testimonial"
+msgstr "Témoignage"
+
+msgid "Add New Testimonial"
+msgstr "Ajouter un témoignage"
+
+msgid "Edit Testimonial"
+msgstr "Modifier le témoignage"
+
+msgid "All Testimonials"
+msgstr "Tous les témoignages"
+
+msgid "Reviewer full name"
+msgstr "Nom complet de l’auteur"
+
+msgid "Yachts"
+msgstr "Yachts"
+
+msgid "Yacht"
+msgstr "Yacht"
+
+msgid "Add New Yacht"
+msgstr "Ajouter un yacht"
+
+msgid "Edit Yacht"
+msgstr "Modifier le yacht"
+
+msgid "All Yachts"
+msgstr "Tous les yachts"
+
+msgid "Yacht name"
+msgstr "Nom du yacht"
+
+#, php-format
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] "%s commentaire"
+msgstr[1] "%s commentaires"
+
+msgid "Older Comments"
+msgstr "Commentaires précédents"
+
+msgid "Newer Comments"
+msgstr "Commentaires suivants"
+
+msgid "Comments pagination"
+msgstr "Pagination des commentaires"
+
+msgid "Comments are closed."
+msgstr "Les commentaires sont fermés."
+
+msgid "Your Name"
+msgstr "Votre nom"
+
+msgid "Your Email"
+msgstr "Votre e-mail"
+
+msgid "Your Comment"
+msgstr "Votre commentaire"
+
+msgid "Save my name and email in this browser for the next time I comment."
+msgstr "Enregistrer mon nom et mon e-mail dans ce navigateur pour mon prochain commentaire."
+
+msgid "Leave a Comment"
+msgstr "Laisser un commentaire"
+
+msgid "Your email address will not be published. Required fields are marked *"
+msgstr "Votre adresse e-mail ne sera pas publiée. Les champs obligatoires sont indiqués par *"
+
+msgid "Submit Comment"
+msgstr "Publier le commentaire"
+
+msgid "Company links"
+msgstr "Liens de l’entreprise"
+
+msgid "Yacht types"
+msgstr "Types de yachts"
+
+msgid "Legal links"
+msgstr "Liens légaux"
+
+msgid "Back to top"
+msgstr "Retour en haut"
+
+msgid "Skip to content"
+msgstr "Aller au contenu principal"
+
+msgid "Language switcher"
+msgstr "Sélecteur de langue"
+
+msgid "Mobile navigation"
+msgstr "Navigation mobile"
+
+msgid "Mobile menu"
+msgstr "Menu mobile"
+
+msgid "Mobile language switcher"
+msgstr "Sélecteur de langue mobile"
+
+msgid "Site search"
+msgstr "Recherche sur le site"
+
+msgid "Search for:"
+msgstr "Rechercher :"
+
+msgid "Search…"
+msgstr "Rechercher…"
+
+#, php-format
+msgid "By %s"
+msgstr "Par %s"
+
+msgid "Latest News"
+msgstr "Dernières actualités"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Next"
+msgstr "Suivant"
+
+#, php-format
+msgid "Search results for: %s"
+msgstr "Résultats de recherche pour : %s"
+
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+msgid "About Page"
+msgstr "Page À propos"
+
+msgid "Contact Page"
+msgstr "Page Contact"
+
+msgid "Crew Page"
+msgstr "Page Équipage"
+
+msgid "Destinations Page"
+msgstr "Page Destinations"
+
+msgid "FAQ Page"
+msgstr "Page FAQ"
+
+msgid "Packages Page"
+msgstr "Page Forfaits"
+
+msgid "Protected content"
+msgstr "Contenu protégé"
+
+msgid "Learn More"
+msgstr "En savoir plus"
+
+#, php-format
+msgctxt "yacht link suffix"
+msgid "about %s"
+msgstr "sur %s"
+
+#, php-format
+msgid "Explore %s"
+msgstr "Découvrir %s"
+
+msgid "Featured Film"
+msgstr "Film à la une"
+
+msgid "Watch featured video"
+msgstr "Regarder la vidéo à la une"
+
+msgid "Why Choose Us"
+msgstr "Pourquoi nous choisir"
+
+#, php-format
+msgid "%1$s on %2$s (opens in a new tab)"
+msgstr "%1$s sur %2$s (s’ouvre dans un nouvel onglet)"
+
+msgid "Contact Us"
+msgstr "Contactez-nous"
+
+msgid "Contact details"
+msgstr "Coordonnées"
+
+msgid "Location map"
+msgstr "Carte de localisation"
+
+msgid "Our crew"
+msgstr "Notre équipage"
+
+msgid "Crew pagination"
+msgstr "Pagination de l’équipage"
+
+msgid "No crew members were found on this page."
+msgstr "Aucun membre d’équipage n’a été trouvé sur cette page."
+
+msgid "Back to first page"
+msgstr "Retour à la première page"
+
+msgid "Coastal destinations"
+msgstr "Destinations côtières"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "Frequently asked questions"
+msgstr "Questions fréquentes"
+
+msgid "Contact us"
+msgstr "Contactez-nous"
+
+msgid "Key Services"
+msgstr "Services clés"
+
+msgid "Yacht fleet"
+msgstr "Flotte de yachts"
+
+msgid "Why choose us"
+msgstr "Pourquoi nous choisir"
+
+msgid "Pricing plans"
+msgstr "Forfaits tarifaires"
+
+msgid "Amenities"
+msgstr "Équipements à bord"
+
+msgid "Explore amenity"
+msgstr "Découvrir l’équipement"
+
+msgid "Cabin crew"
+msgstr "Équipage de bord"
+
+msgid "Yacht Gallery"
+msgstr "Galerie de yachts"
+
+msgid "View gallery photo on Instagram (opens in a new tab)"
+msgstr "Voir la photo de la galerie sur Instagram (s’ouvre dans un nouvel onglet)"
+
+msgid "Partner Brands"
+msgstr "Marques partenaires"
+
+msgid "Previous testimonial"
+msgstr "Témoignage précédent"
+
+msgid "Next testimonial"
+msgstr "Témoignage suivant"
+
+#, php-format
+msgid "Phone: %s"
+msgstr "Téléphone : %s"
+
+#, php-format
+msgid "Email: %s"
+msgstr "E-mail : %s"
+
+msgid "Latest news"
+msgstr "Dernières actualités"
+
+msgid "Read More"
+msgstr "Lire la suite"
+
+#, php-format
+msgctxt "article link suffix"
+msgid "about %s"
+msgstr "à propos de %s"
+
+msgid "News Grid"
+msgstr "Actualités"
+
+msgid "News Archive"
+msgstr "Archives des actualités"
+
+msgid "Latest news articles"
+msgstr "Derniers articles"
+
+msgid "News articles pagination"
+msgstr "Pagination des articles"
+
+msgid "No articles have been published yet."
+msgstr "Aucun article n’a encore été publié."
+
+msgid "Nothing Found"
+msgstr "Aucun résultat"
+
+msgid "Sorry, nothing matched your search terms. Please try again with different keywords."
+msgstr "Désolé, aucun contenu ne correspond à votre recherche. Veuillez réessayer avec d’autres mots-clés."
+
+msgid "It seems we cannot find what you are looking for. Perhaps searching can help."
+msgstr "Il semble que nous ne trouvions pas ce que vous cherchez. Une recherche peut peut-être vous aider."
+
+msgid "Charter packages"
+msgstr "Forfaits de croisière"
+
+msgid "Pages:"
+msgstr "Pages :"
+
+msgid "Pricing"
+msgstr "Tarifs"
+
+msgid "Client testimonials"
+msgstr "Témoignages clients"
+
+#, php-format
+msgid "Rated %d out of 5 stars"
+msgstr "Noté %d sur 5 étoiles"
+
+msgid "Client reviews"
+msgstr "Avis clients"
+
+#, php-format
+msgid "Showing testimonial %1$d of %2$d"
+msgstr "Affichage du témoignage %1$d sur %2$d"
+
+msgid "Testimonials list"
+msgstr "Liste des témoignages"
+
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d sur %2$d"
+
+msgid "Choose a testimonial"
+msgstr "Choisir un témoignage"
+
+#, php-format
+msgid "Go to testimonial %1$d: %2$s"
+msgstr "Aller au témoignage %1$d : %2$s"
+
+#, php-format
+msgid "about %s"
+msgstr "sur %s"
+
+msgid "Yachts pagination"
+msgstr "Pagination des yachts"
+
+msgid "No yachts were found on this page."
+msgstr "Aucun yacht n’a été trouvé sur cette page."
+
+msgid "Crew Details"
+msgstr "Détails de l’équipage"
+
+msgid "Crew member profile"
+msgstr "Profil du membre d’équipage"
+
+msgid "Email Address"
+msgstr "Adresse e-mail"
+
+msgid "Phone Number"
+msgstr "Numéro de téléphone"
+
+msgid "Web Address"
+msgstr "Site web"
+
+msgid "Contact crew member"
+msgstr "Contacter le membre d’équipage"
+
+msgid "News Details"
+msgstr "Détail de l’article"
+
+msgid "News"
+msgstr "Actualités"
+
+msgid "Protected article"
+msgstr "Article protégé"
+
+msgid "Article pages"
+msgstr "Pages de l’article"
+
+msgid "Share this article"
+msgstr "Partager cet article"
+
+#, php-format
+msgid "Share on %s (opens in a new tab)"
+msgstr "Partager sur %s (s’ouvre dans un nouvel onglet)"
+
+msgid "Adjacent articles"
+msgstr "Articles adjacents"
+
+msgid "Previous Article"
+msgstr "Article précédent"
+
+msgid "Next Article"
+msgstr "Article suivant"
+
+msgid "Blog sidebar"
+msgstr "Barre latérale du blog"
+
+msgid "Search articles"
+msgstr "Rechercher des articles"
+
+msgid "on"
+msgstr "sur"
+
+msgid "Yacht Details"
+msgstr "Détails du yacht"
+
+#, php-format
+msgid "View full-size photo of %s"
+msgstr "Voir la photo en grand format de %s"
+
+#, php-format
+msgid "%1$s photo %2$d"
+msgstr "%1$s photo %2$d"
+
+#, php-format
+msgid "Show yacht photo %d"
+msgstr "Afficher la photo du yacht %d"
+
+msgid "Yacht photo preview"
+msgstr "Aperçu de la photo du yacht"
+
+msgid "Close photo preview"
+msgstr "Fermer l’aperçu de la photo"
+
+msgid "Share Details"
+msgstr "Partager les détails"
+
+msgid "Yacht booking and related fleet"
+msgstr "Réservation de yacht et flotte associée"
+
+msgid "Compare Yachts"
+msgstr "Comparer les yachts"
+
+msgid "Pricing Page"
+msgstr "Page Tarifs"
+
+msgid "Testimonials Page"
+msgstr "Page Témoignages"
+
+msgid "Yachts Page"
+msgstr "Page Yachts"
+
+msgid "Breadcrumb"
+msgstr "Fil d’Ariane"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "Primary"
+msgstr "Menu principal"
+
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr "%s (s’ouvre dans un nouvel onglet)"

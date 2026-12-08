@@ -51,7 +51,7 @@ get_header();
 						<?php echo nl2br( esc_html( $yachtly_404_text ) ); ?>
 					</p>
 
-					<form class="error-page__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<form class="error-page__form" role="search" method="get" action="<?php echo esc_url( yachtly_search_url() ); ?>">
 						<div class="error-page__form-input">
 							<label for="yachtly-404-search" class="screen-reader-text">
 								<?php esc_html_e( 'Search this site', 'yachtly' ); ?>
@@ -69,7 +69,7 @@ get_header();
 						</div>
 					</form>
 
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-style-two">
+					<a href="<?php echo esc_url( yachtly_home_url() ); ?>" class="btn-style-two">
 						<span class="btn-arrow-left" aria-hidden="true"><i class="fa-regular fa-arrow-right"></i></span>
 						<span class="btn-title"><?php echo esc_html( $yachtly_404_button ); ?></span>
 						<span class="btn-arrow-right" aria-hidden="true"><i class="fa-regular fa-arrow-right"></i></span>

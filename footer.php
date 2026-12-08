@@ -69,7 +69,7 @@ $yachtly_wordmark         = (string) yachtly_mod( 'yachtly_footer_brand_wordmark
 				<div class="row">
 					<div class="col-xl-5 col-lg-5">
 						<div class="footer-colume-two">
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer-logo" rel="home">
+							<a href="<?php echo esc_url( yachtly_home_url() ); ?>" class="footer-logo" rel="home">
 								<?php if ( $yachtly_footer_logo ) : ?>
 									<?php
 									echo wp_get_attachment_image(
