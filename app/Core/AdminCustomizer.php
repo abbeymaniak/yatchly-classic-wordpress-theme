@@ -55,6 +55,7 @@ final class AdminCustomizer {
 	 */
 	private const TRANSLATABLE_KEYS = array(
 		'yachtly_header_cta_label',
+		'yachtly_header_cta_url',
 		'yachtly_contact_heading',
 		'yachtly_contact_phone_label',
 		'yachtly_contact_email_label',

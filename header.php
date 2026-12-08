@@ -45,7 +45,7 @@ $yachtly_header_cls  = $yachtly_is_overlay ? 'main-header header-style-one heade
 								<?php if ( has_custom_logo() ) : ?>
 									<?php the_custom_logo(); ?>
 								<?php else : ?>
-									<a class="site-title-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+									<a class="site-title-link" href="<?php echo esc_url( yachtly_home_url() ); ?>" rel="home">
 										<span class="site-title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 									</a>
 								<?php endif; ?>
@@ -116,7 +116,7 @@ $yachtly_header_cls  = $yachtly_is_overlay ? 'main-header header-style-one heade
 		<nav class="menu-box" aria-label="<?php esc_attr_e( 'Mobile menu', 'yachtly' ); ?>">
 			<div class="upper-box">
 				<div class="nav-logo">
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<a href="<?php echo esc_url( yachtly_home_url() ); ?>" rel="home">
 						<?php if ( $yachtly_mobile_logo ) : ?>
 							<?php
 							echo wp_get_attachment_image(
@@ -225,7 +225,7 @@ $yachtly_header_cls  = $yachtly_is_overlay ? 'main-header header-style-one heade
 		</button>
 
 		<div class="search-inner">
-			<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<form role="search" method="get" action="<?php echo esc_url( yachtly_search_url() ); ?>">
 				<div class="form-group">
 					<label for="yachtly-header-search" class="screen-reader-text">
 						<?php esc_html_e( 'Search for:', 'yachtly' ); ?>

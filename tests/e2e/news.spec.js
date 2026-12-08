@@ -205,6 +205,20 @@ test.describe( 'T11: News grid, pagination, archives, single post, sidebar, comm
 			.analyze();
 		expect( frSingleAxe.violations ).toEqual( [] );
 
+		// French sidebar search form targets /fr/ and keeps search results in French with zero WCAG 2.2 AA violations.
+		const frSearchForm = page.locator( 'aside.yachtly-news-sidebar search form.sidebar__search-form' );
+		await expect( frSearchForm ).toHaveAttribute( 'action', /\/fr\/$/ );
+		await frSearchForm.locator( 'input[type="search"]' ).fill( 'croisiere' );
+		await frSearchForm.locator( 'button[type="submit"]' ).click();
+		await expect( page ).toHaveURL( /\/fr\/\?s=croisiere/ );
+		await expect( page.locator( 'html' ) ).toHaveAttribute( 'lang', /^fr/i );
+		await expect( page.locator( 'main#primary h1' ) ).toContainText( 'Résultats de recherche' );
+
+		const frSearchAxe = await new AxeBuilder( { page } )
+			.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
+			.analyze();
+		expect( frSearchAxe.violations ).toEqual( [] );
+
 		expect( consoleIssues ).toEqual( [] );
 		expect( failedAssets ).toEqual( [] );
 	} );

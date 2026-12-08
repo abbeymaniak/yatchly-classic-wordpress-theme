@@ -235,7 +235,7 @@ $yachtly_search_id      = wp_unique_id( 'yachtly-sidebar-search-' );
 				<aside class="sidebar yachtly-news-sidebar" aria-label="<?php esc_attr_e( 'Blog sidebar', 'yachtly' ); ?>">
 					<div class="sidebar__single sidebar__search">
 						<search>
-							<form method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="sidebar__search-form">
+							<form method="get" action="<?php echo esc_url( yachtly_search_url() ); ?>" class="sidebar__search-form">
 								<label for="<?php echo esc_attr( $yachtly_search_id ); ?>" class="screen-reader-text">
 									<?php esc_html_e( 'Search articles', 'yachtly' ); ?>
 								</label>

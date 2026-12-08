@@ -56,7 +56,7 @@ final class News {
 			}
 		}
 
-		return home_url( '/' );
+		return yachtly_home_url();
 	}
 
 	/**
