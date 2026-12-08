@@ -12,23 +12,15 @@ defined( 'ABSPATH' ) || exit;
 
 $yachtly_page_service = Yachts::get_instance();
 $yachtly_page_id      = get_queried_object_id();
-$yachtly_contents     = $yachtly_page_service->get_contents( $yachtly_page_id );
+$yachtly_protected    = $yachtly_page_id ? post_password_required( $yachtly_page_id ) : false;
+$yachtly_contents     = $yachtly_protected ? array() : $yachtly_page_service->get_contents( $yachtly_page_id );
 
-$yachtly_fleet_page = yachtly_query_param( 'fleet_page', 'absint', 0 );
-$yachtly_paged      = max(
-	1,
-	$yachtly_fleet_page,
-	(int) get_query_var( 'paged' ),
-	(int) get_query_var( 'page' )
-);
-
-$yachtly_fleet = Yacht::get_instance()->get_paginated_yachts( $yachtly_paged, $yachtly_contents['per_page'] );
-
-$yachtly_banner_title = '' !== $yachtly_contents['banner_title']
+$yachtly_page_title   = $yachtly_page_id ? html_entity_decode( wp_strip_all_tags( get_the_title( $yachtly_page_id ) ), ENT_QUOTES, 'UTF-8' ) : '';
+$yachtly_banner_title = ( ! $yachtly_protected && ! empty( $yachtly_contents['banner_title'] ) )
 	? $yachtly_contents['banner_title']
-	: ( $yachtly_page_id ? html_entity_decode( wp_strip_all_tags( get_the_title( $yachtly_page_id ) ), ENT_QUOTES, 'UTF-8' ) : '' );
+	: $yachtly_page_title;
 
-$yachtly_banner_crumb = '' !== $yachtly_contents['banner_breadcrumb']
+$yachtly_banner_crumb = ( ! $yachtly_protected && ! empty( $yachtly_contents['banner_breadcrumb'] ) )
 	? $yachtly_contents['banner_breadcrumb']
 	: $yachtly_banner_title;
 
@@ -39,10 +31,33 @@ if ( '' !== $yachtly_banner_title ) {
 		array(
 			'title'            => $yachtly_banner_title,
 			'breadcrumb_label' => $yachtly_banner_crumb,
-			'image_id'         => $yachtly_contents['banner_image'],
+			'image_id'         => $yachtly_protected ? 0 : (int) $yachtly_contents['banner_image'],
 		)
 	);
 }
+
+if ( $yachtly_protected ) :
+	?>
+	<section class="yacht-section-2 yachtly-fleet-page fix section-padding" aria-label="<?php esc_attr_e( 'Protected content', 'yachtly' ); ?>">
+		<div class="container">
+			<div class="yachtly-prose">
+				<?php echo get_the_password_form( $yachtly_page_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WordPress password form HTML. ?>
+			</div>
+		</div>
+	</section>
+	<?php
+	return;
+endif;
+
+$yachtly_fleet_page = yachtly_query_param( 'fleet_page', 'absint', 0 );
+$yachtly_paged      = max(
+	1,
+	$yachtly_fleet_page,
+	(int) get_query_var( 'paged' ),
+	(int) get_query_var( 'page' )
+);
+
+$yachtly_fleet = Yacht::get_instance()->get_paginated_yachts( $yachtly_paged, $yachtly_contents['per_page'] );
 
 $yachtly_has_section_heading = '' !== $yachtly_contents['title_accent'] || '' !== $yachtly_contents['title_rest'];
 $yachtly_has_intro           = '' !== $yachtly_contents['section_subtitle'] || $yachtly_has_section_heading;

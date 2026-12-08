@@ -29,7 +29,7 @@ final class About {
 	 * Enqueue About-page slider and package interaction scripts on the About template only.
 	 */
 	public function enqueue_assets() {
-		if ( ! is_page_template( self::TEMPLATE ) ) {
+		if ( ! is_page_template( self::TEMPLATE ) || post_password_required() ) {
 			return;
 		}
 

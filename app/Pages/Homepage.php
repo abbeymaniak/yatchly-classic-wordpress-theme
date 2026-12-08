@@ -34,7 +34,7 @@ final class Homepage {
 	 * Enqueue Homepage-only carousel and tab scripts on the static front page only.
 	 */
 	public function enqueue_assets() {
-		if ( ! is_front_page() || is_home() ) {
+		if ( ! is_front_page() || is_home() || post_password_required() ) {
 			return;
 		}
 
@@ -311,12 +311,14 @@ final class Homepage {
 			array(
 				'post_type'              => 'post',
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => $bounded_limit,
 				'ignore_sticky_posts'    => true,
 				'no_found_rows'          => true,
 				'update_post_term_cache' => true,
 			)
 		);
+		update_post_thumbnail_cache( $posts_query );
 
 		$items = array();
 		foreach ( $posts_query->posts as $article_post ) {

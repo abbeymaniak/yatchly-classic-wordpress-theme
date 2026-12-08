@@ -82,6 +82,7 @@ final class Yacht {
 			array(
 				'post_type'              => self::POST_TYPE,
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => $bounded_limit,
 				'orderby'                => array(
 					'menu_order' => 'ASC',
@@ -91,6 +92,7 @@ final class Yacht {
 				'update_post_term_cache' => false,
 			)
 		);
+		update_post_thumbnail_cache( $yacht_query );
 
 		$items = array();
 		foreach ( $yacht_query->posts as $yacht_post ) {
@@ -117,6 +119,7 @@ final class Yacht {
 			array(
 				'post_type'              => self::POST_TYPE,
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => $bounded_limit,
 				'paged'                  => $current_page,
 				'orderby'                => array(
@@ -127,6 +130,7 @@ final class Yacht {
 				'update_post_term_cache' => false,
 			)
 		);
+		update_post_thumbnail_cache( $yacht_query );
 
 		$items = array();
 		foreach ( $yacht_query->posts as $yacht_post ) {

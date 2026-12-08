@@ -82,6 +82,7 @@ final class Testimonial {
 				'update_post_term_cache' => false,
 			)
 		);
+		update_post_thumbnail_cache( $testimonial_query );
 
 		$items = array();
 		foreach ( $testimonial_query->posts as $testimonial_post ) {

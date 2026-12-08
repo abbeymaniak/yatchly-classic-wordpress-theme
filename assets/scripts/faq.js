@@ -38,9 +38,9 @@
 	 */
 	function findTriggerForPanel( item, panelId ) {
 		var triggers = item.querySelectorAll( '.yachtly-faq-trigger' );
-		for ( var i = 0; i < triggers.length; i++ ) {
-			if ( triggers[ i ].getAttribute( 'aria-controls' ) === panelId ) {
-				return triggers[ i ];
+		for ( var triggerIndex = 0; triggerIndex < triggers.length; triggerIndex++ ) {
+			if ( triggers[ triggerIndex ].getAttribute( 'aria-controls' ) === panelId ) {
+				return triggers[ triggerIndex ];
 			}
 		}
 		return null;
@@ -102,8 +102,8 @@
 
 	function boot() {
 		var accordions = document.querySelectorAll( '[data-yachtly-faq-accordion]' );
-		for ( var i = 0; i < accordions.length; i++ ) {
-			initAccordion( accordions[ i ] );
+		for ( var accordionIndex = 0; accordionIndex < accordions.length; accordionIndex++ ) {
+			initAccordion( accordions[ accordionIndex ] );
 		}
 	}
 

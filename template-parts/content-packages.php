@@ -11,15 +11,15 @@ defined( 'ABSPATH' ) || exit;
 
 $yachtly_packages_page = Packages::get_instance();
 $yachtly_page_id       = get_queried_object_id();
-$yachtly_contents      = $yachtly_packages_page->get_contents( $yachtly_page_id );
 $yachtly_protected     = $yachtly_page_id ? post_password_required( $yachtly_page_id ) : false;
+$yachtly_contents      = $yachtly_protected ? array() : $yachtly_packages_page->get_contents( $yachtly_page_id );
 
 $yachtly_page_title   = $yachtly_page_id ? html_entity_decode( wp_strip_all_tags( get_the_title( $yachtly_page_id ) ), ENT_QUOTES, 'UTF-8' ) : '';
-$yachtly_banner_title = ( ! $yachtly_protected && '' !== $yachtly_contents['banner_title'] )
+$yachtly_banner_title = ( ! $yachtly_protected && ! empty( $yachtly_contents['banner_title'] ) )
 	? $yachtly_contents['banner_title']
 	: ( '' !== $yachtly_page_title ? $yachtly_page_title : __( 'Packages', 'yachtly' ) );
 
-$yachtly_banner_crumb = ( ! $yachtly_protected && '' !== $yachtly_contents['banner_breadcrumb'] )
+$yachtly_banner_crumb = ( ! $yachtly_protected && ! empty( $yachtly_contents['banner_breadcrumb'] ) )
 	? $yachtly_contents['banner_breadcrumb']
 	: $yachtly_banner_title;
 
@@ -29,7 +29,7 @@ get_template_part(
 	array(
 		'title'            => $yachtly_banner_title,
 		'breadcrumb_label' => $yachtly_banner_crumb,
-		'image_id'         => $yachtly_contents['banner_image'],
+		'image_id'         => $yachtly_protected ? 0 : (int) $yachtly_contents['banner_image'],
 	)
 );
 

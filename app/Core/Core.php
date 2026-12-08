@@ -93,7 +93,7 @@ final class Core {
 			array(
 				'name'          => __( 'Blog Sidebar', 'yachtly' ),
 				'id'            => 'sidebar-1',
-				'description'   => __( 'Widgets displayed on single posts and blog archives.', 'yachtly' ),
+				'description'   => __( 'Widgets displayed on fallback single templates.', 'yachtly' ),
 				'before_widget' => '<section id="%1$s" class="sidebar__single widget %2$s">',
 				'after_widget'  => '</section>',
 				'before_title'  => '<h2 class="sidebar__title widget-title">',

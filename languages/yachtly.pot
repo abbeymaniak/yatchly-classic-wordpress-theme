@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T12:33:26+00:00\n"
+"POT-Creation-Date: 2026-12-07T18:39:46+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -193,31 +193,31 @@ msgstr ""
 msgid "Theme Settings"
 msgstr ""
 
-#: app/Core/Assets.php:108
+#: app/Core/Assets.php:88
 #: header.php:96
 msgid "Open navigation menu"
 msgstr ""
 
-#: app/Core/Assets.php:109
+#: app/Core/Assets.php:89
 #: header.php:140
 msgid "Close navigation menu"
 msgstr ""
 
-#: app/Core/Assets.php:110
+#: app/Core/Assets.php:90
 #: header.php:83
 msgid "Open search"
 msgstr ""
 
-#: app/Core/Assets.php:111
+#: app/Core/Assets.php:91
 #: header.php:222
 msgid "Close search"
 msgstr ""
 
-#: app/Core/Assets.php:112
+#: app/Core/Assets.php:92
 msgid "Expand submenu"
 msgstr ""
 
-#: app/Core/Assets.php:113
+#: app/Core/Assets.php:93
 msgid "Collapse submenu"
 msgstr ""
 
@@ -226,7 +226,7 @@ msgid "Blog Sidebar"
 msgstr ""
 
 #: app/Core/Core.php:96
-msgid "Widgets displayed on single posts and blog archives."
+msgid "Widgets displayed on fallback single templates."
 msgstr ""
 
 #: app/Core/Menus.php:37
@@ -252,19 +252,19 @@ msgid "Toggle %s submenu"
 msgstr ""
 
 #: app/Helpers/helpers.php:104
-#: template-parts/content-about.php:93
-#: template-parts/content-about.php:276
-#: template-parts/content-about.php:317
-#: template-parts/content-about.php:357
-#: template-parts/content-about.php:405
-#: template-parts/content-home.php:43
-#: template-parts/content-home.php:96
-#: template-parts/content-home.php:251
-#: template-parts/content-home.php:433
-#: template-parts/content-home.php:473
-#: template-parts/content-home.php:513
-#: template-parts/content-home.php:881
-#: template-parts/content-home.php:1359
+#: template-parts/content-about.php:110
+#: template-parts/content-about.php:293
+#: template-parts/content-about.php:334
+#: template-parts/content-about.php:374
+#: template-parts/content-about.php:422
+#: template-parts/content-home.php:59
+#: template-parts/content-home.php:112
+#: template-parts/content-home.php:267
+#: template-parts/content-home.php:456
+#: template-parts/content-home.php:499
+#: template-parts/content-home.php:539
+#: template-parts/content-home.php:927
+#: template-parts/content-home.php:1399
 #: template-parts/content-packages.php:97
 #: template-parts/content-packages.php:148
 #: template-parts/content-pricing.php:152
@@ -275,37 +275,29 @@ msgstr ""
 
 #: app/Pages/Crew.php:149
 #: app/Pages/News.php:350
-#: template-parts/content-about.php:536
-#: template-parts/content-home.php:18
-#: template-parts/content-home.php:921
+#: template-parts/content-home.php:34
 #: _partials/_social-links.php:20
 msgid "Facebook"
 msgstr ""
 
 #: app/Pages/Crew.php:153
 #: app/Pages/News.php:345
-#: template-parts/content-about.php:540
-#: template-parts/content-home.php:925
 #: _partials/_social-links.php:24
 msgid "X (Twitter)"
 msgstr ""
 
 #: app/Pages/Crew.php:157
-#: template-parts/content-about.php:544
-#: template-parts/content-home.php:929
 msgid "YouTube"
 msgstr ""
 
 #: app/Pages/Crew.php:161
 #: app/Pages/News.php:355
-#: template-parts/content-about.php:548
-#: template-parts/content-home.php:933
 #: _partials/_social-links.php:32
 msgid "Pinterest"
 msgstr ""
 
 #: app/Pages/Crew.php:165
-#: template-parts/content-home.php:20
+#: template-parts/content-home.php:36
 #: _partials/_social-links.php:36
 msgid "Instagram"
 msgstr ""
@@ -336,7 +328,7 @@ msgid "Guest"
 msgstr ""
 
 #: app/Pages/News.php:360
-#: template-parts/content-home.php:19
+#: template-parts/content-home.php:35
 #: _partials/_social-links.php:28
 msgid "LinkedIn"
 msgstr ""
@@ -351,19 +343,19 @@ msgstr ""
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: app/Pages/Yachts.php:175
+#: app/Pages/Yachts.php:176
 msgid "Share on X"
 msgstr ""
 
-#: app/Pages/Yachts.php:180
+#: app/Pages/Yachts.php:181
 msgid "Share on Facebook"
 msgstr ""
 
-#: app/Pages/Yachts.php:187
+#: app/Pages/Yachts.php:188
 msgid "Share on Pinterest"
 msgstr ""
 
-#: app/Pages/Yachts.php:192
+#: app/Pages/Yachts.php:193
 msgid "Share on LinkedIn"
 msgstr ""
 
@@ -392,6 +384,7 @@ msgid "Crew member full name"
 msgstr ""
 
 #: app/PostTypes/Destination.php:35
+#: template-parts/content-home.php:567
 msgid "Destinations"
 msgstr ""
 
@@ -423,6 +416,7 @@ msgid "Destination #%d"
 msgstr ""
 
 #: app/PostTypes/Package.php:35
+#: template-parts/content-home.php:471
 #: template-parts/content-packages.php:20
 msgid "Packages"
 msgstr ""
@@ -454,6 +448,7 @@ msgid "Package #%d"
 msgstr ""
 
 #: app/PostTypes/Testimonial.php:35
+#: template-parts/content-home.php:1155
 msgid "Testimonials"
 msgstr ""
 
@@ -618,7 +613,7 @@ msgstr ""
 #: search.php:45
 #: template-parts/content-crew.php:202
 #: template-parts/content-news.php:174
-#: template-parts/content-yachts.php:180
+#: template-parts/content-yachts.php:195
 msgid "Previous"
 msgstr ""
 
@@ -626,7 +621,7 @@ msgstr ""
 #: search.php:46
 #: template-parts/content-crew.php:203
 #: template-parts/content-news.php:175
-#: template-parts/content-yachts.php:181
+#: template-parts/content-yachts.php:196
 msgid "Next"
 msgstr ""
 
@@ -670,45 +665,57 @@ msgstr ""
 msgid "Packages Page"
 msgstr ""
 
-#: template-parts/content-about.php:230
-#: template-parts/content-home.php:390
-#: template-parts/content-yachts.php:155
+#: template-parts/content-about.php:37
+#: template-parts/content-contact.php:38
+#: template-parts/content-destination.php:38
+#: template-parts/content-faq.php:38
+#: template-parts/content-home.php:19
+#: template-parts/content-news.php:61
+#: template-parts/content-packages.php:38
+#: template-parts/content-pricing.php:38
+#: template-parts/content-yachts.php:41
+msgid "Protected content"
+msgstr ""
+
+#: template-parts/content-about.php:247
+#: template-parts/content-home.php:413
+#: template-parts/content-yachts.php:170
 msgid "Learn More"
 msgstr ""
 
 #. translators: %s: yacht title.
-#: template-parts/content-about.php:235
-#: template-parts/content-home.php:395
+#: template-parts/content-about.php:252
+#: template-parts/content-home.php:418
 #, php-format
 msgctxt "yacht link suffix"
 msgid "about %s"
 msgstr ""
 
 #. translators: %s: package title.
-#: template-parts/content-about.php:352
-#: template-parts/content-home.php:508
+#: template-parts/content-about.php:369
+#: template-parts/content-home.php:534
 #: template-parts/content-packages.php:143
 #, php-format
 msgid "Explore %s"
 msgstr ""
 
-#: template-parts/content-about.php:384
+#: template-parts/content-about.php:401
 msgid "Featured Film"
 msgstr ""
 
-#: template-parts/content-about.php:404
+#: template-parts/content-about.php:421
 msgid "Watch featured video"
 msgstr ""
 
-#: template-parts/content-about.php:447
+#: template-parts/content-about.php:464
 msgid "Why Choose Us"
 msgstr ""
 
 #. translators: 1: crew member name, 2: social network name.
-#: template-parts/content-about.php:574
+#: template-parts/content-about.php:572
 #: template-parts/content-crew.php:136
 #: template-parts/content-crew.php:169
-#: template-parts/content-home.php:961
+#: template-parts/content-home.php:993
 #: template-parts/single/content-crew.php:192
 #, php-format
 msgid "%1$s on %2$s (opens in a new tab)"
@@ -718,21 +725,12 @@ msgstr ""
 msgid "Contact Us"
 msgstr ""
 
-#: template-parts/content-contact.php:38
-#: template-parts/content-destination.php:38
-#: template-parts/content-faq.php:38
-#: template-parts/content-news.php:61
-#: template-parts/content-packages.php:38
-#: template-parts/content-pricing.php:38
-msgid "Protected content"
-msgstr ""
-
-#: template-parts/content-contact.php:75
-#: template-parts/content-contact.php:184
+#: template-parts/content-contact.php:72
+#: template-parts/content-contact.php:181
 msgid "Contact details"
 msgstr ""
 
-#: template-parts/content-contact.php:195
+#: template-parts/content-contact.php:192
 msgid "Location map"
 msgstr ""
 
@@ -749,13 +747,13 @@ msgid "No crew members were found on this page."
 msgstr ""
 
 #: template-parts/content-crew.php:219
-#: template-parts/content-yachts.php:197
+#: template-parts/content-yachts.php:212
 msgid "Back to first page"
 msgstr ""
 
 #: template-parts/content-destination.php:62
 #: template-parts/content-destination.php:93
-#: template-parts/content-home.php:564
+#: template-parts/content-home.php:593
 msgid "Coastal destinations"
 msgstr ""
 
@@ -767,60 +765,86 @@ msgstr ""
 msgid "Frequently asked questions"
 msgstr ""
 
-#: template-parts/content-home.php:138
+#: template-parts/content-home.php:154
 msgid "Contact us"
 msgstr ""
 
-#: template-parts/content-home.php:159
+#: template-parts/content-home.php:175
 msgid "Key Services"
 msgstr ""
 
-#: template-parts/content-home.php:878
+#: template-parts/content-home.php:334
+#: template-parts/content-yachts.php:75
+msgid "Yacht fleet"
+msgstr ""
+
+#: template-parts/content-home.php:674
+msgid "Why choose us"
+msgstr ""
+
+#: template-parts/content-home.php:771
+#: template-parts/content-pricing.php:62
+msgid "Pricing plans"
+msgstr ""
+
+#: template-parts/content-home.php:867
+msgid "Amenities"
+msgstr ""
+
+#: template-parts/content-home.php:924
 msgid "Explore amenity"
 msgstr ""
 
-#: template-parts/content-home.php:1022
+#: template-parts/content-home.php:950
+msgid "Cabin crew"
+msgstr ""
+
+#: template-parts/content-home.php:1054
 msgid "Yacht Gallery"
 msgstr ""
 
-#: template-parts/content-home.php:1043
-#: template-parts/content-home.php:1072
+#: template-parts/content-home.php:1075
+#: template-parts/content-home.php:1104
 msgid "View gallery photo on Instagram (opens in a new tab)"
 msgstr ""
 
-#: template-parts/content-home.php:1092
+#: template-parts/content-home.php:1124
 msgid "Partner Brands"
 msgstr ""
 
-#: template-parts/content-home.php:1205
+#: template-parts/content-home.php:1242
 #: template-parts/content-testimonials.php:167
 msgid "Previous testimonial"
 msgstr ""
 
-#: template-parts/content-home.php:1208
+#: template-parts/content-home.php:1245
 #: template-parts/content-testimonials.php:175
 msgid "Next testimonial"
 msgstr ""
 
 #. translators: %s: phone number.
-#: template-parts/content-home.php:1287
+#: template-parts/content-home.php:1324
 #, php-format
 msgid "Phone: %s"
 msgstr ""
 
 #. translators: %s: email address.
-#: template-parts/content-home.php:1299
+#: template-parts/content-home.php:1336
 #, php-format
 msgid "Email: %s"
 msgstr ""
 
-#: template-parts/content-home.php:1407
+#: template-parts/content-home.php:1370
+msgid "Latest news"
+msgstr ""
+
+#: template-parts/content-home.php:1447
 #: template-parts/content-news.php:150
 msgid "Read More"
 msgstr ""
 
 #. translators: %s: blog post title.
-#: template-parts/content-home.php:1412
+#: template-parts/content-home.php:1452
 #: template-parts/content-news.php:155
 #, php-format
 msgctxt "article link suffix"
@@ -875,10 +899,6 @@ msgstr ""
 msgid "Pricing"
 msgstr ""
 
-#: template-parts/content-pricing.php:62
-msgid "Pricing plans"
-msgstr ""
-
 #: template-parts/content-testimonials.php:80
 msgid "Client testimonials"
 msgstr ""
@@ -920,21 +940,17 @@ msgstr ""
 msgid "Go to testimonial %1$d: %2$s"
 msgstr ""
 
-#: template-parts/content-yachts.php:60
-msgid "Yacht fleet"
-msgstr ""
-
 #. translators: %s: yacht name.
-#: template-parts/content-yachts.php:159
+#: template-parts/content-yachts.php:174
 #, php-format
 msgid "about %s"
 msgstr ""
 
-#: template-parts/content-yachts.php:186
+#: template-parts/content-yachts.php:201
 msgid "Yachts pagination"
 msgstr ""
 
-#: template-parts/content-yachts.php:195
+#: template-parts/content-yachts.php:210
 msgid "No yachts were found on this page."
 msgstr ""
 
