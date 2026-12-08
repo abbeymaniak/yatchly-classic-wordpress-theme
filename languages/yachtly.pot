@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T18:39:46+00:00\n"
+"POT-Creation-Date: 2026-12-08T06:25:28+00:00\n"
 "Project-Id-Version: Yachtly 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yachtly\n"
 "X-Domain: yachtly\n"
@@ -18,6 +18,7 @@ msgstr ""
 #. Author of the theme
 #: style.css:2
 #: style.css:3
+#: app/Core/Login.php:90
 msgid "Yachtly"
 msgstr ""
 
@@ -221,11 +222,11 @@ msgstr ""
 msgid "Collapse submenu"
 msgstr ""
 
-#: app/Core/Core.php:94
+#: app/Core/Core.php:95
 msgid "Blog Sidebar"
 msgstr ""
 
-#: app/Core/Core.php:96
+#: app/Core/Core.php:97
 msgid "Widgets displayed on fallback single templates."
 msgstr ""
 

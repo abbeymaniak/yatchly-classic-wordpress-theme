@@ -1,0 +1,449 @@
+/**
+ * Yachtly custom WordPress login screen (wp-login.php).
+ * Scoped to body.yachtly-login with better-ui surface polish (concentric radii,
+ * layered shadow rings with transparent borders, @media (hover: hover) guards,
+ * optical alignment), WCAG 2.2 AA contrast & focus rings, Forced Colors, and reduced motion.
+ */
+
+body.yachtly-login {
+	--yachtly-navy: #00142b;
+	--yachtly-navy-soft: #0a2442;
+	--yachtly-gold: #c8964b;
+	--yachtly-gold-dark: #7c5216;
+	--yachtly-gold-light: #f0d3a2;
+	--yachtly-border: #64748b;
+	--yachtly-error: #b91c1c;
+	--yachtly-success: #15803d;
+	--yachtly-shadow-card:
+		0 0 0 1px oklch(1 0 0 / 0.08),
+		0 4px 12px -2px oklch(0 0 0 / 0.28),
+		0 22px 48px -12px oklch(0 0 0 / 0.48);
+	--yachtly-shadow-notice:
+		0 0 0 1px oklch(1 0 0 / 0.08),
+		0 2px 6px -1px oklch(0 0 0 / 0.2),
+		0 10px 26px -6px oklch(0 0 0 / 0.32);
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 32px 16px;
+	box-sizing: border-box;
+	font-family: "Manrope", "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	color: #ffffff;
+	background-color: var(--yachtly-navy);
+	background-image:
+		linear-gradient(160deg, rgba(0, 20, 43, 0.9) 0%, rgba(10, 36, 66, 0.84) 55%, rgba(0, 20, 43, 0.94) 100%),
+		var(--yachtly-login-bg, none);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+body.yachtly-login #login {
+	width: 100%;
+	max-width: 420px;
+	padding: 0;
+	margin: 0 auto;
+}
+
+/* Brand header / logo */
+body.yachtly-login .login h1,
+body.yachtly-login #login h1 {
+	text-align: center;
+	margin: 0 0 24px;
+}
+
+body.yachtly-login #login h1 a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	min-width: 180px;
+	max-width: 260px;
+	height: auto;
+	min-height: 52px;
+	padding: 6px 12px;
+	margin: 0 auto;
+	background-image: none;
+	text-indent: 0;
+	overflow: visible;
+	font-family: "Playfair Display", Georgia, serif;
+	font-size: 30px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	color: #ffffff;
+	text-decoration: none;
+	border-radius: 8px;
+	-webkit-tap-highlight-color: transparent;
+}
+
+body.yachtly-login.yachtly-login-has-logo #login h1 a {
+	display: block;
+	width: 220px;
+	height: 64px;
+	padding: 0;
+	background-image: var(--yachtly-login-logo);
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+	text-indent: -9999px;
+	overflow: hidden;
+}
+
+body.yachtly-login #login h1 a:focus-visible {
+	outline: 3px solid var(--yachtly-gold);
+	outline-offset: 4px;
+	box-shadow: none;
+}
+
+/* Login form card: transparent border preserved for forced-colors alongside layered shadow ring */
+body.yachtly-login #loginform,
+body.yachtly-login #lostpasswordform,
+body.yachtly-login #registerform,
+body.yachtly-login #resetpassform {
+	background-color: #ffffff;
+	color: var(--yachtly-navy);
+	border: 1px solid transparent;
+	border-top: 4px solid var(--yachtly-gold);
+	border-radius: 16px;
+	padding: 32px 28px;
+	margin-top: 0;
+	box-shadow: var(--yachtly-shadow-card);
+}
+
+body.yachtly-login #login form label {
+	display: inline-block;
+	color: var(--yachtly-navy);
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+/* Form inputs retain a >=3:1 structural border */
+body.yachtly-login #login form .input,
+body.yachtly-login #login form input[type="text"],
+body.yachtly-login #login form input[type="password"],
+body.yachtly-login #login form input[type="email"] {
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 14px;
+	margin: 0 0 18px;
+	font-family: inherit;
+	font-size: max(1rem, 1em);
+	line-height: 1.4;
+	color: var(--yachtly-navy);
+	background-color: #ffffff;
+	border: 1px solid var(--yachtly-border);
+	border-radius: 8px;
+	box-shadow: none;
+	box-sizing: border-box;
+	transition: border-color 150ms ease-out;
+}
+
+body.yachtly-login #login form .wp-pwd {
+	position: relative;
+}
+
+body.yachtly-login #login form .wp-pwd input[type="password"],
+body.yachtly-login #login form .wp-pwd input[type="text"] {
+	padding-inline-end: 48px;
+}
+
+body.yachtly-login #login form .input:focus,
+body.yachtly-login #login form input[type="text"]:focus,
+body.yachtly-login #login form input[type="password"]:focus,
+body.yachtly-login #login form input[type="email"]:focus {
+	border-color: var(--yachtly-navy);
+	box-shadow: none;
+}
+
+body.yachtly-login #login form .input:focus-visible,
+body.yachtly-login #login form input[type="text"]:focus-visible,
+body.yachtly-login #login form input[type="password"]:focus-visible,
+body.yachtly-login #login form input[type="email"]:focus-visible {
+	outline: 3px solid var(--yachtly-navy);
+	outline-offset: 2px;
+	border-color: var(--yachtly-navy);
+}
+
+/* Password visibility toggle: concentric inner radius = 8px input radius - 2px inset - 1px border = 5px */
+body.yachtly-login .wp-pwd .button.wp-hide-pw {
+	top: 2px;
+	right: 2px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	color: var(--yachtly-navy);
+	border: 1px solid transparent;
+	background: transparent;
+	border-radius: 5px;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+
+body.yachtly-login .wp-pwd .button.wp-hide-pw:focus-visible {
+	outline: 3px solid var(--yachtly-navy);
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+/* Remember me checkbox */
+body.yachtly-login #login form .forgetmenot {
+	float: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+body.yachtly-login #login form .forgetmenot label {
+	margin-bottom: 0;
+	font-weight: 500;
+}
+
+body.yachtly-login #login form input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1px solid var(--yachtly-border);
+	border-radius: 4px;
+	accent-color: var(--yachtly-navy);
+}
+
+body.yachtly-login #login form input[type="checkbox"]:focus-visible {
+	outline: 3px solid var(--yachtly-navy);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Primary submit button */
+body.yachtly-login #login form p.submit {
+	margin: 0;
+	padding: 0;
+}
+
+body.yachtly-login #wp-submit.button-primary {
+	float: none;
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 24px;
+	border-radius: 999px;
+	border: 2px solid var(--yachtly-navy);
+	background-color: var(--yachtly-navy);
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-shadow: none;
+	box-shadow: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms ease-out;
+}
+
+body.yachtly-login #wp-submit.button-primary:active {
+	background-color: var(--yachtly-gold-dark);
+	border-color: var(--yachtly-gold-dark);
+	color: #ffffff;
+	transform: scale(0.99);
+}
+
+body.yachtly-login #wp-submit.button-primary:focus-visible {
+	outline: 3px solid var(--yachtly-navy);
+	outline-offset: 3px;
+	box-shadow: none;
+}
+
+/* Notices & error messages */
+body.yachtly-login #login .message,
+body.yachtly-login #login .notice,
+body.yachtly-login #login .success,
+body.yachtly-login #login #login_error {
+	background-color: #ffffff;
+	color: var(--yachtly-navy);
+	border: 1px solid transparent;
+	border-left: 4px solid var(--yachtly-gold);
+	border-radius: 10px;
+	padding: 14px 16px;
+	margin: 0 0 18px;
+	box-shadow: var(--yachtly-shadow-notice);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+body.yachtly-login #login #login_error,
+body.yachtly-login #login .notice-error {
+	border-left-color: var(--yachtly-error);
+}
+
+body.yachtly-login #login .success,
+body.yachtly-login #login .notice-success {
+	border-left-color: var(--yachtly-success);
+}
+
+body.yachtly-login #login .message a,
+body.yachtly-login #login #login_error a {
+	color: var(--yachtly-navy);
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+body.yachtly-login #login .message a:focus-visible,
+body.yachtly-login #login #login_error a:focus-visible {
+	outline: 3px solid var(--yachtly-navy);
+	outline-offset: 2px;
+}
+
+/* Footer navigation links (#nav, #backtoblog, privacy policy) */
+body.yachtly-login #nav,
+body.yachtly-login #backtoblog,
+body.yachtly-login .privacy-policy-page-link {
+	text-align: center;
+	padding: 0;
+	margin: 16px 0 0;
+}
+
+body.yachtly-login #nav a,
+body.yachtly-login #backtoblog a,
+body.yachtly-login .privacy-policy-page-link a {
+	display: inline-block;
+	min-height: 24px;
+	padding: 4px 6px;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	border-radius: 4px;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 150ms ease-out;
+}
+
+body.yachtly-login #nav a:focus-visible,
+body.yachtly-login #backtoblog a:focus-visible,
+body.yachtly-login .privacy-policy-page-link a:focus-visible {
+	outline: 3px solid var(--yachtly-gold);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* WordPress login language switcher */
+body.yachtly-login .language-switcher {
+	margin-top: 20px;
+	text-align: center;
+}
+
+body.yachtly-login .language-switcher form {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.yachtly-login .language-switcher label {
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+}
+
+body.yachtly-login .language-switcher select {
+	min-height: 40px;
+	color: var(--yachtly-navy);
+	background-color: #ffffff;
+	border: 1px solid var(--yachtly-border);
+	border-radius: 8px;
+	padding: 4px 28px 4px 12px;
+}
+
+body.yachtly-login .language-switcher .button {
+	min-height: 40px;
+	padding: 4px 16px;
+	border-radius: 999px;
+	border: 1px solid #ffffff;
+	background-color: #ffffff;
+	color: var(--yachtly-navy);
+	font-weight: 600;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+body.yachtly-login .language-switcher .button:focus-visible,
+body.yachtly-login .language-switcher select:focus-visible {
+	outline: 3px solid var(--yachtly-gold);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Hover states strictly behind hover-capable pointers so touch taps never latch */
+@media (hover: hover) {
+	body.yachtly-login .wp-pwd .button.wp-hide-pw:hover {
+		color: var(--yachtly-gold-dark);
+		background-color: rgba(0, 20, 43, 0.06);
+	}
+
+	body.yachtly-login #wp-submit.button-primary:hover {
+		background-color: var(--yachtly-gold-dark);
+		border-color: var(--yachtly-gold-dark);
+		color: #ffffff;
+	}
+
+	body.yachtly-login #nav a:hover,
+	body.yachtly-login #backtoblog a:hover,
+	body.yachtly-login .privacy-policy-page-link a:hover {
+		color: var(--yachtly-gold-light);
+	}
+
+	body.yachtly-login .language-switcher .button:hover {
+		background-color: var(--yachtly-gold-light);
+		border-color: var(--yachtly-gold-light);
+		color: var(--yachtly-navy);
+	}
+}
+
+@media (max-width: 480px) {
+	body.yachtly-login {
+		padding: 24px 16px;
+	}
+
+	body.yachtly-login #loginform,
+	body.yachtly-login #lostpasswordform,
+	body.yachtly-login #registerform,
+	body.yachtly-login #resetpassform {
+		padding: 24px 20px;
+	}
+}
+
+@media (forced-colors: active) {
+	body.yachtly-login #loginform,
+	body.yachtly-login #lostpasswordform,
+	body.yachtly-login #registerform,
+	body.yachtly-login #resetpassform,
+	body.yachtly-login #login form .input,
+	body.yachtly-login #wp-submit.button-primary,
+	body.yachtly-login #login .message,
+	body.yachtly-login #login #login_error {
+		border: 1px solid CanvasText;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.yachtly-login #login form .input,
+	body.yachtly-login #login form input[type="text"],
+	body.yachtly-login #login form input[type="password"],
+	body.yachtly-login #login form input[type="email"],
+	body.yachtly-login .wp-pwd .button.wp-hide-pw,
+	body.yachtly-login #wp-submit.button-primary,
+	body.yachtly-login #nav a,
+	body.yachtly-login #backtoblog a,
+	body.yachtly-login .privacy-policy-page-link a,
+	body.yachtly-login .language-switcher .button {
+		transition: none;
+		transform: none;
+	}
+}
