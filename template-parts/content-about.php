@@ -6,17 +6,19 @@
  */
 
 use Yachtly\Pages\About;
+use Yachtly\Pages\Crew;
 
 defined( 'ABSPATH' ) || exit;
 
-$yachtly_about       = About::get_instance();
-$yachtly_page_id     = get_queried_object_id();
-$yachtly_contents    = $yachtly_about->get_contents( $yachtly_page_id );
-$yachtly_collections = $yachtly_about->get_collections();
+$yachtly_about     = About::get_instance();
+$yachtly_page_id   = get_queried_object_id();
+$yachtly_protected = $yachtly_page_id ? post_password_required( $yachtly_page_id ) : false;
+$yachtly_contents  = $yachtly_protected ? array() : $yachtly_about->get_contents( $yachtly_page_id );
 
-$yachtly_banner_title = '' !== $yachtly_contents['banner_title']
+$yachtly_page_title   = $yachtly_page_id ? html_entity_decode( wp_strip_all_tags( get_the_title( $yachtly_page_id ) ), ENT_QUOTES, 'UTF-8' ) : '';
+$yachtly_banner_title = ( ! $yachtly_protected && ! empty( $yachtly_contents['banner_title'] ) )
 	? $yachtly_contents['banner_title']
-	: ( $yachtly_page_id ? html_entity_decode( wp_strip_all_tags( get_the_title( $yachtly_page_id ) ), ENT_QUOTES, 'UTF-8' ) : '' );
+	: $yachtly_page_title;
 
 if ( '' !== $yachtly_banner_title ) {
 	get_template_part(
@@ -25,10 +27,25 @@ if ( '' !== $yachtly_banner_title ) {
 		array(
 			'title'            => $yachtly_banner_title,
 			'breadcrumb_label' => $yachtly_banner_title,
-			'image_id'         => $yachtly_contents['banner_image'],
+			'image_id'         => $yachtly_protected ? 0 : (int) $yachtly_contents['banner_image'],
 		)
 	);
 }
+
+if ( $yachtly_protected ) :
+	?>
+	<section class="about-section-2 fix section-padding" aria-label="<?php esc_attr_e( 'Protected content', 'yachtly' ); ?>">
+		<div class="container">
+			<div class="yachtly-prose">
+				<?php echo get_the_password_form( $yachtly_page_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WordPress password form HTML. ?>
+			</div>
+		</div>
+	</section>
+	<?php
+	return;
+endif;
+
+$yachtly_collections = $yachtly_about->get_collections();
 ?>
 
 <?php
@@ -530,26 +547,7 @@ $yachtly_has_why_heading = '' !== $yachtly_contents['why_title_prefix'] || '' !=
 
 		<div class="container">
 			<div class="row">
-				<?php
-				$yachtly_crew_social_meta = array(
-					'facebook'  => array(
-						'label' => __( 'Facebook', 'yachtly' ),
-						'icon'  => 'fa-brands fa-facebook-f',
-					),
-					'twitter'   => array(
-						'label' => __( 'X (Twitter)', 'yachtly' ),
-						'icon'  => 'fa-brands fa-x-twitter',
-					),
-					'youtube'   => array(
-						'label' => __( 'YouTube', 'yachtly' ),
-						'icon'  => 'fa-brands fa-youtube',
-					),
-					'pinterest' => array(
-						'label' => __( 'Pinterest', 'yachtly' ),
-						'icon'  => 'fa-brands fa-pinterest-p',
-					),
-				);
-				?>
+				<?php $yachtly_crew_social_meta = Crew::get_instance()->get_social_meta(); ?>
 				<?php foreach ( $yachtly_collections['crew'] as $yachtly_member ) : ?>
 					<div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6 col-sm-6">
 						<article class="team-block-one">

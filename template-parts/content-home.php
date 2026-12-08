@@ -5,12 +5,28 @@
  * @package Yachtly
  */
 
+use Yachtly\Pages\Crew;
 use Yachtly\Pages\Homepage;
 
 defined( 'ABSPATH' ) || exit;
 
-$yachtly_home        = Homepage::get_instance();
-$yachtly_page_id     = get_queried_object_id();
+$yachtly_home      = Homepage::get_instance();
+$yachtly_page_id   = get_queried_object_id();
+$yachtly_protected = $yachtly_page_id ? post_password_required( $yachtly_page_id ) : false;
+
+if ( $yachtly_protected ) :
+	?>
+	<section class="yachtly-default-section section-padding" aria-label="<?php esc_attr_e( 'Protected content', 'yachtly' ); ?>">
+		<div class="container">
+			<div class="yachtly-prose">
+				<?php echo get_the_password_form( $yachtly_page_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WordPress password form HTML. ?>
+			</div>
+		</div>
+	</section>
+	<?php
+	return;
+endif;
+
 $yachtly_contents    = $yachtly_home->get_contents( $yachtly_page_id );
 $yachtly_collections = $yachtly_home->get_collections();
 
@@ -309,26 +325,33 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_collections['yachts'] ) ) : ?>
-	<?php $yachtly_fleet_bg_url = $yachtly_contents['fleet_bg_image'] ? wp_get_attachment_image_url( $yachtly_contents['fleet_bg_image'], 'yachtly-hero' ) : ''; ?>
+	<?php
+	$yachtly_fleet_bg_url    = $yachtly_contents['fleet_bg_image'] ? wp_get_attachment_image_url( $yachtly_contents['fleet_bg_image'], 'yachtly-hero' ) : '';
+	$yachtly_has_fleet_title = '' !== $yachtly_contents['fleet_title_accent'] || '' !== $yachtly_contents['fleet_title_rest'];
+	?>
 	<section
 		class="service-section fix section-padding bg-cover"
-		aria-labelledby="yachtly-home-fleet-heading"
+		<?php echo $yachtly_has_fleet_title ? 'aria-labelledby="yachtly-home-fleet-heading"' : 'aria-label="' . esc_attr__( 'Yacht fleet', 'yachtly' ) . '"'; ?>
 		<?php if ( $yachtly_fleet_bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $yachtly_fleet_bg_url ); ?>');"
 		<?php endif; ?>
 	>
 		<div class="container">
-			<div class="sec-title text-center">
-				<?php if ( '' !== $yachtly_contents['fleet_subtitle'] ) : ?>
-					<span class="sub-title"><?php echo esc_html( $yachtly_contents['fleet_subtitle'] ); ?></span>
-				<?php endif; ?>
-				<h2 id="yachtly-home-fleet-heading" class="title split-title">
-					<?php if ( '' !== $yachtly_contents['fleet_title_accent'] ) : ?>
-						<span><?php echo esc_html( $yachtly_contents['fleet_title_accent'] ); ?></span>
+			<?php if ( '' !== $yachtly_contents['fleet_subtitle'] || $yachtly_has_fleet_title ) : ?>
+				<div class="sec-title text-center">
+					<?php if ( '' !== $yachtly_contents['fleet_subtitle'] ) : ?>
+						<span class="sub-title"><?php echo esc_html( $yachtly_contents['fleet_subtitle'] ); ?></span>
 					<?php endif; ?>
-					<?php echo esc_html( $yachtly_contents['fleet_title_rest'] ); ?>
-				</h2>
-			</div>
+					<?php if ( $yachtly_has_fleet_title ) : ?>
+						<h2 id="yachtly-home-fleet-heading" class="title split-title">
+							<?php if ( '' !== $yachtly_contents['fleet_title_accent'] ) : ?>
+								<span><?php echo esc_html( $yachtly_contents['fleet_title_accent'] ); ?></span>
+							<?php endif; ?>
+							<?php echo esc_html( $yachtly_contents['fleet_title_rest'] ); ?>
+						</h2>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 
 			<div class="swiper service-slider-one">
 				<div class="swiper-wrapper">
@@ -444,19 +467,22 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_collections['packages'] ) ) : ?>
-	<section class="package-section fix section-padding" aria-labelledby="yachtly-home-packages-heading">
+	<?php $yachtly_has_packages_title = '' !== $yachtly_contents['packages_title_accent'] || '' !== $yachtly_contents['packages_title_rest']; ?>
+	<section class="package-section fix section-padding" <?php echo $yachtly_has_packages_title ? 'aria-labelledby="yachtly-home-packages-heading"' : 'aria-label="' . esc_attr__( 'Packages', 'yachtly' ) . '"'; ?>>
 		<div class="container">
 			<div class="row g-4 sec-title justify-content-between align-items-end mb-60 text-center text-lg-start">
 				<div class="col-lg-7">
 					<?php if ( '' !== $yachtly_contents['packages_subtitle'] ) : ?>
 						<span class="sub-title"><?php echo esc_html( $yachtly_contents['packages_subtitle'] ); ?></span>
 					<?php endif; ?>
-					<h2 id="yachtly-home-packages-heading" class="title split-title">
-						<?php if ( '' !== $yachtly_contents['packages_title_accent'] ) : ?>
-							<span><?php echo esc_html( $yachtly_contents['packages_title_accent'] ); ?></span>
-						<?php endif; ?>
-						<?php echo esc_html( $yachtly_contents['packages_title_rest'] ); ?>
-					</h2>
+					<?php if ( $yachtly_has_packages_title ) : ?>
+						<h2 id="yachtly-home-packages-heading" class="title split-title">
+							<?php if ( '' !== $yachtly_contents['packages_title_accent'] ) : ?>
+								<span><?php echo esc_html( $yachtly_contents['packages_title_accent'] ); ?></span>
+							<?php endif; ?>
+							<?php echo esc_html( $yachtly_contents['packages_title_rest'] ); ?>
+						</h2>
+					<?php endif; ?>
 				</div>
 				<?php if ( ! empty( $yachtly_contents['packages_cta']['url'] ) && ! empty( $yachtly_contents['packages_cta']['title'] ) ) : ?>
 					<?php $yachtly_packages_new_tab = isset( $yachtly_contents['packages_cta']['target'] ) && '_blank' === $yachtly_contents['packages_cta']['target']; ?>
@@ -537,7 +563,8 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_collections['destinations'] ) ) : ?>
-	<section class="destination-section" aria-labelledby="yachtly-home-destinations-heading">
+	<?php $yachtly_has_destinations_title = '' !== $yachtly_contents['destinations_title_accent'] || '' !== $yachtly_contents['destinations_title_rest']; ?>
+	<section class="destination-section" <?php echo $yachtly_has_destinations_title ? 'aria-labelledby="yachtly-home-destinations-heading"' : 'aria-label="' . esc_attr__( 'Destinations', 'yachtly' ) . '"'; ?>>
 		<div class="bg-white destination-area section-padding">
 			<div class="auto-container">
 				<div class="outer-box tabs-box">
@@ -548,12 +575,14 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 									<?php if ( '' !== $yachtly_contents['destinations_subtitle'] ) : ?>
 										<span class="sub-title"><?php echo esc_html( $yachtly_contents['destinations_subtitle'] ); ?></span>
 									<?php endif; ?>
-									<h2 id="yachtly-home-destinations-heading" class="title split-title">
-										<?php if ( '' !== $yachtly_contents['destinations_title_accent'] ) : ?>
-											<span><?php echo esc_html( $yachtly_contents['destinations_title_accent'] ); ?></span>
-										<?php endif; ?>
-										<?php echo esc_html( $yachtly_contents['destinations_title_rest'] ); ?>
-									</h2>
+									<?php if ( $yachtly_has_destinations_title ) : ?>
+										<h2 id="yachtly-home-destinations-heading" class="title split-title">
+											<?php if ( '' !== $yachtly_contents['destinations_title_accent'] ) : ?>
+												<span><?php echo esc_html( $yachtly_contents['destinations_title_accent'] ); ?></span>
+											<?php endif; ?>
+											<?php echo esc_html( $yachtly_contents['destinations_title_rest'] ); ?>
+										</h2>
+									<?php endif; ?>
 								</div>
 							</div>
 						</div>
@@ -638,8 +667,11 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_contents['why_items'] ) ) : ?>
-	<?php $yachtly_why_bg_url = $yachtly_contents['why_bg_image'] ? wp_get_attachment_image_url( $yachtly_contents['why_bg_image'], 'yachtly-hero' ) : ''; ?>
-	<section class="choose-us-section-area-2" aria-labelledby="yachtly-home-why-heading">
+	<?php
+	$yachtly_why_bg_url    = $yachtly_contents['why_bg_image'] ? wp_get_attachment_image_url( $yachtly_contents['why_bg_image'], 'yachtly-hero' ) : '';
+	$yachtly_has_why_title = '' !== $yachtly_contents['why_title_accent'] || '' !== $yachtly_contents['why_title_rest'];
+	?>
+	<section class="choose-us-section-area-2" <?php echo $yachtly_has_why_title ? 'aria-labelledby="yachtly-home-why-heading"' : 'aria-label="' . esc_attr__( 'Why choose us', 'yachtly' ) . '"'; ?>>
 		<div
 			class="choose-us-section-2 mt-0 section-padding fix bg-cover"
 			<?php if ( $yachtly_why_bg_url ) : ?>
@@ -647,17 +679,21 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 			<?php endif; ?>
 		>
 			<div class="container">
-				<div class="sec-title text-center">
-					<?php if ( '' !== $yachtly_contents['why_subtitle'] ) : ?>
-						<span class="sub-title"><?php echo esc_html( $yachtly_contents['why_subtitle'] ); ?></span>
-					<?php endif; ?>
-					<h2 id="yachtly-home-why-heading" class="title split-title">
-						<?php if ( '' !== $yachtly_contents['why_title_accent'] ) : ?>
-							<span><?php echo esc_html( $yachtly_contents['why_title_accent'] ); ?></span>
+				<?php if ( '' !== $yachtly_contents['why_subtitle'] || $yachtly_has_why_title ) : ?>
+					<div class="sec-title text-center">
+						<?php if ( '' !== $yachtly_contents['why_subtitle'] ) : ?>
+							<span class="sub-title"><?php echo esc_html( $yachtly_contents['why_subtitle'] ); ?></span>
 						<?php endif; ?>
-						<?php echo esc_html( $yachtly_contents['why_title_rest'] ); ?>
-					</h2>
-				</div>
+						<?php if ( $yachtly_has_why_title ) : ?>
+							<h2 id="yachtly-home-why-heading" class="title split-title">
+								<?php if ( '' !== $yachtly_contents['why_title_accent'] ) : ?>
+									<span><?php echo esc_html( $yachtly_contents['why_title_accent'] ); ?></span>
+								<?php endif; ?>
+								<?php echo esc_html( $yachtly_contents['why_title_rest'] ); ?>
+							</h2>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
 
 				<div class="row">
 					<?php $yachtly_why_total = count( $yachtly_contents['why_items'] ); ?>
@@ -731,19 +767,24 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_contents['pricing_plans'] ) ) : ?>
-	<section class="pricing-section fix section-padding" aria-labelledby="yachtly-home-pricing-heading">
+	<?php $yachtly_has_pricing_title = '' !== $yachtly_contents['pricing_title_accent'] || '' !== $yachtly_contents['pricing_title_rest']; ?>
+	<section class="pricing-section fix section-padding" <?php echo $yachtly_has_pricing_title ? 'aria-labelledby="yachtly-home-pricing-heading"' : 'aria-label="' . esc_attr__( 'Pricing plans', 'yachtly' ) . '"'; ?>>
 		<div class="container">
-			<div class="sec-title text-center">
-				<?php if ( '' !== $yachtly_contents['pricing_subtitle'] ) : ?>
-					<span class="sub-title"><?php echo esc_html( $yachtly_contents['pricing_subtitle'] ); ?></span>
-				<?php endif; ?>
-				<h2 id="yachtly-home-pricing-heading" class="title split-title">
-					<?php if ( '' !== $yachtly_contents['pricing_title_accent'] ) : ?>
-						<span><?php echo esc_html( $yachtly_contents['pricing_title_accent'] ); ?></span>
+			<?php if ( '' !== $yachtly_contents['pricing_subtitle'] || $yachtly_has_pricing_title ) : ?>
+				<div class="sec-title text-center">
+					<?php if ( '' !== $yachtly_contents['pricing_subtitle'] ) : ?>
+						<span class="sub-title"><?php echo esc_html( $yachtly_contents['pricing_subtitle'] ); ?></span>
 					<?php endif; ?>
-					<?php echo esc_html( $yachtly_contents['pricing_title_rest'] ); ?>
-				</h2>
-			</div>
+					<?php if ( $yachtly_has_pricing_title ) : ?>
+						<h2 id="yachtly-home-pricing-heading" class="title split-title">
+							<?php if ( '' !== $yachtly_contents['pricing_title_accent'] ) : ?>
+								<span><?php echo esc_html( $yachtly_contents['pricing_title_accent'] ); ?></span>
+							<?php endif; ?>
+							<?php echo esc_html( $yachtly_contents['pricing_title_rest'] ); ?>
+						</h2>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 
 			<div class="row">
 				<?php foreach ( $yachtly_contents['pricing_plans'] as $yachtly_plan ) : ?>
@@ -822,7 +863,8 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_contents['amenities_items'] ) ) : ?>
-	<section class="feature-amenities-2 fix section-padding" aria-labelledby="yachtly-home-amenities-heading">
+	<?php $yachtly_has_amenities_title = '' !== $yachtly_contents['amenities_title_accent'] || '' !== $yachtly_contents['amenities_title_rest']; ?>
+	<section class="feature-amenities-2 fix section-padding" <?php echo $yachtly_has_amenities_title ? 'aria-labelledby="yachtly-home-amenities-heading"' : 'aria-label="' . esc_attr__( 'Amenities', 'yachtly' ) . '"'; ?>>
 		<?php if ( $yachtly_contents['amenities_image'] ) : ?>
 			<div class="feature-amenities-image-two fix">
 				<?php echo wp_get_attachment_image( $yachtly_contents['amenities_image'], 'yachtly-hero', false, array( 'alt' => '' ) ); ?>
@@ -840,17 +882,21 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 				<div class="col-lg-5"></div>
 				<div class="col-lg-6">
 					<div class="feature-amenities-list-two">
-						<div class="sec-title">
-							<?php if ( '' !== $yachtly_contents['amenities_subtitle'] ) : ?>
-								<span class="sub-title"><?php echo esc_html( $yachtly_contents['amenities_subtitle'] ); ?></span>
-							<?php endif; ?>
-							<h2 id="yachtly-home-amenities-heading" class="title split-title text-white">
-								<?php if ( '' !== $yachtly_contents['amenities_title_accent'] ) : ?>
-									<span><?php echo esc_html( $yachtly_contents['amenities_title_accent'] ); ?></span>
+						<?php if ( '' !== $yachtly_contents['amenities_subtitle'] || $yachtly_has_amenities_title ) : ?>
+							<div class="sec-title">
+								<?php if ( '' !== $yachtly_contents['amenities_subtitle'] ) : ?>
+									<span class="sub-title"><?php echo esc_html( $yachtly_contents['amenities_subtitle'] ); ?></span>
 								<?php endif; ?>
-								<?php echo esc_html( $yachtly_contents['amenities_title_rest'] ); ?>
-							</h2>
-						</div>
+								<?php if ( $yachtly_has_amenities_title ) : ?>
+									<h2 id="yachtly-home-amenities-heading" class="title split-title text-white">
+										<?php if ( '' !== $yachtly_contents['amenities_title_accent'] ) : ?>
+											<span><?php echo esc_html( $yachtly_contents['amenities_title_accent'] ); ?></span>
+										<?php endif; ?>
+										<?php echo esc_html( $yachtly_contents['amenities_title_rest'] ); ?>
+									</h2>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 
 						<?php $yachtly_amenities_total = count( $yachtly_contents['amenities_items'] ); ?>
 						<?php foreach ( $yachtly_contents['amenities_items'] as $yachtly_amenity_index => $yachtly_amenity ) : ?>
@@ -900,41 +946,27 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_collections['crew'] ) ) : ?>
-	<section class="team-section fix section-padding pb-0" aria-labelledby="yachtly-home-crew-heading">
+	<?php $yachtly_has_crew_title = '' !== $yachtly_contents['crew_title_accent'] || '' !== $yachtly_contents['crew_title_rest']; ?>
+	<section class="team-section fix section-padding pb-0" <?php echo $yachtly_has_crew_title ? 'aria-labelledby="yachtly-home-crew-heading"' : 'aria-label="' . esc_attr__( 'Cabin crew', 'yachtly' ) . '"'; ?>>
 		<div class="container">
-			<div class="sec-title text-center">
-				<?php if ( '' !== $yachtly_contents['crew_subtitle'] ) : ?>
-					<span class="sub-title"><?php echo esc_html( $yachtly_contents['crew_subtitle'] ); ?></span>
-				<?php endif; ?>
-				<h2 id="yachtly-home-crew-heading" class="title split-title">
-					<?php if ( '' !== $yachtly_contents['crew_title_accent'] ) : ?>
-						<span><?php echo esc_html( $yachtly_contents['crew_title_accent'] ); ?></span>
+			<?php if ( '' !== $yachtly_contents['crew_subtitle'] || $yachtly_has_crew_title ) : ?>
+				<div class="sec-title text-center">
+					<?php if ( '' !== $yachtly_contents['crew_subtitle'] ) : ?>
+						<span class="sub-title"><?php echo esc_html( $yachtly_contents['crew_subtitle'] ); ?></span>
 					<?php endif; ?>
-					<?php echo esc_html( $yachtly_contents['crew_title_rest'] ); ?>
-				</h2>
-			</div>
+					<?php if ( $yachtly_has_crew_title ) : ?>
+						<h2 id="yachtly-home-crew-heading" class="title split-title">
+							<?php if ( '' !== $yachtly_contents['crew_title_accent'] ) : ?>
+								<span><?php echo esc_html( $yachtly_contents['crew_title_accent'] ); ?></span>
+							<?php endif; ?>
+							<?php echo esc_html( $yachtly_contents['crew_title_rest'] ); ?>
+						</h2>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 
 			<div class="row">
-				<?php
-				$yachtly_crew_social_meta = array(
-					'facebook'  => array(
-						'label' => __( 'Facebook', 'yachtly' ),
-						'icon'  => 'fa-brands fa-facebook-f',
-					),
-					'twitter'   => array(
-						'label' => __( 'X (Twitter)', 'yachtly' ),
-						'icon'  => 'fa-brands fa-x-twitter',
-					),
-					'youtube'   => array(
-						'label' => __( 'YouTube', 'yachtly' ),
-						'icon'  => 'fa-brands fa-youtube',
-					),
-					'pinterest' => array(
-						'label' => __( 'Pinterest', 'yachtly' ),
-						'icon'  => 'fa-brands fa-pinterest-p',
-					),
-				);
-				?>
+				<?php $yachtly_crew_social_meta = Crew::get_instance()->get_social_meta(); ?>
 				<?php foreach ( $yachtly_collections['crew'] as $yachtly_member ) : ?>
 					<div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6 col-sm-6">
 						<article class="team-block-one">
@@ -1119,7 +1151,8 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_collections['testimonials'] ) ) : ?>
-	<section class="testimonial-section fix pt-0 section-padding" aria-labelledby="yachtly-home-testimonials-heading">
+	<?php $yachtly_has_testimonials_title = '' !== $yachtly_contents['testimonials_title_accent'] || '' !== $yachtly_contents['testimonials_title_rest']; ?>
+	<section class="testimonial-section fix pt-0 section-padding" <?php echo $yachtly_has_testimonials_title ? 'aria-labelledby="yachtly-home-testimonials-heading"' : 'aria-label="' . esc_attr__( 'Testimonials', 'yachtly' ) . '"'; ?>>
 		<div class="container">
 			<div class="row justify-content-between">
 				<div class="col-xxl-5 col-xl-6 col-lg-6">
@@ -1154,17 +1187,21 @@ if ( $yachtly_has_about_title || '' !== $yachtly_contents['about_text'] ) :
 				</div>
 
 				<div class="col-xxl-6 col-xl-6 col-lg-6">
-					<div class="sec-title">
-						<?php if ( '' !== $yachtly_contents['testimonials_subtitle'] ) : ?>
-							<span class="sub-title"><?php echo esc_html( $yachtly_contents['testimonials_subtitle'] ); ?></span>
-						<?php endif; ?>
-						<h2 id="yachtly-home-testimonials-heading" class="h2 title split-title">
-							<?php if ( '' !== $yachtly_contents['testimonials_title_accent'] ) : ?>
-								<span><?php echo esc_html( $yachtly_contents['testimonials_title_accent'] ); ?></span>
+					<?php if ( '' !== $yachtly_contents['testimonials_subtitle'] || $yachtly_has_testimonials_title ) : ?>
+						<div class="sec-title">
+							<?php if ( '' !== $yachtly_contents['testimonials_subtitle'] ) : ?>
+								<span class="sub-title"><?php echo esc_html( $yachtly_contents['testimonials_subtitle'] ); ?></span>
 							<?php endif; ?>
-							<?php echo esc_html( $yachtly_contents['testimonials_title_rest'] ); ?>
-						</h2>
-					</div>
+							<?php if ( $yachtly_has_testimonials_title ) : ?>
+								<h2 id="yachtly-home-testimonials-heading" class="h2 title split-title">
+									<?php if ( '' !== $yachtly_contents['testimonials_title_accent'] ) : ?>
+										<span><?php echo esc_html( $yachtly_contents['testimonials_title_accent'] ); ?></span>
+									<?php endif; ?>
+									<?php echo esc_html( $yachtly_contents['testimonials_title_rest'] ); ?>
+								</h2>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 
 					<div class="testimonial-area-one">
 						<div class="swiper testimonial-slider">
@@ -1329,19 +1366,22 @@ if ( $yachtly_has_booking_title || '' !== $yachtly_contents['booking_form_shortc
 <?php endif; ?>
 
 <?php if ( ! empty( $yachtly_collections['posts'] ) ) : ?>
-	<section class="news-section fix section-padding" aria-labelledby="yachtly-home-news-heading">
+	<?php $yachtly_has_news_title = '' !== $yachtly_contents['news_title_accent'] || '' !== $yachtly_contents['news_title_rest']; ?>
+	<section class="news-section fix section-padding" <?php echo $yachtly_has_news_title ? 'aria-labelledby="yachtly-home-news-heading"' : 'aria-label="' . esc_attr__( 'Latest news', 'yachtly' ) . '"'; ?>>
 		<div class="container">
 			<div class="row g-4 sec-title justify-content-between align-items-end text-center text-lg-start">
 				<div class="col-lg-6">
 					<?php if ( '' !== $yachtly_contents['news_subtitle'] ) : ?>
 						<span class="sub-title"><?php echo esc_html( $yachtly_contents['news_subtitle'] ); ?></span>
 					<?php endif; ?>
-					<h2 id="yachtly-home-news-heading" class="title split-title">
-						<?php if ( '' !== $yachtly_contents['news_title_accent'] ) : ?>
-							<span><?php echo esc_html( $yachtly_contents['news_title_accent'] ); ?></span>
-						<?php endif; ?>
-						<?php echo esc_html( $yachtly_contents['news_title_rest'] ); ?>
-					</h2>
+					<?php if ( $yachtly_has_news_title ) : ?>
+						<h2 id="yachtly-home-news-heading" class="title split-title">
+							<?php if ( '' !== $yachtly_contents['news_title_accent'] ) : ?>
+								<span><?php echo esc_html( $yachtly_contents['news_title_accent'] ); ?></span>
+							<?php endif; ?>
+							<?php echo esc_html( $yachtly_contents['news_title_rest'] ); ?>
+						</h2>
+					<?php endif; ?>
 				</div>
 
 				<?php if ( ! empty( $yachtly_contents['news_cta']['url'] ) && ! empty( $yachtly_contents['news_cta']['title'] ) ) : ?>

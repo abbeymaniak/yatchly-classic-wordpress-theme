@@ -27,7 +27,7 @@ final class Yachts {
 	 * Enqueue the gallery switcher and lightbox script on single yacht pages only.
 	 */
 	public function enqueue_assets() {
-		if ( ! is_singular( Yacht::POST_TYPE ) ) {
+		if ( ! is_singular( Yacht::POST_TYPE ) || post_password_required() ) {
 			return;
 		}
 
@@ -108,6 +108,7 @@ final class Yachts {
 			array(
 				'post_type'              => 'page',
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => 1,
 				'fields'                 => 'ids',
 				'lang'                   => '',
@@ -121,7 +122,7 @@ final class Yachts {
 		);
 
 		$page_id = ! empty( $query->posts ) ? yachtly_translate_page_id( (int) $query->posts[0] ) : 0;
-		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
+		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) || post_password_required( $page_id ) ) {
 			$this->listing_page_cache[ $lang_key ] = array(
 				'id'           => 0,
 				'title'        => '',

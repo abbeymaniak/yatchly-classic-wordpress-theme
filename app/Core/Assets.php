@@ -72,26 +72,6 @@ final class Assets {
 			'in_footer' => true,
 		);
 
-		if ( is_readable( YACHTLY_DIR . '/assets/vendor/bootstrap/popper.min.js' ) ) {
-			wp_enqueue_script(
-				'yachtly-popper',
-				yachtly_asset_url( 'assets/vendor/bootstrap/popper.min.js' ),
-				array(),
-				yachtly_asset_version( 'assets/vendor/bootstrap/popper.min.js' ),
-				$defer_args
-			);
-		}
-
-		if ( is_readable( YACHTLY_DIR . '/assets/vendor/bootstrap/bootstrap.min.js' ) ) {
-			wp_enqueue_script(
-				'yachtly-bootstrap',
-				yachtly_asset_url( 'assets/vendor/bootstrap/bootstrap.min.js' ),
-				array( 'yachtly-popper' ),
-				yachtly_asset_version( 'assets/vendor/bootstrap/bootstrap.min.js' ),
-				$defer_args
-			);
-		}
-
 		if ( is_readable( YACHTLY_DIR . '/assets/scripts/main.js' ) ) {
 			wp_enqueue_script(
 				'yachtly-main',

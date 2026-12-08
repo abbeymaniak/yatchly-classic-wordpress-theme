@@ -92,6 +92,7 @@ final class Crew {
 				'update_post_term_cache' => false,
 			)
 		);
+		update_post_thumbnail_cache( $crew_query );
 
 		$items = array();
 		foreach ( $crew_query->posts as $crew_post ) {
@@ -133,6 +134,7 @@ final class Crew {
 				'update_post_term_cache' => false,
 			)
 		);
+		update_post_thumbnail_cache( $crew_query );
 
 		$items = array();
 		foreach ( $crew_query->posts as $crew_post ) {
