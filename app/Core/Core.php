@@ -32,6 +32,7 @@ final class Core {
 		Assets::get_instance();
 		AdminCustomizer::get_instance();
 		Menus::get_instance();
+		Login::get_instance();
 	}
 
 	/**
